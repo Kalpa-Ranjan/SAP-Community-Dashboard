@@ -27,6 +27,12 @@ html, body { margin: 0; background: var(--color-bg); }
 .rb-foot { margin-top: 24px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-family: var(--font-anthropic-sans); }
 </style>
 
+
+<style>
+.rb-tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
+.rb-tabs a{text-decoration:none!important;font-family:var(--font-anthropic-sans);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#fff!important}
+.rb-tabs a.on{background:#fff;color:#0f172a!important}
+</style>
 </head>
 <body>
 <div class="rb-page">
@@ -148,6 +154,7 @@ window.dash = (function () {
   <header id="intro">
     <h1 class="rb-title">RAP blog posts on SAP Community</h1>
     <p class="rb-lede" data-read lang="en"><b data-draw="k-posts" data-source="c_kpi" data-field="posts" data-row="0">—</b> blog posts tagged <a href="https://community.sap.com/t5/c-khhcw49343/ABAP+RESTful+Application+Programming+Model/pd-p/7e44126e-7b27-471d-a379-df205a12b1ff" target="_blank" rel="noopener">ABAP RESTful Application Programming Model</a> match this view. <b data-draw="k-ythis" data-source="c_kpi" data-field="posts_this_year" data-row="0">—</b> were published in <span data-draw="k-yr" data-source="c_kpi" data-field="this_year" data-row="0">—</span> (up to <span data-draw="k-latest" data-source="c_kpi" data-field="latest" data-row="0">—</span>), against <b data-draw="k-ylast" data-source="c_kpi" data-field="posts_last_year" data-row="0">—</b> the year before. The most common topic is <span data-draw="k-toptopic" data-source="c_topics" data-field="topic" data-row="0">—</span>.</p>
+    <nav class="rb-tabs"><a class="on" href="./">Blog posts</a><a href="qa.php">Q&amp;A</a></nav>
   </header>
 
   <section id="filters" class="rb-card">
