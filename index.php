@@ -241,14 +241,14 @@ window.dash = (function () {
 
   <section class="rb-grid">
     <div class="rb-card" id="top-viewed">
-      <h2 class="rb-h2">Most viewed posts</h2>
-      <p class="rb-note">The ten most viewed posts in the current view. Bar shade indicates the year of publication: darker bars are more recent, as older posts have had longer to accrue views. Select a bar to open the post.</p>
-      <div class="rb-topchart dash-skeleton" data-draw="ch-views" data-source="c_topviews"></div>
+      <h2 class="rb-h2">Most viewed topics</h2>
+      <p class="rb-note">Total views of the posts in each topic, with the average per post. Select a topic to list its posts, ranked by views. A post may be assigned to several topics.</p>
+      <div class="rb-hbars dash-skeleton" data-draw="ch-views" data-source="c_topicviews"></div>
     </div>
     <div class="rb-card" id="top-liked">
-      <h2 class="rb-h2">Most liked posts</h2>
-      <p class="rb-note">The ten most liked posts in the current view, ranked by likes (kudos), with the number of comments shown beneath each bar. Select a bar to open the post.</p>
-      <div class="rb-topchart dash-skeleton" data-draw="ch-likes" data-source="c_toplikes"></div>
+      <h2 class="rb-h2">Most liked topics</h2>
+      <p class="rb-note">Total likes (kudos) of the posts in each topic, with the average per post. Select a topic to list its posts, ranked by likes. A post may be assigned to several topics.</p>
+      <div class="rb-hbars dash-skeleton" data-draw="ch-likes" data-source="c_topiclikes"></div>
     </div>
   </section>
 
@@ -398,6 +398,30 @@ dash.calc('c_topics', {
   }
 });
 
+function rbTopicTotals(posts) {
+  const f = dash.params(), q = String(f.q || '').toLowerCase();
+  const by = {};
+  posts.filter(p => (!f.year || p.date.startsWith(f.year)) && (!f.month || p.date.startsWith(f.month)) &&
+    (!f.board || p.board_name === f.board) && (!q || p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)))
+    .forEach(p => p.topics.forEach(t => {
+      const r = by[t] = by[t] || {topic: t, posts: 0, views: 0, likes: 0, comments: 0};
+      r.posts++; r.views += p.views; r.likes += p.likes; r.comments += p.comments;
+    }));
+  return Object.values(by).map(r => Object.assign(r, {avg_views: Math.round(r.views / r.posts), avg_likes: Math.round(r.likes / r.posts * 10) / 10}));
+}
+dash.calc('c_topicviews', {
+  inputs: ['p_tagged'],
+  title: 'Views by topic',
+  description: 'Total and average views of the posts in each title topic, under the year, month, board and search filters (not the topic filter).',
+  fn: (posts) => rbTopicTotals(posts).sort((a, b) => b.views - a.views)
+});
+dash.calc('c_topiclikes', {
+  inputs: ['p_tagged'],
+  title: 'Likes by topic',
+  description: 'Total and average likes of the posts in each title topic, under the year, month, board and search filters (not the topic filter).',
+  fn: (posts) => rbTopicTotals(posts).sort((a, b) => b.likes - a.likes || b.views - a.views)
+});
+
 dash.calc('c_board', {
   inputs: ['p_tagged'],
   title: 'Posts per blog board',
@@ -545,7 +569,7 @@ window.rbHbars = function (el, id, labelKey, valKey, o) {
     bar.style.width = (Number(r[valKey]) / max * 100) + '%'; const c = rbPalette[i % rbPalette.length]; bar.style.background = 'linear-gradient(90deg, ' + c + ', ' + c + 'b3)'; lab.style.setProperty('--dot', c);
     track.append(bar);
     const val = document.createElement('span'); val.className = 'val';
-    const b = document.createElement('b'); b.textContent = rbFmt.int(r[valKey]); val.append(b);
+    const b = document.createElement('b'); b.textContent = o.fmt ? o.fmt(r[valKey]) : rbFmt.int(r[valKey]); val.append(b);
     if (o.extra) val.append(document.createTextNode(' ' + o.extra(r)));
     const ext = o.url && /^https?:\/\//.test(o.url(r) || '') ? rbLink('↗', o.url(r)) : document.createElement('span');
     if (ext.tagName === 'A') { ext.className = 'ext'; ext.setAttribute('aria-label', 'Open ' + r[labelKey] + ' on SAP Community'); }
@@ -773,29 +797,23 @@ dash.draw('tb-authors', (el) => {
     {key: 'last_post', cls: 'nw', fmt: rbFmt.date}
   ]);
 });
-dash.draw('ch-views', (el) => {
-  const st = dash.data('c_topviews');
-  const yrs = (st.data || []).map(r => +String(r.date || '').slice(0, 4)).filter(Boolean);
-  const lo = d3.min(yrs) || 2016, hi = d3.max(yrs) || 2026;
-  const shade = d3.scaleLinear().domain([lo, hi === lo ? lo + 1 : hi]).range(['#a9bfd6', '#14325c']).interpolate(d3.interpolateRgb).clamp(true);
-  rbTopChart(el, 'c_topviews', {
-    key: 'views', unit: 'views', aria: 'Bar chart of the ten most viewed posts',
-    color: r => shade(+String(r.date || '').slice(0, 4) || lo),
-    legend: [{ramp: ['#a9bfd6', '#14325c'], from: 'Published ' + lo, to: String(hi)}],
-    tip: r => {
-      const months = Math.max(1, (Date.now() - new Date(r.date + 'T00:00:00Z')) / 2629746000);
-      return [rbFmt.int(r.views) + ' views', rbFmt.int(Math.round(r.views / months)) + ' views per month since publication'];
-    }
-  });
-});
-dash.draw('ch-likes', (el) => {
-  rbTopChart(el, 'c_toplikes', {
-    key: 'likes', unit: 'likes', aria: 'Bar chart of the ten most liked posts, with comments',
-    color: () => '#b85c38', second: {key: 'comments', color: '#6a4c93'},
-    legend: [{label: 'Likes (kudos)', color: '#b85c38'}, {label: 'Comments', color: '#6a4c93'}],
-    tip: r => [rbFmt.int(r.likes) + ' likes · ' + rbFmt.int(r.comments) + ' comments', rbFmt.int(r.views) + ' views']
-  });
-});
+function rbTopicGo(topic, key) {
+  if (dash.params().topic === topic && rbUi.sort.key === key && rbUi.sort.dir === -1) { dash.setParams({topic: null}); return; }
+  if (window.rbSortAll) rbSortAll(key, -1);
+  dash.setParams({topic: topic});
+  setTimeout(() => { if (window.rbGo) rbGo('all-posts'); }, 60);
+}
+dash.draw('ch-views', (el) => rbHbars(el, 'c_topicviews', 'topic', 'views', {
+  selected: () => dash.params().topic || '',
+  click: (r) => rbTopicGo(r.topic, 'views'),
+  fmt: (v) => rbFmt.short(v),
+  extra: (r) => '· ' + rbFmt.short(r.avg_views) + ' avg'
+}));
+dash.draw('ch-likes', (el) => rbHbars(el, 'c_topiclikes', 'topic', 'likes', {
+  selected: () => dash.params().topic || '',
+  click: (r) => rbTopicGo(r.topic, 'likes'),
+  extra: (r) => '· ' + d3.format('.1f')(r.avg_likes) + ' avg'
+}));
 
 function sortedAll() {
   const st = dash.data('p_filtered');
@@ -987,10 +1005,10 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
   function kpiRow() { var st = dash.data('c_kpi'); return st.status === 'ok' && st.data && st.data[0] ? st.data[0] : null; }
   var tiles = {
     'kpi-posts': ['View all posts, newest first', function () { sortAll('date', -1); go('all-posts'); }],
-    'kpi-views': ['View the most viewed posts', function () { go('top-viewed'); }],
+    'kpi-views': ['View the most viewed topics', function () { go('top-viewed'); }],
     'kpi-median': ['Sort posts by views', function () { sortAll('views', -1); go('all-posts'); }],
     'kpi-authors': ['View the most active authors', function () { go('top-authors'); }],
-    'kpi-likes': ['View the most liked posts', function () { go('top-liked'); }]
+    'kpi-likes': ['View the most liked topics', function () { go('top-liked'); }]
   };
   Object.keys(tiles).forEach(function (id) {
     document.querySelectorAll('#' + id).forEach(function (c) {
@@ -1009,6 +1027,7 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
       tb.addEventListener('click', function (e) { if (e.target.closest('a, button')) return; var tr = e.target.closest('tr[data-key]'); if (tr) fn(tr); });
     });
   }
+  window.rbSortAll = sortAll; window.rbGo = go;
   var baseToggle = window.rbToggle;
   window.rbToggle = function (name, value) {
     var was = dash.params()[name];
