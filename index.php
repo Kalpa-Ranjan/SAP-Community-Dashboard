@@ -458,7 +458,7 @@ window.rbFmt = {
   date: (s) => s ? d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')) : '—',
   month: (s) => d3.utcFormat('%b %Y')(new Date(s + '-01T00:00:00Z'))
 };
-window.rbPalette = ['#1f4e79', '#13807a', '#c08a2b', '#8c2f39', '#3f6e9a', '#5b7a99', '#0e5e59', '#a5741f', '#6e2430', '#7a8ea3', '#2a4d6e', '#4a9a93', '#d1a554', '#a8525b', '#56738f'];
+window.rbPalette = ['#1f4e79', '#13807a', '#c08a2b', '#8c2f39', '#3b7d4f', '#6a4c93', '#b85c38', '#2a78b5', '#5b6b7f', '#0e5e59', '#a5741f', '#6e2430', '#5e9a6e', '#8b6fb3', '#d07a52'];
 window.rbUi = {sort: {key: 'date', dir: -1}, page: 0, size: 20, sig: ''};
 
 window.rbLink = function (text, url) {
@@ -1041,6 +1041,17 @@ details#method summary,details summary{color:var(--fx-navy)!important}
 #by-board .rb-h2::before,#top-liked .rb-h2::before,#boards-card .h2::before,#solver-card .h2::before{background:#8c2f39!important}
 .sitenav .sn-links a.on{box-shadow:inset 0 -2px 0 #c08a2b}
 .p-ok{background:#e0f0ee!important;color:#0e5e59!important}.p-bad{background:#f6ecd9!important;color:#7a5413!important}
+
+/* extended palette: forest, plum, terracotta, ocean, slate */
+#kpi-likes{--fxk:#6a4c93}
+.kpis .kpi:nth-child(3){--fxk:#3b7d4f}.kpis .kpi:nth-child(5){--fxk:#b85c38}.kpis .kpi:nth-child(6){--fxk:#6a4c93}
+#top-authors .rb-h2::before,#solver-card .h2::before{background:#3b7d4f!important}
+#top-viewed .rb-h2::before,#heat-card .h2::before{background:#2a78b5!important}
+#top-liked .rb-h2::before,#ttr-card .h2::before{background:#b85c38!important}
+#all-posts .rb-h2::before,#all .h2::before,#open-card .h2::before{background:#6a4c93!important}
+#method summary,details summary{color:#5b6b7f!important}
+#top-authors .rb-linkbtn{background:#e5f0e8!important;color:#2c5e3b!important}
+#top-viewed td.num{color:#2a78b5!important}#top-liked td.num:nth-child(3){color:#b85c38!important}
 @media (prefers-color-scheme:dark){.rb-kpis .rb-card .rb-kpi-val,.kpi .v{filter:brightness(1.6)}}
 </style>
 </body>
