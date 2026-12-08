@@ -81,6 +81,19 @@ td.nw{white-space:nowrap}
 .av{display:inline-flex;width:24px;height:24px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}
 .foot{text-align:center;font-size:12px;color:var(--muted);padding-top:8px}
 details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:62rem}
+.clk{cursor:pointer}
+.kpi.clk{transition:transform .15s ease,box-shadow .15s ease;outline:2px solid transparent;outline-offset:2px}
+.kpi.clk:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.kpi.clk:focus-visible,.kpi.on{outline-color:var(--k)}
+.kpi .go{font-size:12px;font-weight:600;color:var(--k);margin:8px 0 0;opacity:.85}
+.legend .clk:hover{color:var(--ink)}
+tr.clk:hover td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ins{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.ins:hover{text-decoration-style:solid}
+.chart rect,.chart circle{transition:opacity .15s}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.flash{animation:flash 1.1s ease-out 1}
 </style>
 </head>
 <body>
@@ -97,7 +110,7 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
       <label class="field">Year<select id="f-year"></select></label>
       <label class="field">Topic<select id="f-topic"></select></label>
       <label class="field">Status<select id="f-status">
-        <option value="">All statuses</option><option value="solved">Accepted solution</option>
+        <option value="">All statuses</option><option value="answered">Got a reply</option><option value="solved">Accepted solution</option>
         <option value="replied">Replied, no accepted solution</option><option value="none">No reply yet</option></select></label>
       <label class="field" style="flex:2 1 14rem">Search titles or authors<input id="f-q" type="search" placeholder="e.g. iFlow, groovy, API Management" autocomplete="off"></label>
       <button class="btn" id="clear" type="button">Clear filters</button>
@@ -127,7 +140,7 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
     <div class="card"><h2 class="h2">Questions per month, last 24 months</h2>
       <p class="note">Stacked by outcome. Recent questions have had less time to be answered.</p>
       <div class="chart" id="ch-month"></div></div>
-    <div class="card"><h2 class="h2">Time to an accepted solution</h2>
+    <div class="card" id="ttr-card"><h2 class="h2">Time to an accepted solution</h2>
       <p class="note">From the question being posted to the reply that was marked as the solution.</p>
       <div class="chart" id="ch-ttr"></div></div>
   </section>
@@ -192,11 +205,24 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
       topics: res.filter(([, re]) => re.test(title)).map(([n]) => n)};
   });
   document.getElementById('snap').textContent = D.snapshot;
-  const F = {year: '', topic: '', status: '', q: ''};
+  const F = {year: '', month: '', topic: '', status: '', ttr: '', slot: '', solver: '', q: ''};
+  const BUCKETS = [['< 1 hour', 1], ['1–6 hours', 6], ['6–24 hours', 24], ['1–3 days', 72], ['3–7 days', 168], ['1–4 weeks', 672], ['> 4 weeks', Infinity]];
+  const bucketOf = h => { if (h == null) return ''; for (let i = 0; i < BUCKETS.length; i++) if (h < BUCKETS[i][1]) return BUCKETS[i][0]; return ''; };
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const slotLabel = v => v.startsWith('d') ? DAYS[+v.slice(1)] + ' (all day)' : DAYS[+v.split('-')[0]] + ' ' + String(v.split('-')[1]).padStart(2, '0') + ':00 IST';
   try { const h = new URLSearchParams(location.hash.slice(1)); Object.keys(F).forEach(k => { if (h.get(k)) F[k] = h.get(k); }); } catch (e) {}
   const UI = {sort: {key: 'date', dir: -1}, page: 0, size: 20};
-  const match = (q, skip) => (skip === 'year' || !F.year || q.year === F.year) && (skip === 'topic' || !F.topic || q.topics.includes(F.topic)) &&
-    (skip === 'status' || !F.status || q.status === F.status) && (!F.q || (q.title + ' ' + q.author).toLowerCase().includes(F.q.toLowerCase()));
+  const match = (q, skip) => { const sk = [].concat(skip || []);
+    return (sk.includes('year') || !F.year || q.year === F.year) && (sk.includes('month') || !F.month || q.month === F.month) &&
+      (sk.includes('topic') || !F.topic || q.topics.includes(F.topic)) &&
+      (sk.includes('status') || !F.status || (F.status === 'answered' ? q.replies > 0 : q.status === F.status)) &&
+      (sk.includes('ttr') || !F.ttr || (q.status === 'solved' && bucketOf(q.hours) === F.ttr)) &&
+      (sk.includes('slot') || !F.slot || (F.slot.startsWith('d') ? 'd' + q.wd === F.slot : q.wd + '-' + q.hr === F.slot)) &&
+      (sk.includes('solver') || !F.solver || (q.solver && q.solver[0] === F.solver)) &&
+      (!F.q || (q.title + ' ' + q.author).toLowerCase().includes(F.q.toLowerCase())); };
+  const go = id => { const t = el(id); if (!t) return; t.scrollIntoView({behavior: 'smooth', block: 'start'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); };
+  const toggle = (k, v, extra) => setF(Object.assign({[k]: F[k] === v ? '' : v}, F[k] === v ? {} : (extra || {})));
+  const sortAll = (key, dir) => { UI.sort = {key, dir}; UI.page = 0; document.querySelectorAll('#tb-all-t th[data-sort]').forEach(h => { h.removeAttribute('aria-sort'); if (h.dataset.sort === key) h.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); }); drawAll(cur); };
   function setF(o) { Object.assign(F, o); UI.page = 0; const h = new URLSearchParams(); Object.keys(F).forEach(k => F[k] && h.set(k, F[k])); try { history.replaceState(null, '', h.toString() ? '#' + h : location.pathname + location.search); } catch (e) {} render(); }
   const el = id => document.getElementById(id);
   const link = (text, url, cls) => { if (url && /^https?:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; if (cls) a.className = cls; return a; } const s = document.createElement('span'); s.textContent = text; return s; };
@@ -205,7 +231,7 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
   function showTip(host, ev, title, lines) { const t = tipBox(host); t.replaceChildren(); const b = document.createElement('b'); b.textContent = title; t.append(b); lines.forEach(l => { const d = document.createElement('div'); d.textContent = l; t.append(d); }); t.style.display = 'block'; const [x, y] = d3.pointer(ev, host); const w = t.offsetWidth; t.style.left = Math.min(Math.max(0, x - w / 2), host.clientWidth - w) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 12) + 'px'; }
   const hideTip = host => { const t = host.querySelector('.tip'); if (t) t.style.display = 'none'; };
 
-  ['lg-status', 'lg-status2'].forEach(id => { const L = el(id); ORDER.forEach(s => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = COL[s]; sp.append(i, document.createTextNode(LAB[s])); L.append(sp); }); });
+  ['lg-status', 'lg-status2'].forEach(id => { const L = el(id); ORDER.forEach(s => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = COL[s]; sp.append(i, document.createTextNode(LAB[s])); sp.className = 'clk'; sp.title = 'Show only: ' + LAB[s]; sp.onclick = () => toggle('status', s); L.append(sp); }); });
   const years = [...new Set(Q.map(q => q.year))].sort().reverse();
   el('f-year').replaceChildren(new Option('All years', ''), ...years.map(y => new Option(y, y)));
   el('f-topic').replaceChildren(new Option('All topics', ''), ...D.topics.map(([n]) => new Option(n, n)));
@@ -213,7 +239,7 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
   el('f-topic').onchange = e => setF({topic: e.target.value});
   el('f-status').onchange = e => setF({status: e.target.value});
   let qt; el('f-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => setF({q: e.target.value.trim()}), 250); });
-  el('clear').onclick = () => { el('f-q').value = ''; setF({year: '', topic: '', status: '', q: ''}); };
+  el('clear').onclick = () => { el('f-q').value = ''; setF(Object.fromEntries(Object.keys(F).map(k => [k, '']))); };
   el('prev').onclick = () => { UI.page = Math.max(0, UI.page - 1); drawAll(cur); };
   el('next').onclick = () => { UI.page++; drawAll(cur); };
   document.querySelectorAll('#tb-all-t th[data-sort]').forEach(th => th.querySelector('button').onclick = () => {
@@ -224,30 +250,34 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
   function render() {
     el('f-year').value = F.year; el('f-topic').value = F.topic; el('f-status').value = F.status; if (document.activeElement !== el('f-q')) el('f-q').value = F.q;
     cur = Q.filter(q => match(q));
-    drawChips(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(cur); drawTopics(); drawHeat(cur); drawSolvers(cur); drawOpen(cur); drawAll(cur);
+    drawChips(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(); drawTopics(); drawHeat(); drawSolvers(); drawOpen(cur); drawAll(cur);
   }
 
   function drawChips() {
     const c = el('chips'); c.replaceChildren();
-    const names = {year: 'Year', topic: 'Topic', status: 'Status', q: 'Search'};
+    const names = {year: 'Year', month: 'Month', topic: 'Topic', status: 'Status', ttr: 'Time to solution', slot: 'Asked', solver: 'Solved by', q: 'Search'};
     const act = Object.keys(names).filter(k => F[k]);
     if (!act.length) { c.textContent = 'No filters: showing every Integration question.'; return; }
     c.append('Filtered by');
-    act.forEach(k => { const s = document.createElement('span'); s.className = 'chip'; s.append(names[k] + ': ' + (k === 'status' ? LAB[F[k]] : F[k])); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + names[k] + ' filter'); x.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; s.append(x); c.append(s); });
+    act.forEach(k => { const s = document.createElement('span'); s.className = 'chip'; s.append(names[k] + ': ' + (k === 'status' ? (F[k] === 'answered' ? 'Got a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k])); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + names[k] + ' filter'); x.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; s.append(x); c.append(s); });
   }
 
   function drawKpis(R) {
     const n = R.length, solved = R.filter(q => q.status === 'solved'), replied = R.filter(q => q.replies > 0), none = n - replied.length;
     const mt = median(solved.map(q => q.hours).filter(h => h != null)), mv = median(R.map(q => q.views));
     const K = [
-      ['Questions', fmt(n), 'In the current view', '#6366f1'],
-      ['Got a reply', pct(replied.length, n) + '%', fmt(replied.length) + ' questions', '#0891b2'],
-      ['Accepted solution', pct(solved.length, n) + '%', fmt(solved.length) + ' solved', '#059669'],
-      ['Median time to solution', fdur(mt), 'For solved questions', '#d97706'],
-      ['No reply yet', fmt(none), pct(none, n) + '% of questions', '#dc2626'],
-      ['Median views', mv == null ? '—' : fmt(Math.round(mv)), 'Per question', '#db2777']];
-    el('kpis').replaceChildren(...K.map(([l, v, s, c]) => { const d = document.createElement('div'); d.className = 'card kpi'; d.style.setProperty('--k', c);
-      const a = document.createElement('p'); a.className = 'l'; a.textContent = l; const b = document.createElement('p'); b.className = 'v'; b.textContent = v; const e = document.createElement('p'); e.className = 's'; e.textContent = s; d.append(a, b, e); return d; }));
+      ['Questions', fmt(n), 'In the current view', '#6366f1', 'List every question', () => { sortAll('date', -1); go('all'); }],
+      ['Got a reply', pct(replied.length, n) + '%', fmt(replied.length) + ' questions', '#0891b2', F.status === 'answered' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'answered')],
+      ['Accepted solution', pct(solved.length, n) + '%', fmt(solved.length) + ' solved', '#059669', F.status === 'solved' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'solved')],
+      ['Median time to solution', fdur(mt), 'For solved questions', '#d97706', 'See the time breakdown', () => go('ttr-card')],
+      ['No reply yet', fmt(none), pct(none, n) + '% of questions', '#dc2626', F.status === 'none' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'none')],
+      ['Median views', mv == null ? '—' : fmt(Math.round(mv)), 'Per question', '#db2777', 'List questions by views', () => { sortAll('views', -1); go('all'); }]];
+    const stMap = {'Got a reply': 'answered', 'Accepted solution': 'solved', 'No reply yet': 'none'};
+    el('kpis').replaceChildren(...K.map(([l, v, s, c, hint, fn]) => { const d = document.createElement('div'); d.className = 'card kpi clk' + (stMap[l] && F.status === stMap[l] ? ' on' : ''); d.style.setProperty('--k', c);
+      d.setAttribute('role', 'button'); d.tabIndex = 0; d.setAttribute('aria-label', l + ': ' + hint);
+      const a = document.createElement('p'); a.className = 'l'; a.textContent = l; const b = document.createElement('p'); b.className = 'v'; b.textContent = v; const e = document.createElement('p'); e.className = 's'; e.textContent = s;
+      const g = document.createElement('p'); g.className = 'go'; g.textContent = hint + ' →'; d.append(a, b, e, g);
+      d.onclick = fn; d.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } }; return d; }));
     const lede = el('lede'); lede.replaceChildren();
     const B = t => { const b = document.createElement('b'); b.textContent = t; return b; };
     lede.append(B(fmt(n)), ' questions in the ', link('Integration group forum', 'https://community.sap.com/t5/integration-forum/bd-p/integrationforum-board'), ' match this view. ', B(pct(replied.length, n) + '%'), ' got at least one reply and ', B(pct(solved.length, n) + '%'), ' have an accepted solution', mt != null ? ', typically within ' : '.', ...(mt != null ? [B(fdur(mt)), '.'] : []));
@@ -255,20 +285,20 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
 
   function drawInsights(R) {
     const ul = el('insights'); ul.replaceChildren();
-    const add = parts => { const li = document.createElement('li'); parts.forEach(p => li.append(typeof p === 'string' ? p : (() => { const b = document.createElement('b'); b.textContent = p.b; return b; })())); ul.append(li); };
+    const add = parts => { const li = document.createElement('li'); parts.forEach(p => li.append(typeof p === 'string' ? p : (() => { if (p.f) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ins'; bt.textContent = p.b; bt.title = 'Filter to this'; bt.onclick = () => { setF(p.f); if (p.go) go(p.go); }; return bt; } const b = document.createElement('b'); b.textContent = p.b; return b; })())); ul.append(li); };
     if (!R.length) { add(['No questions match the current filters.']); return; }
     const solvedH = R.filter(q => q.status === 'solved' && q.hours != null).map(q => q.hours);
     if (solvedH.length >= 5) { const day = solvedH.filter(h => h <= 24).length; add(['Of the questions that were solved, ', {b: pct(day, solvedH.length) + '%'}, ' got their accepted solution within 24 hours, and ', {b: pct(solvedH.filter(h => h > 24 * 7).length, solvedH.length) + '%'}, ' took longer than a week.']); }
     const byY = d3.rollups(R, v => v.length, q => q.year).sort((a, b) => b[1] - a[1]);
-    if (byY.length > 1) add(['The busiest year was ', {b: byY[0][0]}, ' with ', {b: fmt(byY[0][1])}, ' questions.']);
+    if (byY.length > 1) add(['The busiest year was ', {b: byY[0][0], f: {year: byY[0][0], month: ''}}, ' with ', {b: fmt(byY[0][1])}, ' questions.']);
     const T = D.topics.map(([n]) => { const t = R.filter(q => q.topics.includes(n)); return {n, c: t.length, r: pct(t.filter(q => q.status === 'solved').length, t.length)}; }).filter(t => t.c >= 15);
     if (T.length > 2) { const most = T.slice().sort((a, b) => b.c - a.c)[0], best = T.slice().sort((a, b) => b.r - a.r)[0], worst = T.slice().sort((a, b) => a.r - b.r)[0];
-      add(['The most asked-about topic is ', {b: most.n}, ' (' + fmt(most.c) + ' questions). ', {b: best.n}, ' questions are solved most often (' + best.r + '%), ', {b: worst.n}, ' least often (' + worst.r + '%).']); }
+      add(['The most asked-about topic is ', {b: most.n, f: {topic: most.n}}, ' (' + fmt(most.c) + ' questions). ', {b: best.n, f: {topic: best.n}}, ' questions are solved most often (' + best.r + '%), ', {b: worst.n, f: {topic: worst.n}}, ' least often (' + worst.r + '%).']); }
     const cells = d3.rollups(R, v => v.length, q => q.wd, q => q.hr); let top = null; cells.forEach(([w, hs]) => hs.forEach(([h, c]) => { if (!top || c > top[2]) top = [w, h, c]; }));
-    if (top) add(['Questions peak on ', {b: ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][top[0]] + ' around ' + String(top[1]).padStart(2, '0') + ':00 IST'}, '. Weekends see ', {b: pct(R.filter(q => q.wd >= 5).length, R.length) + '%'}, ' of all questions.']);
-    const open = R.filter(q => q.status === 'none'); if (open.length) add([{b: fmt(open.length)}, ' questions have no reply at all; together they have been viewed ', {b: fmt(d3.sum(open, q => q.views))}, ' times.']);
+    if (top) add(['Questions peak on ', {b: ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][top[0]] + ' around ' + String(top[1]).padStart(2, '0') + ':00 IST', f: {slot: top[0] + '-' + top[1]}, go: 'all'}, '. Weekends see ', {b: pct(R.filter(q => q.wd >= 5).length, R.length) + '%'}, ' of all questions.']);
+    const open = R.filter(q => q.status === 'none'); if (open.length) add([{b: fmt(open.length), f: {status: 'none'}, go: 'all'}, ' questions have no reply at all; together they have been viewed ', {b: fmt(d3.sum(open, q => q.views))}, ' times.']);
     const sv = d3.rollups(R.filter(q => q.solver), v => v.length, q => q.solver[0]).sort((a, b) => b[1] - a[1]);
-    if (sv.length) add(['The top solution provider is ', {b: sv[0][0]}, ' with ', {b: fmt(sv[0][1])}, ' accepted solutions; the top 10 members provided ', {b: pct(d3.sum(sv.slice(0, 10), s => s[1]), d3.sum(sv, s => s[1])) + '%'}, ' of all accepted solutions.']);
+    if (sv.length) add(['The top solution provider is ', {b: sv[0][0], f: {solver: sv[0][0]}, go: 'all'}, ' with ', {b: fmt(sv[0][1])}, ' accepted solutions; the top 10 members provided ', {b: pct(d3.sum(sv.slice(0, 10), s => s[1]), d3.sum(sv, s => s[1])) + '%'}, ' of all accepted solutions.']);
   }
 
   function axisStyle(g) { g.selectAll('.domain').attr('stroke', null); }
@@ -291,19 +321,19 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
   }
   const tally = (R, key) => { const m = new Map(); R.forEach(q => { const k = q[key]; if (!m.has(k)) m.set(k, {[key]: k, solved: 0, replied: 0, none: 0}); m.get(k)[q.status]++; }); return m; };
   function drawYear() {
-    const R = Q.filter(q => match(q, 'year')); const rows = [...tally(R, 'year').values()].sort((a, b) => a.year.localeCompare(b.year));
-    stacked('ch-year', rows, 'year', d => d, r => setF({year: F.year === r.year ? '' : r.year}), () => F.year ? (r => r.year === F.year) : null);
+    const R = Q.filter(q => match(q, ['year', 'month'])); const rows = [...tally(R, 'year').values()].sort((a, b) => a.year.localeCompare(b.year));
+    stacked('ch-year', rows, 'year', d => d, r => toggle('year', r.year, {month: ''}), () => F.year ? (r => r.year === F.year) : F.month ? (r => r.year === F.month.slice(0, 4)) : null);
   }
   function drawMonth() {
-    const R = Q.filter(q => match(q, 'year')); if (!Q.length) return;
+    const R = Q.filter(q => match(q, ['year', 'month'])); if (!Q.length) return;
     const last = Q.map(q => q.month).sort().pop(); let [y, m] = last.split('-').map(Number); const months = [];
     for (let i = 0; i < 24; i++) { months.unshift(y + '-' + String(m).padStart(2, '0')); if (--m === 0) { m = 12; y--; } }
     const t = tally(R, 'month'); const rows = months.map(mo => t.get(mo) || {month: mo, solved: 0, replied: 0, none: 0});
-    stacked('ch-month', rows, 'month', (d, long) => d3.utcFormat(long ? '%B %Y' : '%b %y')(new Date(d + '-01T00:00:00Z')));
+    stacked('ch-month', rows, 'month', (d, long) => d3.utcFormat(long ? '%B %Y' : '%b %y')(new Date(d + '-01T00:00:00Z')), r => toggle('month', r.month, {year: ''}), () => F.month ? (r => r.month === F.month) : F.year ? (r => r.month.startsWith(F.year)) : null);
   }
   function drawRate() {
     const host = el('ch-rate'); host.replaceChildren();
-    const R = Q.filter(q => match(q, 'year')); const rows = d3.rollups(R, v => ({n: v.length, rep: pct(v.filter(q => q.replies > 0).length, v.length), sol: pct(v.filter(q => q.status === 'solved').length, v.length)}), q => q.year).sort((a, b) => a[0].localeCompare(b[0])).filter(r => r[1].n >= 5);
+    const R = Q.filter(q => match(q, ['year', 'month'])); const rows = d3.rollups(R, v => ({n: v.length, rep: pct(v.filter(q => q.replies > 0).length, v.length), sol: pct(v.filter(q => q.status === 'solved').length, v.length)}), q => q.year).sort((a, b) => a[0].localeCompare(b[0])).filter(r => r[1].n >= 5);
     if (!rows.length) { host.textContent = 'Not enough questions in the current view.'; return; }
     const W = Math.max(host.clientWidth, 280), H = 250, m = {t: 18, r: 14, b: 26, l: 46};
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Line chart of reply and solution rates by year');
@@ -312,16 +342,17 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
     [['rep', 'var(--accent2)'], ['sol', 'var(--ok)']].forEach(([k, c]) => {
       svg.append('path').datum(rows).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2.5).attr('d', d3.line().x(r => x(r[0])).y(r => y(r[1][k])));
-      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r[0])).attr('cy', r => y(r[1][k])).attr('r', 4.5).style('fill', c).style('stroke', 'var(--panel)').attr('stroke-width', 2)
-        .on('pointermove', (ev, r) => showTip(host, ev, r[0], [fmt(r[1].n) + ' questions', r[1].rep + '% got a reply', r[1].sol + '% accepted solution'])).on('pointerleave', () => hideTip(host));
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r[0])).attr('cy', r => y(r[1][k])).attr('r', r => F.year === r[0] ? 7 : 5).style('fill', c).style('stroke', 'var(--panel)').attr('stroke-width', 2).style('cursor', 'pointer').style('opacity', r => F.year && F.year !== r[0] ? .35 : 1)
+        .on('pointermove', (ev, r) => showTip(host, ev, r[0], [fmt(r[1].n) + ' questions', r[1].rep + '% got a reply', r[1].sol + '% accepted solution', F.year === r[0] ? 'Click to clear' : 'Click to filter'])).on('pointerleave', () => hideTip(host))
+        .on('click', (ev, r) => toggle('year', r[0], {month: ''}));
     });
     const lastR = rows[rows.length - 1]; svg.append('text').attr('x', x(lastR[0])).attr('y', y(lastR[1].sol) + 18).attr('text-anchor', 'end').style('fill', 'var(--ok)').style('font-weight', 700).text(lastR[1].sol + '%');
   }
-  function drawTTR(R) {
-    const host = el('ch-ttr'); host.replaceChildren();
+  function drawTTR() {
+    const host = el('ch-ttr'); host.replaceChildren(); const R = Q.filter(q => match(q, 'ttr'));
     const H0 = R.filter(q => q.status === 'solved' && q.hours != null).map(q => q.hours);
     if (!H0.length) { host.textContent = 'No solved questions in the current view.'; return; }
-    const B = [['< 1 hour', 1], ['1–6 hours', 6], ['6–24 hours', 24], ['1–3 days', 72], ['3–7 days', 168], ['1–4 weeks', 672], ['> 4 weeks', Infinity]];
+    const B = BUCKETS;
     const counts = B.map(([l, hi], i) => ({l, c: H0.filter(h => h >= (i ? B[i - 1][1] : 0) && h < hi).length}));
     const W = Math.max(host.clientWidth, 280), H = 250, m = {t: 22, r: 6, b: 26, l: 46};
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Histogram of time to accepted solution');
@@ -329,8 +360,9 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('~s'))).call(g => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
     const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#10b981', '#f97316']);
-    svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', c => x(c.l)).attr('width', x.bandwidth()).attr('y', c => y(c.c)).attr('height', c => y(0) - y(c.c)).attr('rx', 5).style('fill', (c, i) => cs(i))
-      .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions'])).on('pointerleave', () => hideTip(host));
+    svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', c => x(c.l)).attr('width', x.bandwidth()).attr('y', c => y(c.c)).attr('height', c => y(0) - y(c.c)).attr('rx', 5).style('fill', (c, i) => cs(i)).style('cursor', 'pointer').style('opacity', c => F.ttr && F.ttr !== c.l ? .3 : 1)
+      .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions', F.ttr === c.l ? 'Click to clear' : 'Click to list them'])).on('pointerleave', () => hideTip(host))
+      .on('click', (ev, c) => { toggle('ttr', c.l); if (F.ttr) go('all'); });
     svg.append('g').selectAll('text').data(counts).join('text').attr('x', c => x(c.l) + x.bandwidth() / 2).attr('y', c => y(c.c) - 5).attr('text-anchor', 'middle').text(c => pct(c.c, H0.length) + '%');
   }
   function drawTopics() {
@@ -347,7 +379,8 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
       const v = document.createElement('span'); v.className = 'val'; const b = document.createElement('b'); b.textContent = fmt(r.total); v.append(b, ' · ' + pct(r.solved, r.total) + '% solved');
       row.append(lab, wrap, v); row.onclick = () => setF({topic: F.topic === r.n ? '' : r.n}); host.append(row); });
   }
-  function drawHeat(R) {
+  function drawHeat() {
+    const R = Q.filter(q => match(q, 'slot'));
     const host = el('ch-heat'); host.replaceChildren(); if (!R.length) { host.textContent = 'No questions match the current filters.'; return; }
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const grid = days.map(() => Array(24).fill(0)); R.forEach(q => grid[q.wd][q.hr]++);
@@ -355,23 +388,29 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Heatmap of questions by weekday and hour in IST');
     const max = d3.max(grid.flat()) || 1; const col = d3.scaleSequential(d3.interpolateRgb('#eef2ff', getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4f46e5')).domain([0, max]);
     const cells = []; grid.forEach((r, d) => r.forEach((c, h) => cells.push({d, h, c})));
-    svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', c => m.l + c.h * cw + 1).attr('y', c => m.t + c.d * ch + 1).attr('width', Math.max(1, cw - 2)).attr('height', ch - 2).attr('rx', 3).style('fill', c => c.c ? col(c.c) : '#f8fafc')
-      .on('pointermove', (ev, c) => showTip(host, ev, days[c.d] + ' ' + String(c.h).padStart(2, '0') + ':00–' + String(c.h).padStart(2, '0') + ':59 IST', [fmt(c.c) + ' questions'])).on('pointerleave', () => hideTip(host));
-    svg.append('g').selectAll('text').data(days).join('text').attr('x', m.l - 6).attr('y', (d, i) => m.t + i * ch + ch / 2 + 4).attr('text-anchor', 'end').text(d => d);
+    svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', c => m.l + c.h * cw + 1).attr('y', c => m.t + c.d * ch + 1).attr('width', Math.max(1, cw - 2)).attr('height', ch - 2).attr('rx', 3).style('fill', c => c.c ? col(c.c) : '#f8fafc').style('cursor', 'pointer')
+      .style('opacity', c => !F.slot ? 1 : (F.slot.startsWith('d') ? 'd' + c.d === F.slot : c.d + '-' + c.h === F.slot) ? 1 : .25)
+      .attr('stroke', c => F.slot === c.d + '-' + c.h ? 'var(--ink)' : null).attr('stroke-width', 1.5)
+      .on('pointermove', (ev, c) => showTip(host, ev, days[c.d] + ' ' + String(c.h).padStart(2, '0') + ':00–' + String(c.h).padStart(2, '0') + ':59 IST', [fmt(c.c) + ' questions', F.slot === c.d + '-' + c.h ? 'Click to clear' : 'Click to list them'])).on('pointerleave', () => hideTip(host))
+      .on('click', (ev, c) => { toggle('slot', c.d + '-' + c.h); if (F.slot) go('all'); });
+    svg.append('g').selectAll('text').data(days).join('text').attr('x', m.l - 6).attr('y', (d, i) => m.t + i * ch + ch / 2 + 4).attr('text-anchor', 'end').text(d => d)
+      .style('cursor', 'pointer').style('font-weight', (d, i) => F.slot === 'd' + i ? 700 : null).on('click', (ev, d) => toggle('slot', 'd' + days.indexOf(d)))
+      .append('title').text(d => 'Show questions asked on ' + d);
     svg.append('g').selectAll('text').data(d3.range(0, 24, cw < 18 ? 3 : 2)).join('text').attr('x', h => m.l + h * cw + cw / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(h => String(h).padStart(2, '0'));
   }
   const avatar = name => { const s = document.createElement('span'); s.className = 'av'; let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; s.style.background = `linear-gradient(135deg,${PAL[h % PAL.length]},${PAL[(h >>> 4) % PAL.length]})`; s.textContent = name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || '?'; return s; };
   const tdNode = (node, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; if (typeof node === 'string') td.textContent = node; else td.append(node); return td; };
   const empty = (tb, n, msg) => { const tr = document.createElement('tr'); const td = tdNode(msg); td.colSpan = n; tr.append(td); tb.replaceChildren(tr); };
-  function drawSolvers(R) {
+  function drawSolvers() {
+    const R = Q.filter(q => match(q, 'solver'));
     const tb = el('tb-solvers'); const g = d3.rollups(R.filter(q => q.solver), v => ({n: v.length, t: median(v.map(q => q.hours).filter(h => h != null)), uid: v[0].solver[1]}), q => q.solver[0]).sort((a, b) => b[1].n - a[1].n).slice(0, 10);
     if (!g.length) return empty(tb, 3, 'No accepted solutions in the current view.');
-    tb.replaceChildren(...g.map(([name, v]) => { const tr = document.createElement('tr'); const who = document.createElement('span'); who.append(avatar(name), link(name, v.uid ? 'https://community.sap.com/t5/user/viewprofilepage/user-id/' + v.uid : '')); tr.append(tdNode(who, 'nw'), tdNode(fmt(v.n), 'num'), tdNode(fdur(v.t), 'num')); return tr; }));
+    tb.replaceChildren(...g.map(([name, v]) => { const tr = document.createElement('tr'); const who = document.createElement('span'); who.append(avatar(name), link(name, v.uid ? 'https://community.sap.com/t5/user/viewprofilepage/user-id/' + v.uid : '')); tr.append(tdNode(who, 'nw'), tdNode(fmt(v.n), 'num'), tdNode(fdur(v.t), 'num')); tr.className = 'clk' + (F.solver === name ? ' on' : ''); tr.title = F.solver === name ? 'Clear this filter' : 'Show the questions ' + name + ' solved'; tr.onclick = e => { if (e.target.closest('a')) return; toggle('solver', name); if (F.solver) go('all'); }; return tr; }));
   }
   function drawOpen(R) {
     const tb = el('tb-open'); const rows = R.filter(q => q.status !== 'solved').sort((a, b) => b.views - a.views).slice(0, 10);
     if (!rows.length) return empty(tb, 3, 'Every question in this view has an accepted solution.');
-    tb.replaceChildren(...rows.map(q => { const tr = document.createElement('tr'); tr.append(tdNode(link(q.title, q.url), 't'), tdNode(fmt(q.views), 'num'), tdNode(fmt(q.replies), 'num')); return tr; }));
+    tb.replaceChildren(...rows.map(q => { const tr = document.createElement('tr'); tr.append(tdNode(link(q.title, q.url), 't'), tdNode(fmt(q.views), 'num'), tdNode(fmt(q.replies), 'num')); tr.className = 'clk'; tr.onclick = e => { if (!e.target.closest('a') && q.url) window.open(q.url, '_blank', 'noopener'); }; return tr; }));
   }
   function drawAll(R) {
     const tb = el('tb-all'); const {key, dir} = UI.sort; const sk = {status: q => ORDER.indexOf(q.status), hours: q => q.hours == null ? Infinity * dir : q.hours};
@@ -382,7 +421,7 @@ details{font-size:13px;color:var(--muted)}details p{line-height:1.55;max-width:6
     if (!rows.length) return empty(tb, 7, 'No questions match the current filters.');
     const pill = s => { const p = document.createElement('span'); p.className = 'pill ' + {solved: 'p-ok', replied: 'p-mid', none: 'p-bad'}[s]; p.textContent = {solved: 'Solved', replied: 'Replied', none: 'No reply'}[s]; return p; };
     tb.replaceChildren(...rows.slice(UI.page * UI.size, (UI.page + 1) * UI.size).map(q => { const tr = document.createElement('tr');
-      tr.append(tdNode(link(q.title, q.url), 't'), tdNode(link(q.author, q.author_url), 'nw'), tdNode(fdate(q.date), 'nw'), tdNode(pill(q.status)), tdNode(fmt(q.replies), 'num'), tdNode(fmt(q.views), 'num'), tdNode(q.status === 'solved' ? fdur(q.hours) : '—', 'num')); return tr; }));
+      tr.append(tdNode(link(q.title, q.url), 't'), tdNode(link(q.author, q.author_url), 'nw'), tdNode(fdate(q.date), 'nw'), tdNode(pill(q.status)), tdNode(fmt(q.replies), 'num'), tdNode(fmt(q.views), 'num'), tdNode(q.status === 'solved' ? fdur(q.hours) : '—', 'num')); tr.className = 'clk'; tr.onclick = e => { if (!e.target.closest('a') && q.url) window.open(q.url, '_blank', 'noopener'); }; return tr; }));
   }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
   render();
