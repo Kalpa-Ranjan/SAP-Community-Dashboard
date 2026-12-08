@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E %3Cdefs%3E  %3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E   %3Cstop offset='0' stop-color='%234F46E5'/%3E   %3Cstop offset='.55' stop-color='%237C3AED'/%3E   %3Cstop offset='1' stop-color='%23DB2777'/%3E  %3C/linearGradient%3E %3C/defs%3E %3Crect width='64' height='64' rx='15' fill='url%28%23g%29'/%3E %3Crect x='13' y='34' width='9' height='17' rx='2.5' fill='%23fff' opacity='.85'/%3E %3Crect x='27.5' y='25' width='9' height='26' rx='2.5' fill='%23fff' opacity='.92'/%3E %3Crect x='42' y='14' width='9' height='37' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-insights-icon-300x300.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231F4E79'/%3E%3Cstop offset='1' stop-color='%230F2747'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='url%28%23g%29'/%3E%3Crect x='13' y='34' width='9' height='17' rx='1.5' fill='%23fff' opacity='.7'/%3E%3Crect x='27.5' y='25' width='9' height='26' rx='1.5' fill='%23fff' opacity='.85'/%3E%3Crect x='42' y='14' width='9' height='37' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-community-insights-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI blog posts on SAP Community – statistics</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
@@ -57,7 +57,7 @@ html, body { margin: 0; background: var(--color-bg); }
 </style>
 </head>
 <body>
-<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"> <defs>  <linearGradient id="sng" x1="0" y1="0" x2="1" y2="1">   <stop offset="0" stop-color="#4F46E5"/>   <stop offset=".55" stop-color="#7C3AED"/>   <stop offset="1" stop-color="#DB2777"/>  </linearGradient> </defs> <rect width="64" height="64" rx="15" fill="url(#sng)"/> <rect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".85"/> <rect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#fff" opacity=".92"/> <rect x="42" y="14" width="9" height="37" rx="2.5" fill="#fff"/></svg><span>SAP RAP Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/" class="on" aria-current="page">AI</a><a href="/integration-dashboard/">Integration</a></div></div></nav>
+<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0F2747"/></linearGradient></defs><rect width="64" height="64" rx="12" fill="url(#sng)"/><rect x="13" y="34" width="9" height="17" rx="1.5" fill="#fff" opacity=".7"/><rect x="27.5" y="25" width="9" height="26" rx="1.5" fill="#fff" opacity=".85"/><rect x="42" y="14" width="9" height="37" rx="1.5" fill="#fff"/></svg><span>SAP Community Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/" class="on" aria-current="page">AI</a><a href="/integration-dashboard/">Integration</a></div></div></nav>
 <script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
 
 <div class="rb-page">
@@ -178,8 +178,8 @@ window.dash = (function () {
 <div class="rb">
   <header id="intro">
     <h1 class="rb-title">AI Dashboard</h1>
-    <p class="rb-intro">Explore 560 blog posts from the SAP Community Artificial Intelligence group: Joule, AI agents, the generative AI hub, SAP AI Core and more. Click any chart, topic or board to filter, and open posts and author profiles directly.</p>
-    <p class="rb-lede" data-read lang="en"><b data-draw="k-posts" data-source="c_kpi" data-field="posts" data-row="0">—</b> blog posts in the <a href="https://community.sap.com/t5/artificial-intelligence/gh-p/ai" target="_blank" rel="noopener">Artificial Intelligence group</a> match this view. <b data-draw="k-ythis" data-source="c_kpi" data-field="posts_this_year" data-row="0">—</b> were published in <span data-draw="k-yr" data-source="c_kpi" data-field="this_year" data-row="0">—</span> (up to <span data-draw="k-latest" data-source="c_kpi" data-field="latest" data-row="0">—</span>), against <b data-draw="k-ylast" data-source="c_kpi" data-field="posts_last_year" data-row="0">—</b> the year before. The most common topic is <span data-draw="k-toptopic" data-source="c_topics" data-field="topic" data-row="0">—</span>.</p>
+    <p class="rb-intro">Statistical overview of 560 blog posts from the SAP Community Artificial Intelligence group, covering SAP Joule, AI agents, the generative AI hub, SAP AI Core and related subjects. Select any chart, topic or board to filter the results; posts and author profiles open on SAP Community.</p>
+    <p class="rb-lede" data-read lang="en"><b data-draw="k-posts" data-source="c_kpi" data-field="posts" data-row="0">—</b> blog posts in the <a href="https://community.sap.com/t5/artificial-intelligence/gh-p/ai" target="_blank" rel="noopener">Artificial Intelligence group</a> match this view. <b data-draw="k-ythis" data-source="c_kpi" data-field="posts_this_year" data-row="0">—</b> were published in <span data-draw="k-yr" data-source="c_kpi" data-field="this_year" data-row="0">—</span> (up to <span data-draw="k-latest" data-source="c_kpi" data-field="latest" data-row="0">—</span>), compared with <b data-draw="k-ylast" data-source="c_kpi" data-field="posts_last_year" data-row="0">—</b> in the previous year. The most common topic is <span data-draw="k-toptopic" data-source="c_topics" data-field="topic" data-row="0">—</span>.</p>
     <nav class="rb-tabs"><a class="on" href="./">Blog posts</a><a href="qa.php">Forum</a></nav>
   </header>
 
@@ -197,20 +197,20 @@ window.dash = (function () {
   <section id="kpis" class="rb-kpis">
     <div class="rb-card" id="kpi-posts"><p class="rb-kpi-label">Blog posts</p><p class="rb-kpi-val dash-skeleton" data-draw="t-posts" data-source="c_kpi" data-field="posts" data-row="0">—</p><p class="rb-kpi-sub">In the current view</p></div>
     <div class="rb-card" id="kpi-views"><p class="rb-kpi-label">Total views</p><p class="rb-kpi-val dash-skeleton" data-draw="t-views" data-source="c_kpi" data-field="views" data-row="0">—</p><p class="rb-kpi-sub">Across these posts</p></div>
-    <div class="rb-card" id="kpi-median"><p class="rb-kpi-label">Median views per post</p><p class="rb-kpi-val dash-skeleton" data-draw="t-median" data-source="c_kpi" data-field="median_views" data-row="0">—</p><p class="rb-kpi-sub">Half of posts get more</p></div>
-    <div class="rb-card" id="kpi-authors"><p class="rb-kpi-label">Authors</p><p class="rb-kpi-val dash-skeleton" data-draw="t-authors" data-source="c_kpi" data-field="authors" data-row="0">—</p><p class="rb-kpi-sub">Distinct people who posted</p></div>
-    <div class="rb-card" id="kpi-likes"><p class="rb-kpi-label">Average likes per post</p><p class="rb-kpi-val dash-skeleton" data-draw="t-likes" data-source="c_kpi" data-field="avg_likes" data-row="0">—</p><p class="rb-kpi-sub">Kudos on SAP Community</p></div>
+    <div class="rb-card" id="kpi-median"><p class="rb-kpi-label">Median views per post</p><p class="rb-kpi-val dash-skeleton" data-draw="t-median" data-source="c_kpi" data-field="median_views" data-row="0">—</p><p class="rb-kpi-sub">Half of all posts exceed this figure</p></div>
+    <div class="rb-card" id="kpi-authors"><p class="rb-kpi-label">Authors</p><p class="rb-kpi-val dash-skeleton" data-draw="t-authors" data-source="c_kpi" data-field="authors" data-row="0">—</p><p class="rb-kpi-sub">Distinct contributing authors</p></div>
+    <div class="rb-card" id="kpi-likes"><p class="rb-kpi-label">Average likes per post</p><p class="rb-kpi-val dash-skeleton" data-draw="t-likes" data-source="c_kpi" data-field="avg_likes" data-row="0">—</p><p class="rb-kpi-sub">Kudos received on SAP Community</p></div>
   </section>
 
   <section class="rb-grid">
     <div class="rb-card" id="by-year">
       <h2 class="rb-h2">Posts per year</h2>
-      <p class="rb-note">Click a bar to see that year's posts. The latest year is only partly complete.</p>
+      <p class="rb-note">Select a bar to list the posts for that year. The current year is incomplete.</p>
       <div class="rb-chart dash-skeleton" data-draw="ch-year" data-source="c_year"></div>
     </div>
     <div class="rb-card" id="by-month">
       <h2 class="rb-h2">Posts per month, last 24 months</h2>
-      <p class="rb-note">Click a bar to see that month's posts.</p>
+      <p class="rb-note">Select a bar to list the posts for that month.</p>
       <div class="rb-chart dash-skeleton" data-draw="ch-month" data-source="c_month"></div>
     </div>
   </section>
@@ -218,19 +218,19 @@ window.dash = (function () {
   <section class="rb-grid">
     <div class="rb-card" id="by-topic">
       <h2 class="rb-h2">Topics in post titles</h2>
-      <p class="rb-note">Click a topic to see its posts. Counts posts whose title mentions it, with average views; a post can fall under several topics.</p>
+      <p class="rb-note">Select a topic to list its posts. Topics are identified from post titles and shown with average views; a post may be assigned to several topics.</p>
       <div class="rb-hbars dash-skeleton" data-draw="ch-topic" data-source="c_topics"></div>
     </div>
     <div class="rb-card" id="by-board">
       <h2 class="rb-h2">Where posts are published</h2>
-      <p class="rb-note">Click a board to see its posts, or ↗ to open it on SAP Community.</p>
+      <p class="rb-note">Select a board to list its posts, or ↗ to open the board on SAP Community.</p>
       <div class="rb-hbars dash-skeleton" data-draw="ch-board" data-source="c_board"></div>
     </div>
   </section>
 
   <section class="rb-card" id="top-authors">
     <h2 class="rb-h2">Most active authors</h2>
-    <p class="rb-note">Top 10 by number of posts. Names open the author's SAP Community profile; the post count filters the page to their posts.</p>
+    <p class="rb-note">The ten authors with the most posts. Names link to each author's SAP Community profile; the post count filters the page to that author's posts.</p>
     <div class="rb-tablewrap">
       <table class="rb-table" data-source="c_authors" data-row-key="author">
         <thead><tr><th data-field="author">Author</th><th class="num" data-field="posts">Posts</th><th class="num" data-field="views">Total views</th><th class="num" data-field="likes">Likes</th><th data-field="last_post">Latest post</th></tr></thead>
@@ -242,7 +242,7 @@ window.dash = (function () {
   <section class="rb-grid">
     <div class="rb-card" id="top-viewed">
       <h2 class="rb-h2">Most viewed posts</h2>
-      <p class="rb-note">Views add up over time, so older posts have had longer to collect them.</p>
+      <p class="rb-note">Views accumulate over time; older posts have therefore had longer to accrue them.</p>
       <div class="rb-tablewrap">
         <table class="rb-table" data-source="c_topviews" data-row-key="id">
           <thead><tr><th data-field="title">Post</th><th data-field="author">Author</th><th class="num" data-field="views">Views</th></tr></thead>
@@ -252,7 +252,7 @@ window.dash = (function () {
     </div>
     <div class="rb-card" id="top-liked">
       <h2 class="rb-h2">Most liked posts</h2>
-      <p class="rb-note">Ranked by likes (kudos), with comments alongside.</p>
+      <p class="rb-note">Ranked by likes (kudos), with the number of comments shown alongside.</p>
       <div class="rb-tablewrap">
         <table class="rb-table" data-source="c_toplikes" data-row-key="id">
           <thead><tr><th data-field="title">Post</th><th data-field="author">Author</th><th class="num" data-field="likes">Likes</th><th class="num" data-field="comments">Comments</th></tr></thead>
@@ -263,8 +263,8 @@ window.dash = (function () {
   </section>
 
   <section class="rb-card" id="all-posts">
-    <h2 class="rb-h2">All posts in this view</h2>
-    <p class="rb-note">Click a column heading to sort. Titles open the post, authors their profile, boards the board.</p>
+    <h2 class="rb-h2">All posts in the current view</h2>
+    <p class="rb-note">Select a column heading to sort. Titles, authors and boards link to the corresponding pages on SAP Community.</p>
     <div class="rb-tablewrap">
       <table class="rb-table" id="rb-all" data-source="p_filtered" data-row-key="id">
         <thead><tr>
@@ -287,8 +287,8 @@ window.dash = (function () {
   </section>
 
   <details id="method">
-    <summary>How these numbers were collected</summary>
-    <p>This is a snapshot taken on 8 December 2026 from SAP Community's public search API (LiQL). It covers top-level blog posts published on the Artificial Intelligence group's Blog Posts board. Q&amp;A threads and comments are not counted as posts. Views, likes and comments are totals as of the snapshot. Posts about the topic that were published on other boards are not included.</p>
+    <summary>Methodology</summary>
+    <p>The data is a snapshot taken on 8 December 2026 from SAP Community's public search API (LiQL). It covers top-level blog posts published on the Artificial Intelligence group's Blog Posts board. Q&amp;A threads and comments are not counted as posts. Views, likes and comments are totals as of the snapshot. Posts about the topic that were published on other boards are not included.</p>
     <p>Topics are matched with keywords in each post's title, so a post is counted under a topic only when its title mentions it. Filters combine: year, month, board, topic and search all apply together.</p>
   </details>
 </div>
@@ -458,7 +458,7 @@ window.rbFmt = {
   date: (s) => s ? d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')) : '—',
   month: (s) => d3.utcFormat('%b %Y')(new Date(s + '-01T00:00:00Z'))
 };
-window.rbPalette = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444', '#14b8a6', '#f97316', '#84cc16', '#06b6d4', '#a855f7', '#e11d48', '#0ea5e9', '#22c55e'];
+window.rbPalette = ['#1f4e79', '#3f6e9a', '#5b7a99', '#2c5f6f', '#7a8ea3', '#14325c', '#4a7c8c', '#6b7f95', '#2a4d6e', '#8a9bb0', '#355c7d', '#56738f', '#23415f', '#7891a8', '#46637f'];
 window.rbUi = {sort: {key: 'date', dir: -1}, page: 0, size: 20, sig: ''};
 
 window.rbLink = function (text, url) {
@@ -499,7 +499,7 @@ window.rbVbar = function (el, id, xKey, yKey, o) {
   el.replaceChildren();
   const rows = st.data, sel = o.selected(), W = Math.max(el.clientWidth, 260), H = 240, m = {t: 18, r: 6, b: 26, l: 34};
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
-  const gid = 'grad-' + id, grad = o.grad || ['#8b5cf6', '#3b82f6'];
+  const gid = 'grad-' + id, grad = o.grad || ['#1f4e79', '#0f2747'];
   const lg = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
   lg.append('stop').attr('offset', '0%').attr('stop-color', grad[0]);
   lg.append('stop').attr('offset', '100%').attr('stop-color', grad[1]);
@@ -520,7 +520,7 @@ window.rbVbar = function (el, id, xKey, yKey, o) {
       tip.style('display', null).selectAll('*').remove();
       tip.append('div').text(o.tipTitle(r));
       tip.append('span').text(o.tipBody(r));
-      tip.append('span').text(o.isSel(r, sel) ? 'Click to clear' : 'Click to see these posts');
+      tip.append('span').text(o.isSel(r, sel) ? 'Select to clear' : 'Select to list these posts');
       const [px, py] = d3.pointer(ev, el);
       const tw = tip.node().offsetWidth;
       tip.style('left', Math.min(Math.max(0, px - tw / 2), el.clientWidth - tw) + 'px').style('top', Math.max(0, py - 70) + 'px');
@@ -638,7 +638,7 @@ dash.draw('chips', (el) => {
   const names = {year: 'Year', month: 'Month', board: 'Board', topic: 'Topic', q: 'Search'};
   el.replaceChildren();
   const active = Object.keys(names).filter(k => f[k]);
-  if (!active.length) { el.append(document.createTextNode('No filters: showing every AI blog post.')); return; }
+  if (!active.length) { el.append(document.createTextNode('No filters applied; all AI blog posts are shown.')); return; }
   el.append(document.createTextNode('Filtered by'));
   active.forEach(k => {
     const chip = document.createElement('span'); chip.className = 'rb-chip';
@@ -665,7 +665,7 @@ dash.onData(() => {
 // Charts
 dash.draw('ch-year', (el) => rbVbar(el, 'c_year', 'year', 'posts', {
   aria: 'Bar chart of AI blog posts per year; click a bar to filter by that year',
-  tick: (d) => d, labelWidth: 36, grad: ['#c084fc', '#7e22ce'],
+  tick: (d) => d, labelWidth: 36, grad: ['#1f4e79', '#0f2747'],
   selected: () => dash.params().year || (dash.params().month || '').slice(0, 4),
   isSel: (r, s) => r.year === s,
   click: (r) => rbToggle('year', r.year),
@@ -673,7 +673,7 @@ dash.draw('ch-year', (el) => rbVbar(el, 'c_year', 'year', 'posts', {
 }));
 dash.draw('ch-month', (el) => rbVbar(el, 'c_month', 'month', 'posts', {
   aria: 'Bar chart of AI blog posts per month over the last 24 months; click a bar to filter by that month',
-  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#fb923c', '#db2777'],
+  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#1f4e79', '#0f2747'],
   selected: () => dash.params().month || dash.params().year || '',
   isSel: (r, s) => !!s && r.month.startsWith(s),
   click: (r) => rbToggle('month', r.month),
@@ -908,11 +908,11 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
   }
   function kpiRow() { var st = dash.data('c_kpi'); return st.status === 'ok' && st.data && st.data[0] ? st.data[0] : null; }
   var tiles = {
-    'kpi-posts': ['Show every post, newest first', function () { sortAll('date', -1); go('all-posts'); }],
-    'kpi-views': ['See the most viewed posts', function () { go('top-viewed'); }],
-    'kpi-median': ['List posts by views', function () { sortAll('views', -1); go('all-posts'); }],
-    'kpi-authors': ['See the most active authors', function () { go('top-authors'); }],
-    'kpi-likes': ['See the most liked posts', function () { go('top-liked'); }]
+    'kpi-posts': ['View all posts, newest first', function () { sortAll('date', -1); go('all-posts'); }],
+    'kpi-views': ['View the most viewed posts', function () { go('top-viewed'); }],
+    'kpi-median': ['Sort posts by views', function () { sortAll('views', -1); go('all-posts'); }],
+    'kpi-authors': ['View the most active authors', function () { go('top-authors'); }],
+    'kpi-likes': ['View the most liked posts', function () { go('top-liked'); }]
   };
   Object.keys(tiles).forEach(function (id) {
     document.querySelectorAll('#' + id).forEach(function (c) {
@@ -962,5 +962,72 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 })();
 </script>
 <script>dash._render();</script>
+
+<style id="formal-theme">
+/* Formal theme: navy and slate, flat surfaces */
+:root{--fx-navy:#0f2747;--fx-blue:#1f4e79;--fx-steel:#8eacc9;--fx-light:#e8edf3;--fx-line:#d9dee5;--fx-bg:#f4f6f8;--fx-ink:#1b2430;--fx-muted:#5f6b7a;--fx-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{background:var(--fx-bg)!important}
+body{color:var(--fx-ink)}
+#intro,.hero{background:var(--fx-navy)!important;border-radius:6px!important;box-shadow:none!important;border-left:6px solid var(--fx-steel)}
+#intro::after,.hero::after{display:none!important}
+#intro::before,.badge{background:none!important;border:0!important;padding:0!important;border-radius:0!important;letter-spacing:.16em!important;color:#b8c7d9!important;font-size:12px!important;font-weight:600}
+#intro .rb-title,.hero h1{font-family:var(--fx-sans)!important;font-weight:600!important;letter-spacing:-.01em;color:#fff!important}
+#intro .rb-intro,#intro .rb-lede,.hero p{color:#d5deea!important}
+#intro .rb-lede b,.hero b{color:#fff!important}
+.rb-tabs a,.tabs a{border-radius:4px!important;border-color:rgba(255,255,255,.35)!important}
+.rb-tabs a.on,.tabs a.on{background:#fff!important;color:var(--fx-navy)!important}
+.rb-card,.card,details#method{border-radius:6px!important;box-shadow:none!important;border:1px solid var(--fx-line)!important;background:#fff}
+#filters{background:#fff!important}
+.rb-field,.field{color:var(--fx-muted)!important}
+.dash-select,.rb-search,.field select,.field input{border-radius:4px!important;border-color:var(--fx-line)!important}
+.dash-select:focus,.rb-search:focus,.field select:focus,.field input:focus{outline:none;border-color:var(--fx-blue)!important;box-shadow:0 0 0 3px rgba(31,78,121,.15)!important}
+#rb-clear,.btn{background:var(--fx-navy)!important;color:#fff!important;border-radius:4px!important;box-shadow:none!important}
+.rb-chip,.chip,.rb-lf-chip,.lchip{background:var(--fx-light)!important;border:1px solid #cfd8e3!important;color:var(--fx-ink)!important;border-radius:4px!important}
+.rb-lf-all,.lall{background:#fff!important;border:1px solid #cfd8e3!important;color:var(--fx-navy)!important;border-radius:4px!important}
+.rb-lf-all:hover,.lall:hover,.rb-lf-chip:hover,.lchip:hover{background:#dde5ee!important}
+.rb-kpis .rb-card,.kpi{background:#fff!important;--k:var(--fx-navy)!important}
+.rb-kpis .rb-card::before,.kpi::before{height:3px!important;background:var(--fx-blue)!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{color:var(--fx-navy)!important;font-family:var(--fx-sans)!important;font-weight:600}
+.rb .rb-kpi-go,.kpi .go,.kpi button,.kpi a{color:var(--fx-blue)!important}
+.rb-kpis .rb-card:hover,.rb .rb-click:hover{transform:none!important;box-shadow:0 0 0 1px var(--fx-blue)!important}
+.rb-h2::before,.h2::before{width:4px!important;height:18px!important;border-radius:0!important;background:var(--fx-blue)!important}
+.rb-h2,.h2{color:var(--fx-navy)}
+.insights b{color:var(--fx-navy)!important}
+.rb-hrow:hover,.hrow:hover{background:#f0f3f7!important}
+.rb-hrow.sel,.hrow.sel{background:var(--fx-light)!important;outline:1px solid #b8c6d6!important}
+.rb-hrow .lab:hover{color:var(--fx-blue)!important}
+.rb-hrow .ext{color:var(--fx-blue)!important}
+.rb-hrow .track,.hrow .track{border-radius:2px!important}
+.rb-hrow .bar{border-radius:2px!important}
+.rb-table thead th,th{background:#eef1f5!important;color:#3d4a5c!important}
+.rb-table tbody tr:nth-child(even) td{background:#fafbfc!important}
+.rb-table tbody tr:hover td,tbody tr:hover td{background:#eef3f8!important}
+.rb-table td.t a,.rb-table th button:hover{color:var(--fx-navy)!important}
+.rb-table td.t a:hover,.rb-table td.b a{color:var(--fx-blue)!important}
+#top-viewed td.num,#top-liked td.num:nth-child(3){color:var(--fx-blue)!important}
+#top-authors .rb-linkbtn{background:var(--fx-light)!important;color:var(--fx-navy)!important;border-radius:4px!important}
+.rb-pager .rb-btn,.pager button,.rb-btn{border-radius:4px!important;border-color:#cfd8e3!important;color:var(--fx-navy)!important}
+.rb-tip,.tip{border-radius:4px!important}
+.rb-tip div{color:var(--fx-navy)!important}
+details#method summary,details summary{color:var(--fx-navy)!important}
+.rb-foot{border-image:none!important;border-top:1px solid var(--fx-line)!important}
+.p-ok{background:#e3ebf4!important;color:#14325c!important}.p-mid{background:#eef1f5!important;color:#3d4a5c!important}.p-bad{background:#f3eee4!important;color:#6b5428!important}
+.sitenav{background:#fff!important;border-bottom:1px solid var(--fx-line)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sitenav .sn-brand{color:var(--fx-navy)!important;font-weight:600!important}
+.sitenav .sn-brand svg{box-shadow:none!important;border-radius:6px!important}
+.sitenav .sn-links a{border-radius:4px!important;color:#3d4a5c!important}
+.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:var(--fx-light)!important;color:var(--fx-navy)!important}
+@media (prefers-color-scheme:dark){
+ :root{--fx-line:#24344a;--fx-bg:#0d1520;--fx-ink:#e2e8f0;--fx-muted:#9aa8b8;--fx-light:#1a2a3f}
+ .rb-card,.card,details#method,#filters,.rb-kpis .rb-card,.kpi,.sitenav{background:#121e2d!important}
+ .rb-kpis .rb-card .rb-kpi-val,.kpi .v,.rb-h2,.h2,.insights b,.sitenav .sn-brand,.rb-table td.t a{color:#e2e8f0!important}
+ .rb-table thead th,th{background:#17263a!important;color:#b8c4d2!important}
+ .rb-table tbody tr:nth-child(even) td{background:#101b29!important}
+ .rb-table tbody tr:hover td,tbody tr:hover td,.rb-hrow:hover,.hrow:hover{background:#1a2a3f!important}
+ .rb-chip,.chip,.rb-lf-chip,.lchip,.rb-lf-all,.lall,#top-authors .rb-linkbtn,.rb-pager .rb-btn,.rb-btn{background:#1a2a3f!important;border-color:#2c405a!important;color:#e2e8f0!important}
+ .sitenav .sn-links a{color:#b8c4d2!important}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#1a2a3f!important;color:#fff!important}
+ .rb-table td.t a:hover,.rb-table td.b a,.rb .rb-kpi-go,.rb-hrow .ext,#top-viewed td.num,#top-liked td.num:nth-child(3){color:#9cc0e6!important}
+}
+</style>
 </body>
 </html>
