@@ -179,12 +179,12 @@ window.dash = (function () {
   <section class="rb-grid">
     <div class="rb-card" id="by-year">
       <h2 class="rb-h2">Posts per year</h2>
-      <p class="rb-note">Click a bar to show only that year. The latest year is only partly complete.</p>
+      <p class="rb-note">Click a bar to see that year's posts. The latest year is only partly complete.</p>
       <div class="rb-chart dash-skeleton" data-draw="ch-year" data-source="c_year"></div>
     </div>
     <div class="rb-card" id="by-month">
       <h2 class="rb-h2">Posts per month, last 24 months</h2>
-      <p class="rb-note">Click a bar to show only that month.</p>
+      <p class="rb-note">Click a bar to see that month's posts.</p>
       <div class="rb-chart dash-skeleton" data-draw="ch-month" data-source="c_month"></div>
     </div>
   </section>
@@ -192,12 +192,12 @@ window.dash = (function () {
   <section class="rb-grid">
     <div class="rb-card" id="by-topic">
       <h2 class="rb-h2">Topics in post titles</h2>
-      <p class="rb-note">Click a topic to filter. Counts posts whose title mentions it, with average views; a post can fall under several topics.</p>
+      <p class="rb-note">Click a topic to see its posts. Counts posts whose title mentions it, with average views; a post can fall under several topics.</p>
       <div class="rb-hbars dash-skeleton" data-draw="ch-topic" data-source="c_topics"></div>
     </div>
     <div class="rb-card" id="by-board">
       <h2 class="rb-h2">Where posts are published</h2>
-      <p class="rb-note">Click a board to filter, or ↗ to open it on SAP Community.</p>
+      <p class="rb-note">Click a board to see its posts, or ↗ to open it on SAP Community.</p>
       <div class="rb-hbars dash-skeleton" data-draw="ch-board" data-source="c_board"></div>
     </div>
   </section>
@@ -498,7 +498,7 @@ window.rbVbar = function (el, id, xKey, yKey, o) {
       tip.style('display', null).selectAll('*').remove();
       tip.append('div').text(o.tipTitle(r));
       tip.append('span').text(o.tipBody(r));
-      tip.append('span').text(o.isSel(r, sel) ? 'Click to clear' : 'Click to filter');
+      tip.append('span').text(o.isSel(r, sel) ? 'Click to clear' : 'Click to see these posts');
       const [px, py] = d3.pointer(ev, el);
       const tw = tip.node().offsetWidth;
       tip.style('left', Math.min(Math.max(0, px - tw / 2), el.clientWidth - tw) + 'px').style('top', Math.max(0, py - 70) + 'px');
@@ -522,7 +522,7 @@ window.rbHbars = function (el, id, labelKey, valKey, o) {
     const row = document.createElement('div');
     row.className = 'rb-hrow' + (sel === r[labelKey] ? ' sel' : (sel ? ' dim' : ''));
     const lab = document.createElement('button'); lab.type = 'button'; lab.className = 'lab'; lab.textContent = r[labelKey];
-    lab.title = sel === r[labelKey] ? 'Clear this filter' : 'Filter to ' + r[labelKey];
+    lab.title = sel === r[labelKey] ? 'Clear this filter' : 'See the posts for ' + r[labelKey];
     lab.addEventListener('click', () => o.click(r));
     const track = document.createElement('span'); track.className = 'track';
     track.addEventListener('click', () => o.click(r));
@@ -868,6 +868,10 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 .rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-views"] tr, .rb [data-draw="tb-likes"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
 @keyframes rbFlash { 0% { box-shadow: 0 0 0 0 rgba(99,102,241,.55); } 100% { box-shadow: 0 0 0 14px rgba(99,102,241,0); } }
 .rb .rb-flash { animation: rbFlash 1.1s ease-out 1; }
+.rb .rb-back { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; color: #4f46e5; background: #eef2ff; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.rb .rb-back:hover { background: #e0e7ff; }
+.rb #all-posts .rb-h2 { display: flex; align-items: center; gap: 10px; }
+.rb [data-draw="ch-year"], .rb [data-draw="ch-month"] { cursor: pointer; }
 </style>
 <script>
 (function () {
@@ -902,6 +906,17 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
       tb.addEventListener('click', function (e) { if (e.target.closest('a, button')) return; var tr = e.target.closest('tr[data-key]'); if (tr) fn(tr); });
     });
   }
+  var baseToggle = window.rbToggle;
+  window.rbToggle = function (name, value) {
+    var was = dash.params()[name];
+    baseToggle(name, value);
+    if (was !== value) setTimeout(function () { go('all-posts'); }, 60);
+  };
+  document.querySelectorAll('#all-posts .rb-h2').forEach(function (h) {
+    var back = document.createElement('button'); back.type = 'button'; back.className = 'rb-back'; back.textContent = '↑ Back to charts';
+    back.addEventListener('click', function () { go('by-year'); });
+    h.appendChild(back);
+  });
   rowClick('[data-draw="tb-authors"]', function (tr) { dash.setParams({q: decodeURIComponent(tr.getAttribute('data-key'))}); go('all-posts'); });
   rowClick('[data-draw="tb-views"], [data-draw="tb-likes"], [data-draw="tb-all"]', function (tr) { var a = tr.querySelector('td.t a'); if (a) window.open(a.href, '_blank', 'noopener'); });
 })();
