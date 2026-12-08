@@ -94,6 +94,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .chart rect,.chart circle{transition:opacity .15s}
 @keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 .flash{animation:flash 1.1s ease-out 1}
+.back{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
   <section class="grid2">
     <div class="card"><h2 class="h2">Questions per year, by outcome</h2>
-      <p class="note">Click a bar to filter by year. The latest year is only partly complete.</p>
+      <p class="note">Click a bar to see that year's questions. The latest year is only partly complete.</p>
       <div class="legend" id="lg-status"></div><div class="chart" id="ch-year"></div></div>
     <div class="card"><h2 class="h2">How often questions get solved</h2>
       <p class="note">Share of each year's questions that got any reply, and that got an accepted solution.</p>
@@ -138,7 +139,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
   <section class="grid2">
     <div class="card"><h2 class="h2">Questions per month, last 24 months</h2>
-      <p class="note">Stacked by outcome. Recent questions have had less time to be answered.</p>
+      <p class="note">Stacked by outcome; click a bar to see that month's questions. Recent questions have had less time to be answered.</p>
       <div class="chart" id="ch-month"></div></div>
     <div class="card" id="ttr-card"><h2 class="h2">Time to an accepted solution</h2>
       <p class="note">From the question being posted to the reply that was marked as the solution.</p>
@@ -147,7 +148,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
   <section class="grid2">
     <div class="card"><h2 class="h2">Topics and how well they get solved</h2>
-      <p class="note">Bar length is the number of questions; colours split them by outcome. Click a topic to filter. A question can fall under several topics.</p>
+      <p class="note">Bar length is the number of questions; colours split them by outcome. Click a topic to see its questions. A question can fall under several topics.</p>
       <div class="legend" id="lg-status2"></div><div id="ch-topic"></div></div>
     <div class="card"><h2 class="h2">When questions are asked</h2>
       <p class="note">Questions by weekday and hour, India Standard Time (IST). Darker means more questions.</p>
@@ -164,7 +165,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="card" id="all">
-    <h2 class="h2">Every question in this view</h2>
+    <h2 class="h2">Every question in this view <button type="button" class="back" id="back">↑ Back to charts</button></h2>
     <p class="note">Click a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
     <div class="tablewrap"><table id="tb-all-t"><thead><tr>
       <th data-sort="title"><button type="button">Question</button></th>
@@ -221,7 +222,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
       (sk.includes('solver') || !F.solver || (q.solver && q.solver[0] === F.solver)) &&
       (!F.q || (q.title + ' ' + q.author).toLowerCase().includes(F.q.toLowerCase())); };
   const go = id => { const t = el(id); if (!t) return; t.scrollIntoView({behavior: 'smooth', block: 'start'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); };
-  const toggle = (k, v, extra) => setF(Object.assign({[k]: F[k] === v ? '' : v}, F[k] === v ? {} : (extra || {})));
+  const toggle = (k, v, extra) => { const on = F[k] !== v; setF(Object.assign({[k]: on ? v : ''}, on ? (extra || {}) : {})); if (on) setTimeout(() => go('all'), 60); };
   const sortAll = (key, dir) => { UI.sort = {key, dir}; UI.page = 0; document.querySelectorAll('#tb-all-t th[data-sort]').forEach(h => { h.removeAttribute('aria-sort'); if (h.dataset.sort === key) h.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); }); drawAll(cur); };
   function setF(o) { Object.assign(F, o); UI.page = 0; const h = new URLSearchParams(); Object.keys(F).forEach(k => F[k] && h.set(k, F[k])); try { history.replaceState(null, '', h.toString() ? '#' + h : location.pathname + location.search); } catch (e) {} render(); }
   const el = id => document.getElementById(id);
@@ -240,6 +241,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   el('f-status').onchange = e => setF({status: e.target.value});
   let qt; el('f-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => setF({q: e.target.value.trim()}), 250); });
   el('clear').onclick = () => { el('f-q').value = ''; setF(Object.fromEntries(Object.keys(F).map(k => [k, '']))); };
+  el('back').onclick = () => go('insights-card');
   el('prev').onclick = () => { UI.page = Math.max(0, UI.page - 1); drawAll(cur); };
   el('next').onclick = () => { UI.page++; drawAll(cur); };
   document.querySelectorAll('#tb-all-t th[data-sort]').forEach(th => th.querySelector('button').onclick = () => {
@@ -315,7 +317,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     svg.append('g').selectAll('g').data(series).join('g').style('fill', s => COL[s.key]).selectAll('rect').data(s => s).join('rect')
       .attr('x', d => x(d.data[xKey])).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])))
       .style('opacity', d => isSel && isSel() && !isSel(d.data) ? .3 : 1).style('cursor', onClick ? 'pointer' : null)
-      .on('pointermove', (ev, d) => { const r = d.data, t = r.solved + r.replied + r.none; showTip(host, ev, tickFmt(r[xKey], true), [fmt(t) + ' questions', pct(r.solved, t) + '% accepted solution', pct(r.replied, t) + '% replied, not accepted', pct(r.none, t) + '% no reply', ...(onClick ? ['Click to filter'] : [])]); })
+      .on('pointermove', (ev, d) => { const r = d.data, t = r.solved + r.replied + r.none; showTip(host, ev, tickFmt(r[xKey], true), [fmt(t) + ' questions', pct(r.solved, t) + '% accepted solution', pct(r.replied, t) + '% replied, not accepted', pct(r.none, t) + '% no reply', ...(onClick ? [isSel && isSel() && isSel(r) ? 'Click to clear' : 'Click to see these questions'] : [])]); })
       .on('pointerleave', () => hideTip(host)).on('click', (ev, d) => onClick && onClick(d.data));
     if (x.bandwidth() >= 26) svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r[xKey]) + x.bandwidth() / 2).attr('y', r => y(r.solved + r.replied + r.none) - 4).attr('text-anchor', 'middle').text(r => fmt(r.solved + r.replied + r.none));
   }
@@ -371,13 +373,13 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const rows = D.topics.map(([n]) => { const t = R.filter(q => q.topics.includes(n)); const o = {n, total: t.length}; ORDER.forEach(s => o[s] = t.filter(q => q.status === s).length); return o; }).filter(r => r.total).sort((a, b) => b.total - a.total);
     if (!rows.length) { host.textContent = 'No questions match the current filters.'; return; }
     const max = d3.max(rows, r => r.total);
-    rows.forEach(r => { const row = document.createElement('div'); row.className = 'hrow' + (F.topic === r.n ? ' sel' : ''); row.title = F.topic === r.n ? 'Clear this filter' : 'Filter to ' + r.n;
+    rows.forEach(r => { const row = document.createElement('div'); row.className = 'hrow' + (F.topic === r.n ? ' sel' : ''); row.title = F.topic === r.n ? 'Clear this filter' : 'See the questions about ' + r.n;
       const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = r.n;
       const tr = document.createElement('span'); tr.className = 'track'; tr.style.width = (r.total / max * 100) + '%';
       ORDER.forEach(s => { const sg = document.createElement('span'); sg.className = 'seg'; sg.style.width = (r[s] / r.total * 100) + '%'; sg.style.background = COL[s]; tr.append(sg); });
       const wrap = document.createElement('span'); wrap.append(tr);
       const v = document.createElement('span'); v.className = 'val'; const b = document.createElement('b'); b.textContent = fmt(r.total); v.append(b, ' · ' + pct(r.solved, r.total) + '% solved');
-      row.append(lab, wrap, v); row.onclick = () => setF({topic: F.topic === r.n ? '' : r.n}); host.append(row); });
+      row.append(lab, wrap, v); row.onclick = () => toggle('topic', r.n); host.append(row); });
   }
   function drawHeat() {
     const R = Q.filter(q => match(q, 'slot'));
