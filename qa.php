@@ -94,7 +94,8 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .chart rect,.chart circle{transition:opacity .15s}
 @keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 .flash{animation:flash 1.1s ease-out 1}
-.back{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+.clear-one{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:#b91c1c;background:#fee2e2;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.clear-one:hover{background:#fecaca}.clear-one[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -128,17 +129,17 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="grid2">
-    <div class="card"><h2 class="h2">Questions per year, by outcome</h2>
+    <div class="card" id="year-card"><h2 class="h2">Questions per year, by outcome</h2>
       <p class="note">Click a bar to see that year's questions. The latest year is only partly complete.</p>
       <div class="legend" id="lg-status"></div><div class="chart" id="ch-year"></div></div>
-    <div class="card"><h2 class="h2">How often questions get solved</h2>
+    <div class="card" id="rate-card"><h2 class="h2">How often questions get solved</h2>
       <p class="note">Share of each year's questions that got any reply, and that got an accepted solution.</p>
       <div class="legend"><span><i style="background:var(--accent2)"></i>Got a reply</span><span><i style="background:var(--ok)"></i>Accepted solution</span></div>
       <div class="chart" id="ch-rate"></div></div>
   </section>
 
   <section class="grid2">
-    <div class="card"><h2 class="h2">Questions per month, last 24 months</h2>
+    <div class="card" id="month-card"><h2 class="h2">Questions per month, last 24 months</h2>
       <p class="note">Stacked by outcome; click a bar to see that month's questions. Recent questions have had less time to be answered.</p>
       <div class="chart" id="ch-month"></div></div>
     <div class="card" id="ttr-card"><h2 class="h2">Time to an accepted solution</h2>
@@ -147,7 +148,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="grid2">
-    <div class="card"><h2 class="h2">Topics and how well they get solved</h2>
+    <div class="card" id="topic-card"><h2 class="h2">Topics and how well they get solved</h2>
       <p class="note">Bar length is the number of questions; colours split them by outcome. Click a topic to see its questions. A question can fall under several topics.</p>
       <div class="legend" id="lg-status2"></div><div id="ch-topic"></div></div>
     <div class="card" id="boards-card"><h2 class="h2">Where questions are asked</h2>
@@ -161,7 +162,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="grid2">
-    <div class="card"><h2 class="h2">Top solution providers</h2>
+    <div class="card" id="solver-card"><h2 class="h2">Top solution providers</h2>
       <p class="note">People whose replies were most often marked as the accepted solution. Names open their SAP Community profile.</p>
       <div class="tablewrap"><table><thead><tr><th>Member</th><th class="num">Accepted solutions</th><th class="num">Median time</th></tr></thead><tbody id="tb-solvers"></tbody></table></div></div>
     <div class="card"><h2 class="h2">Most-viewed open questions</h2>
@@ -170,7 +171,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="card" id="all">
-    <h2 class="h2">Every question in this view <button type="button" class="back" id="back">↑ Back to charts</button></h2>
+    <h2 class="h2">Every question in this view</h2>
     <p class="note">Click a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
     <div class="tablewrap"><table id="tb-all-t"><thead><tr>
       <th data-sort="title"><button type="button">Question</button></th>
@@ -247,7 +248,6 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   el('f-status').onchange = e => setF({status: e.target.value});
   let qt; el('f-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => setF({q: e.target.value.trim()}), 250); });
   el('clear').onclick = () => { el('f-q').value = ''; setF(Object.fromEntries(Object.keys(F).map(k => [k, '']))); };
-  el('back').onclick = () => go('insights-card');
   el('prev').onclick = () => { UI.page = Math.max(0, UI.page - 1); drawAll(cur); };
   el('next').onclick = () => { UI.page++; drawAll(cur); };
   document.querySelectorAll('#tb-all-t th[data-sort]').forEach(th => th.querySelector('button').onclick = () => {
@@ -258,9 +258,15 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   function render() {
     el('f-year').value = F.year; el('f-topic').value = F.topic; el('f-status').value = F.status; if (document.activeElement !== el('f-q')) el('f-q').value = F.q;
     cur = Q.filter(q => match(q));
-    drawChips(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(); drawTopics(); drawBoards(); drawHeat(); drawSolvers(); drawOpen(cur); drawAll(cur);
+    drawChips(); drawClears(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(); drawTopics(); drawBoards(); drawHeat(); drawSolvers(); drawOpen(cur); drawAll(cur);
   }
 
+  const CLEARS = {'year-card': 'year', 'rate-card': 'year', 'month-card': 'month', 'topic-card': 'topic', 'boards-card': 'board', 'ttr-card': 'ttr', 'heat-card': 'slot', 'solver-card': 'solver'};
+  Object.keys(CLEARS).forEach(id => { const h = el(id) && el(id).querySelector('.h2'); if (!h) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'clear-one'; b.hidden = true; b.onclick = e => { e.stopPropagation(); setF({[CLEARS[id]]: ''}); }; h.append(b); });
+  function drawClears() {
+    Object.keys(CLEARS).forEach(id => { const k = CLEARS[id], v = F[k], b = el(id) && el(id).querySelector('.clear-one'); if (!b) return;
+      b.hidden = !v; if (v) { b.textContent = '✕ ' + (k === 'month' ? d3.utcFormat('%b %Y')(new Date(v + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(v) : v); b.title = 'Clear this filter'; } });
+  }
   function drawChips() {
     const c = el('chips'); c.replaceChildren();
     const names = {year: 'Year', month: 'Month', topic: 'Topic', board: 'Board', status: 'Status', ttr: 'Time to solution', slot: 'Asked', solver: 'Solved by', q: 'Search'};
