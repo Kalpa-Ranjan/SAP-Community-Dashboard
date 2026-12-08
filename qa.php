@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E %3Cdefs%3E  %3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E   %3Cstop offset="0" stop-color="#4F46E5"/%3E   %3Cstop offset=".55" stop-color="#7C3AED"/%3E   %3Cstop offset="1" stop-color="#DB2777"/%3E  %3C/linearGradient%3E %3C/defs%3E %3Crect width="64" height="64" rx="15" fill="url%28#g%29"/%3E %3Crect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".85"/%3E %3Crect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#fff" opacity=".92"/%3E %3Crect x="42" y="14" width="9" height="37" rx="2.5" fill="#fff"/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E %3Cdefs%3E  %3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E   %3Cstop offset='0' stop-color='%234F46E5'/%3E   %3Cstop offset='.55' stop-color='%237C3AED'/%3E   %3Cstop offset='1' stop-color='%23DB2777'/%3E  %3C/linearGradient%3E %3C/defs%3E %3Crect width='64' height='64' rx='15' fill='url%28%23g%29'/%3E %3Crect x='13' y='34' width='9' height='17' rx='2.5' fill='%23fff' opacity='.85'/%3E %3Crect x='27.5' y='25' width='9' height='26' rx='2.5' fill='%23fff' opacity='.92'/%3E %3Crect x='42' y='14' width='9' height='37' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-insights-icon-300x300.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integration Forum on SAP Community – analysis</title>
@@ -101,8 +101,26 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .lchip:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .lall{font:inherit;font-size:12px;font-weight:600;color:#b91c1c;background:#fee2e2;border:0;border-radius:999px;padding:4px 12px;cursor:pointer}.lall:hover{background:#fecaca}
 </style>
+
+<style>
+.sitenav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.sitenav .sn-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;box-sizing:border-box}
+.sitenav .sn-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#0f172a;text-decoration:none;white-space:nowrap}
+.sitenav .sn-brand svg{border-radius:8px;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+.sitenav .sn-links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sitenav .sn-links::-webkit-scrollbar{display:none}
+.sitenav .sn-links a{font-size:15px;font-weight:500;color:#334155;text-decoration:none;padding:7px 14px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#eef2ff;color:#4f46e5}
+.sitenav .sn-links a.on{font-weight:600}
+@media (max-width:560px){.sitenav .sn-brand span{display:none}.sitenav .sn-links a{padding:6px 10px;font-size:14px}}
+@media (prefers-color-scheme:dark){.sitenav{background:rgba(18,17,28,.88);border-bottom-color:#2e2b45}.sitenav .sn-brand{color:#f1f5f9}.sitenav .sn-links a{color:#cbd5e1}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#2a2544;color:#c7d2fe}}
+@media print{.sitenav{display:none}}
+</style>
 </head>
 <body>
+<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"> <defs>  <linearGradient id="sng" x1="0" y1="0" x2="1" y2="1">   <stop offset="0" stop-color="#4F46E5"/>   <stop offset=".55" stop-color="#7C3AED"/>   <stop offset="1" stop-color="#DB2777"/>  </linearGradient> </defs> <rect width="64" height="64" rx="15" fill="url(#sng)"/> <rect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".85"/> <rect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#fff" opacity=".92"/> <rect x="42" y="14" width="9" height="37" rx="2.5" fill="#fff"/></svg><span>SAP RAP Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/" class="on" aria-current="page">Integration</a></div></div></nav>
+<script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
+
 <div class="qa">
   <header class="hero" id="intro">
     <span class="badge">SAP Community · Integration · Forum</span>
