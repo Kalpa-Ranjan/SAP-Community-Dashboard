@@ -57,61 +57,109 @@ if (is_file($file)) {
 }
 
 // ---- 2. Cache miss: query MySQL -------------------------------------------
-define('SHORTINIT', true);
-require dirname(__DIR__) . '/wp-load.php';
+// Connection details are read from wp-config.php (not stored in this repo).
+// WordPress itself is not loaded, which keeps misses fast.
+$config = @file_get_contents(dirname(__DIR__) . '/wp-config.php');
+$cfg = array();
+foreach (array('DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST') as $c) {
+    if (!preg_match('/define\(\s*[\'"]' . $c . '[\'"]\s*,\s*([\'"])((?:\\\\.|(?!\1).)*)\1\s*\)/s', (string) $config, $m)) {
+        atlas_fail();
+    }
+    $cfg[$c] = $m[1] === "'" ? strtr($m[2], array("\\'" => "'", '\\\\' => '\\')) : stripcslashes($m[2]);
+}
+$prefix = preg_match('/\$table_prefix\s*=\s*[\'"]([A-Za-z0-9_]+)[\'"]/', (string) $config, $m) ? $m[1] : 'wp_';
+$table = $prefix . 'abap_atlas';
 
-global $wpdb;
-$table = $wpdb->prefix . 'abap_atlas';
+$host = $cfg['DB_HOST'];
+$port = null;
+$socket = null;
+if (strpos($host, ':') !== false) {
+    list($host, $rest) = explode(':', $host, 2);
+    if (ctype_digit($rest)) {
+        $port = (int) $rest;
+    } else {
+        $socket = $rest;
+    }
+}
+
+mysqli_report(MYSQLI_REPORT_OFF);
+$db = null;
+for ($attempt = 0; $attempt < 4; $attempt++) {
+    $db = mysqli_init();
+    $db->options(MYSQLI_OPT_CONNECT_TIMEOUT, 3);
+    if (@$db->real_connect($host, $cfg['DB_USER'], $cfg['DB_PASSWORD'], $cfg['DB_NAME'], $port, $socket)) {
+        break;
+    }
+    $db = null;
+    usleep((150 + mt_rand(0, 150)) * ($attempt + 1) * 1000);
+}
+if (!$db) {
+    atlas_fail();
+}
+$db->set_charset('utf8mb4');
+
+function atlas_str($db, $s)
+{
+    return "'" . $db->real_escape_string($s) . "'";
+}
 
 $where = array('1=1');
-$args  = array();
 $words = preg_split('/\s+/u', str_replace('behaviour', 'behavior', mb_strtolower(trim($q), 'UTF-8')), -1, PREG_SPLIT_NO_EMPTY);
 foreach (array_slice($words, 0, 12) as $w) {
-    $where[] = 'search_text LIKE %s';
-    $args[]  = '%' . $wpdb->esc_like($w) . '%';
+    $where[] = "search_text LIKE '%" . $db->real_escape_string(addcslashes($w, '_%\\')) . "%'";
 }
 if ($topic !== '') {
-    $where[] = 'grp = %s';
-    $args[]  = $topic;
+    $where[] = 'grp = ' . atlas_str($db, $topic);
 }
 if ($initial !== 'All') {
-    $where[] = 'initial = %s';
-    $args[]  = $initial;
+    $where[] = 'initial = ' . atlas_str($db, $initial);
 }
 $where_sql = implode(' AND ', $where);
 
 $term = mb_strtoupper(trim($q), 'UTF-8');
 $rank_sql = $term === ''
     ? ''
-    : $wpdb->prepare('CASE WHEN BINARY name = %s THEN 0 WHEN name LIKE BINARY %s THEN 1 ELSE 2 END', $term, $wpdb->esc_like($term) . '%') . ', ';
+    : 'CASE WHEN BINARY name = ' . atlas_str($db, $term) . ' THEN 0'
+      . " WHEN name LIKE BINARY '" . $db->real_escape_string(addcslashes($term, '_%\\')) . "%' THEN 1 ELSE 2 END, ";
 
 // One pass over the matching rows gives both the total and the page order.
-$ids_sql = "SELECT id FROM $table WHERE $where_sql ORDER BY {$rank_sql}is_example DESC, name, grp, id";
-$ids = $wpdb->get_col($args ? $wpdb->prepare($ids_sql, $args) : $ids_sql);
-if ($wpdb->last_error) {
+$res = $db->query("SELECT id FROM $table WHERE $where_sql ORDER BY {$rank_sql}is_example DESC, name, grp, id");
+if (!$res) {
     atlas_fail();
 }
+$ids = array();
+while ($r = $res->fetch_row()) {
+    $ids[] = (int) $r[0];
+}
+$res->free();
 
 $total = count($ids);
 $pages = (int) ceil($total / ATLAS_PAGE_SIZE);
 $page_used = min($page, max(0, $pages - 1));
-$slice = array_map('intval', array_slice($ids, $page_used * ATLAS_PAGE_SIZE, ATLAS_PAGE_SIZE));
+$slice = array_slice($ids, $page_used * ATLAS_PAGE_SIZE, ATLAS_PAGE_SIZE);
 
 $items = array();
 if ($slice) {
-    $rows = $wpdb->get_results("SELECT id, name, is_example, html FROM $table WHERE id IN (" . implode(',', $slice) . ')', OBJECT_K);
-    if ($wpdb->last_error) {
+    $res = $db->query("SELECT id, name, is_example, html FROM $table WHERE id IN (" . implode(',', $slice) . ')');
+    if (!$res) {
         atlas_fail();
     }
+    $rows = array();
+    while ($r = $res->fetch_assoc()) {
+        $rows[(int) $r['id']] = $r;
+    }
+    $res->free();
     foreach ($slice as $id) {
         if (isset($rows[$id])) {
-            $items[] = array('name' => $rows[$id]->name, 'example' => (bool) $rows[$id]->is_example, 'html' => $rows[$id]->html);
+            $items[] = array('name' => $rows[$id]['name'], 'example' => (bool) $rows[$id]['is_example'], 'html' => $rows[$id]['html']);
         }
     }
 }
 
-$all = (int) $wpdb->get_var("SELECT COUNT(*) FROM $table");
-if ($wpdb->last_error || $all === 0) {
+$res = $db->query("SELECT COUNT(*) FROM $table");
+$all = $res ? (int) $res->fetch_row()[0] : 0;
+$db->close();
+if ($all === 0) {
     atlas_fail();
 }
 
