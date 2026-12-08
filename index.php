@@ -228,14 +228,16 @@ window.dash = (function () {
     </div>
   </section>
 
-  <section class="rb-card" id="top-authors">
-    <h2 class="rb-h2">Most active authors</h2>
-    <p class="rb-note">The ten authors with the most posts. Names link to each author's SAP Community profile; the post count filters the page to that author's posts.</p>
-    <div class="rb-tablewrap">
-      <table class="rb-table" data-source="c_authors" data-row-key="author">
-        <thead><tr><th data-field="author">Author</th><th class="num" data-field="posts">Posts</th><th class="num" data-field="views">Total views</th><th class="num" data-field="likes">Likes</th><th data-field="last_post">Latest post</th></tr></thead>
-        <tbody data-draw="tb-authors"></tbody>
-      </table>
+  <section class="rb-grid">
+    <div class="rb-card" id="top-authors">
+      <h2 class="rb-h2">Most active authors</h2>
+      <p class="rb-note">The ten authors with the most posts in the current view, with the total views of their posts. Select an author to list their posts; ↗ opens the author's SAP Community profile.</p>
+      <div class="rb-hbars dash-skeleton" data-draw="ch-authors" data-source="c_authors"></div>
+    </div>
+    <div class="rb-card" id="topic-authors">
+      <h2 class="rb-h2">Leading author by topic</h2>
+      <p class="rb-note">For each topic, the author with the most posts and their share of that topic's posts. Select a row to list that author's posts on the topic; ↗ opens the author's profile.</p>
+      <div class="rb-hbars dash-skeleton" data-draw="ch-topicauthors" data-source="c_topicleaders"></div>
     </div>
   </section>
 
@@ -433,6 +435,26 @@ dash.calc('c_board', {
   }
 });
 
+dash.calc('c_topicleaders', {
+  inputs: ['p_tagged'],
+  title: 'Leading author by topic',
+  description: 'For each title topic, the author with the most posts, under the year, month and board filters.',
+  fn: (posts) => {
+    const f = dash.params(), by = {};
+    posts.filter(p => (!f.year || p.date.startsWith(f.year)) && (!f.month || p.date.startsWith(f.month)) && (!f.board || p.board_name === f.board))
+      .forEach(p => p.topics.forEach(t => {
+        const T = by[t] = by[t] || {total: 0, authors: {}};
+        T.total++;
+        const A = T.authors[p.author] = T.authors[p.author] || {author: p.author, url: p.author_url, posts: 0, views: 0};
+        A.posts++; A.views += p.views;
+      }));
+    return Object.entries(by).map(([t, T]) => {
+      const lead = Object.values(T.authors).sort((a, b) => b.posts - a.posts || b.views - a.views)[0];
+      return {label: t + ' — ' + lead.author, topic: t, author: lead.author, url: lead.url, posts: lead.posts, total: T.total, share: Math.round(lead.posts / T.total * 100)};
+    }).sort((a, b) => b.posts - a.posts || b.total - a.total);
+  }
+});
+
 dash.calc('c_authors', {
   inputs: ['p_filtered'],
   title: 'Most active authors',
@@ -557,7 +579,7 @@ window.rbHbars = function (el, id, labelKey, valKey, o) {
   rows.forEach((r, i) => {
     const row = document.createElement('div');
     row.className = 'rb-hrow' + (sel === r[labelKey] ? ' sel' : (sel ? ' dim' : ''));
-    const lab = document.createElement('button'); lab.type = 'button'; lab.className = 'lab'; lab.textContent = r[labelKey];
+    const lab = document.createElement('button'); lab.type = 'button'; lab.className = 'lab'; if (o.labelParts) { const [l1, l2] = o.labelParts(r); const a1 = document.createElement('span'); a1.className = 'l1'; a1.textContent = l1; const a2 = document.createElement('span'); a2.className = 'l2'; a2.textContent = l2; lab.append(a1, a2); lab.classList.add('two'); } else lab.textContent = r[labelKey];
     lab.title = sel === r[labelKey] ? 'Clear this filter' : 'See the posts for ' + r[labelKey];
     lab.addEventListener('click', () => o.click(r));
     const track = document.createElement('span'); track.className = 'track';
@@ -777,29 +799,26 @@ dash.draw('ch-board', (el) => rbHbars(el, 'c_board', 'board', 'posts', {
 // Tables
 const authorCell = (r) => rbLink(r.author, r.author_url);
 const titleCell = (r) => rbLink(r.title, r.url);
-dash.draw('tb-authors', (el) => {
-  const rows = rbBody(el, 'c_authors', 'author', [1, 2, 3, 4, 5]);
-  rbRows(el, rows, 'author', [
-    {node: (r) => {
-      const wrap = document.createElement('span'); wrap.className = 'rb-who';
-      const av = document.createElement('span'); av.className = 'rb-av';
-      let h = 0; for (const ch of r.author) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      av.style.background = 'linear-gradient(135deg, ' + rbPalette[h % rbPalette.length] + ', ' + rbPalette[(h >>> 4) % rbPalette.length] + ')';
-      av.textContent = r.author.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || '?';
-      wrap.append(av, rbLink(r.author, r.url)); return wrap;
-    }},
-    {cls: 'num', node: (r) => rbFilterBtn(rbFmt.int(r.posts), {q: r.author}, 'Show posts by ' + r.author)},
-    {key: 'views', cls: 'num', fmt: rbFmt.int},
-    {key: 'likes', cls: 'num', fmt: rbFmt.int},
-    {key: 'last_post', cls: 'nw', fmt: rbFmt.date}
-  ]);
-});
-function rbTopicGo(topic, key) {
-  if (dash.params().topic === topic && rbUi.sort.key === key && rbUi.sort.dir === -1) { dash.setParams({topic: null}); return; }
-  if (window.rbSortAll) rbSortAll(key, -1);
-  dash.setParams({topic: topic});
-  setTimeout(() => { if (window.rbGo) rbGo('all-posts'); }, 60);
+function rbAuthorGo(author, topic) {
+  const f = dash.params();
+  const same = f.q === author && (topic === undefined || f.topic === topic);
+  if (same) { const n = {q: null}; if (topic !== undefined) n.topic = null; dash.setParams(n); }
+  else { if (window.rbSortAll) rbSortAll('date', -1); const n = {q: author}; if (topic !== undefined) n.topic = topic; dash.setParams(n); setTimeout(() => { if (window.rbGo) rbGo('all-posts'); }, 60); }
+  const box = document.querySelector('.rb-search'); if (box) box.value = dash.params().q || '';
 }
+dash.draw('ch-authors', (el) => rbHbars(el, 'c_authors', 'author', 'posts', {
+  selected: () => dash.params().q || '',
+  click: (r) => rbAuthorGo(r.author),
+  extra: (r) => '· ' + rbFmt.short(r.views) + ' views',
+  url: (r) => r.url
+}));
+dash.draw('ch-topicauthors', (el) => rbHbars(el, 'c_topicleaders', 'label', 'posts', {
+  selected: () => { const f = dash.params(); return f.q && f.topic ? f.topic + ' — ' + f.q : ''; },
+  click: (r) => rbAuthorGo(r.author, r.topic),
+  labelParts: (r) => [r.topic, r.author],
+  extra: (r) => '· ' + r.share + '% of ' + rbFmt.int(r.total),
+  url: (r) => r.url
+}));
 dash.draw('ch-views', (el) => rbHbars(el, 'c_topicviews', 'topic', 'views', {
   selected: () => dash.params().topic || '',
   click: (r) => rbTopicGo(r.topic, 'views'),
@@ -1065,6 +1084,14 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 .rb-topchart .rb-toprow:focus{outline:none}
 .rb-topchart .rb-toprow:focus-visible .rb-tophit{stroke:#1f4e79;stroke-width:1.5}
 @media (prefers-color-scheme:dark){.rb-topchart .rb-toprow:hover .rb-toplabel{fill:#9cc0e6!important}}
+</style>
+<style>
+.rb-hrow .lab.two{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:0;line-height:1.25;white-space:normal}
+.rb-hrow .lab.two::before{position:absolute;margin:5px 0 0 -14px}
+.rb-hrow .lab.two{position:relative;padding-left:14px!important}
+.rb-hrow .lab.two .l1{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.rb-hrow .lab.two .l2{font-size:12px;color:var(--color-fg-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#topic-authors .rb-hrow{padding-top:5px;padding-bottom:5px}
 </style>
 <script>dash._render();</script>
 
