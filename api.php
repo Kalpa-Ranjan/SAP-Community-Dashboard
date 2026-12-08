@@ -56,13 +56,18 @@ $page  = min($page, max(0, $pages - 1));
 
 $term = mb_strtoupper(trim($q), 'UTF-8');
 $rank_sql = $term === ''
-    ? '0'
-    : $wpdb->prepare('CASE WHEN BINARY name = %s THEN 0 WHEN name LIKE BINARY %s THEN 1 ELSE 2 END', $term, $wpdb->esc_like($term) . '%');
+    ? ''
+    : $wpdb->prepare('CASE WHEN BINARY name = %s THEN 0 WHEN name LIKE BINARY %s THEN 1 ELSE 2 END', $term, $wpdb->esc_like($term) . '%') . ', ';
 
 $list_sql = "SELECT name, is_example, html FROM $table WHERE $where_sql
-             ORDER BY $rank_sql, is_example DESC, name, grp, id
+             ORDER BY {$rank_sql}is_example DESC, name, grp, id
              LIMIT " . (int) $page_size . ' OFFSET ' . (int) ($page * $page_size);
 $items = $wpdb->get_results($args ? $wpdb->prepare($list_sql, $args) : $list_sql, ARRAY_A);
+if ($wpdb->last_error) {
+    http_response_code(500);
+    echo json_encode(array('error' => 'database'));
+    exit;
+}
 
 $all = (int) $wpdb->get_var("SELECT COUNT(*) FROM $table");
 
