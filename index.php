@@ -864,9 +864,12 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 .rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-views"] tr, .rb [data-draw="tb-likes"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
 @keyframes rbFlash { 0% { box-shadow: 0 0 0 0 rgba(99,102,241,.55); } 100% { box-shadow: 0 0 0 14px rgba(99,102,241,0); } }
 .rb .rb-flash { animation: rbFlash 1.1s ease-out 1; }
-.rb .rb-h2 .rb-clear-one { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; color: #b91c1c; background: #fee2e2; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
-.rb .rb-h2 .rb-clear-one:hover { background: #fecaca; }
-.rb .rb-h2 .rb-clear-one[hidden] { display: none; }
+.rb .rb-list-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; font-size: 12px; color: var(--color-fg-muted, #64748b); }
+.rb .rb-list-filters[hidden] { display: none; }
+.rb .rb-lf-chip { font: inherit; font-size: 12px; font-weight: 600; color: #3730a3; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: pre; }
+.rb .rb-lf-chip:hover { background: #e0e7ff; }
+.rb .rb-lf-all { font: inherit; font-size: 12px; font-weight: 600; color: #b91c1c; background: #fee2e2; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.rb .rb-lf-all:hover { background: #fecaca; }
 .rb [data-draw="ch-year"], .rb [data-draw="ch-month"] { cursor: pointer; }
 </style>
 <script>
@@ -908,23 +911,24 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
     baseToggle(name, value);
     if (was !== value) setTimeout(function () { go('all-posts'); }, 60);
   };
-  var CLEARS = {'by-year': ['year', 'Clear year filter'], 'by-month': ['month', 'Clear month filter'], 'by-topic': ['topic', 'Clear topic filter'], 'by-board': ['board', 'Clear board filter']};
-  Object.keys(CLEARS).forEach(function (id) {
-    document.querySelectorAll('#' + id + ' .rb-h2').forEach(function (h) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'rb-clear-one'; b.hidden = true;
-      b.addEventListener('click', function (e) { e.stopPropagation(); var o = {}; o[CLEARS[id][0]] = null; dash.setParams(o); });
-      h.appendChild(b);
-    });
+  var NAMES = {year: 'Year', month: 'Month', board: 'Board', topic: 'Topic', q: 'Search'};
+  document.querySelectorAll('#all-posts .rb-note').forEach(function (note) {
+    var bar = document.createElement('div'); bar.className = 'rb-list-filters'; bar.hidden = true; note.after(bar);
   });
   dash.onData(function () {
-    var f = dash.params();
-    Object.keys(CLEARS).forEach(function (id) {
-      var key = CLEARS[id][0], v = f[key];
-      document.querySelectorAll('#' + id + ' .rb-clear-one').forEach(function (b) {
-        b.hidden = !v;
-        if (v) b.textContent = '✕ ' + (key === 'month' ? rbFmt.month(v) : v);
-        b.title = CLEARS[id][1];
+    var f = dash.params(), active = Object.keys(NAMES).filter(function (k) { return f[k]; });
+    document.querySelectorAll('.rb-list-filters').forEach(function (bar) {
+      bar.replaceChildren(); bar.hidden = !active.length; if (!active.length) return;
+      bar.append('Filtered by');
+      active.forEach(function (k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'rb-lf-chip';
+        b.textContent = NAMES[k] + ': ' + (k === 'month' ? rbFmt.month(f[k]) : f[k]) + '  ✕'; b.title = 'Remove this filter';
+        b.addEventListener('click', function () { var o = {}; o[k] = null; if (k === 'q') document.querySelectorAll('#rb-q').forEach(function (i) { i.value = ''; }); dash.setParams(o); });
+        bar.append(b);
       });
+      var all = document.createElement('button'); all.type = 'button'; all.className = 'rb-lf-all'; all.textContent = 'Clear all';
+      all.addEventListener('click', function () { document.querySelectorAll('#rb-q').forEach(function (i) { i.value = ''; }); dash.resetParams(); });
+      bar.append(all);
     });
   });
   rowClick('[data-draw="tb-authors"]', function (tr) { dash.setParams({q: decodeURIComponent(tr.getAttribute('data-key'))}); go('all-posts'); });

@@ -94,8 +94,10 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .chart rect,.chart circle{transition:opacity .15s}
 @keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 .flash{animation:flash 1.1s ease-out 1}
-.clear-one{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:#b91c1c;background:#fee2e2;border:0;border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
-.clear-one:hover{background:#fecaca}.clear-one[hidden]{display:none}
+.list-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 12px;font-size:12px;color:var(--muted)}.list-chips[hidden]{display:none}
+.lchip{font:inherit;font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:pre}
+.lchip:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.lall{font:inherit;font-size:12px;font-weight:600;color:#b91c1c;background:#fee2e2;border:0;border-radius:999px;padding:4px 12px;cursor:pointer}.lall:hover{background:#fecaca}
 </style>
 </head>
 <body>
@@ -173,6 +175,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   <section class="card" id="all">
     <h2 class="h2">Every question in this view</h2>
     <p class="note">Click a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
+    <div class="list-chips" id="list-chips" hidden></div>
     <div class="tablewrap"><table id="tb-all-t"><thead><tr>
       <th data-sort="title"><button type="button">Question</button></th>
       <th data-sort="author"><button type="button">Asked by</button></th>
@@ -258,19 +261,21 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   function render() {
     el('f-year').value = F.year; el('f-topic').value = F.topic; el('f-status').value = F.status; if (document.activeElement !== el('f-q')) el('f-q').value = F.q;
     cur = Q.filter(q => match(q));
-    drawChips(); drawClears(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(); drawTopics(); drawBoards(); drawHeat(); drawSolvers(); drawOpen(cur); drawAll(cur);
+    drawChips(); drawKpis(cur); drawInsights(cur); drawYear(); drawRate(); drawMonth(); drawTTR(); drawTopics(); drawBoards(); drawHeat(); drawSolvers(); drawOpen(cur); drawAll(cur);
   }
 
-  const CLEARS = {'year-card': 'year', 'rate-card': 'year', 'month-card': 'month', 'topic-card': 'topic', 'boards-card': 'board', 'ttr-card': 'ttr', 'heat-card': 'slot', 'solver-card': 'solver'};
-  Object.keys(CLEARS).forEach(id => { const h = el(id) && el(id).querySelector('.h2'); if (!h) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'clear-one'; b.hidden = true; b.onclick = e => { e.stopPropagation(); setF({[CLEARS[id]]: ''}); }; h.append(b); });
-  function drawClears() {
-    Object.keys(CLEARS).forEach(id => { const k = CLEARS[id], v = F[k], b = el(id) && el(id).querySelector('.clear-one'); if (!b) return;
-      b.hidden = !v; if (v) { b.textContent = '✕ ' + (k === 'month' ? d3.utcFormat('%b %Y')(new Date(v + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(v) : v); b.title = 'Clear this filter'; } });
+  function drawListChips(act, names, label) {
+    const c = el('list-chips'); c.replaceChildren(); c.hidden = !act.length; if (!act.length) return;
+    c.append('Filtered by');
+    act.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lchip'; b.textContent = names[k] + ': ' + label(k) + '  ✕'; b.title = 'Remove this filter'; b.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; c.append(b); });
+    const all = document.createElement('button'); all.type = 'button'; all.className = 'lall'; all.textContent = 'Clear all'; all.onclick = () => { el('f-q').value = ''; setF(Object.fromEntries(Object.keys(F).map(k => [k, '']))); }; c.append(all);
   }
   function drawChips() {
     const c = el('chips'); c.replaceChildren();
     const names = {year: 'Year', month: 'Month', topic: 'Topic', board: 'Board', status: 'Status', ttr: 'Time to solution', slot: 'Asked', solver: 'Solved by', q: 'Search'};
     const act = Object.keys(names).filter(k => F[k]);
+    const label = k => k === 'status' ? (F[k] === 'answered' ? 'Got a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k];
+    drawListChips(act, names, label);
     if (!act.length) { c.textContent = 'No filters: showing every Integration question.'; return; }
     c.append('Filtered by');
     act.forEach(k => { const s = document.createElement('span'); s.className = 'chip'; s.append(names[k] + ': ' + (k === 'status' ? (F[k] === 'answered' ? 'Got a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k])); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + names[k] + ' filter'); x.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; s.append(x); c.append(s); });
