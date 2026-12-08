@@ -458,7 +458,7 @@ window.rbFmt = {
   date: (s) => s ? d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')) : '—',
   month: (s) => d3.utcFormat('%b %Y')(new Date(s + '-01T00:00:00Z'))
 };
-window.rbPalette = ['#1f4e79', '#3f6e9a', '#5b7a99', '#2c5f6f', '#7a8ea3', '#14325c', '#4a7c8c', '#6b7f95', '#2a4d6e', '#8a9bb0', '#355c7d', '#56738f', '#23415f', '#7891a8', '#46637f'];
+window.rbPalette = ['#1f4e79', '#13807a', '#c08a2b', '#8c2f39', '#3f6e9a', '#5b7a99', '#0e5e59', '#a5741f', '#6e2430', '#7a8ea3', '#2a4d6e', '#4a9a93', '#d1a554', '#a8525b', '#56738f'];
 window.rbUi = {sort: {key: 'date', dir: -1}, page: 0, size: 20, sig: ''};
 
 window.rbLink = function (text, url) {
@@ -673,7 +673,7 @@ dash.draw('ch-year', (el) => rbVbar(el, 'c_year', 'year', 'posts', {
 }));
 dash.draw('ch-month', (el) => rbVbar(el, 'c_month', 'month', 'posts', {
   aria: 'Bar chart of Integration blog posts per month over the last 24 months; click a bar to filter by that month',
-  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#1f4e79', '#0f2747'],
+  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#1a9a92', '#13807a'],
   selected: () => dash.params().month || dash.params().year || '',
   isSel: (r, s) => !!s && r.month.startsWith(s),
   click: (r) => rbToggle('month', r.month),
@@ -1028,6 +1028,20 @@ details#method summary,details summary{color:var(--fx-navy)!important}
  .sitenav .sn-links a{color:#b8c4d2!important}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#1a2a3f!important;color:#fff!important}
  .rb-table td.t a:hover,.rb-table td.b a,.rb .rb-kpi-go,.rb-hrow .ext,#top-viewed td.num,#top-liked td.num:nth-child(3){color:#9cc0e6!important}
 }
+
+/* accent colours: teal, gold, burgundy */
+#intro,.hero{border-left-color:#c08a2b!important}
+#intro::before,.badge{color:#e3c27f!important}
+#kpi-posts{--fxk:#1f4e79}#kpi-views{--fxk:#13807a}#kpi-median{--fxk:#c08a2b}#kpi-authors{--fxk:#8c2f39}#kpi-likes{--fxk:#3f6e9a}
+.kpis .kpi:nth-child(1){--fxk:#1f4e79}.kpis .kpi:nth-child(2){--fxk:#13807a}.kpis .kpi:nth-child(3){--fxk:#0e5e59}.kpis .kpi:nth-child(4){--fxk:#c08a2b}.kpis .kpi:nth-child(5){--fxk:#8c2f39}.kpis .kpi:nth-child(6){--fxk:#3f6e9a}
+.rb-kpis .rb-card::before,.kpi::before{background:var(--fxk,#1f4e79)!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{color:var(--fxk,#0f2747)!important}
+#by-month .rb-h2::before,#by-month.rb-h2::before,#top-authors .rb-h2::before,#rate-card .h2::before,#ttr-card .h2::before{background:#13807a!important}
+#by-topic .rb-h2::before,#top-viewed .rb-h2::before,#topic-card .h2::before,#heat-card .h2::before{background:#c08a2b!important}
+#by-board .rb-h2::before,#top-liked .rb-h2::before,#boards-card .h2::before,#solver-card .h2::before{background:#8c2f39!important}
+.sitenav .sn-links a.on{box-shadow:inset 0 -2px 0 #c08a2b}
+.p-ok{background:#e0f0ee!important;color:#0e5e59!important}.p-bad{background:#f6ecd9!important;color:#7a5413!important}
+@media (prefers-color-scheme:dark){.rb-kpis .rb-card .rb-kpi-val,.kpi .v{filter:brightness(1.6)}}
 </style>
 </body>
 </html>

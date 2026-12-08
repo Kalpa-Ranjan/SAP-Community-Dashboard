@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
 :root{--ink:#0f172a;--muted:#64748b;--line:#e6e8f0;--panel:#fff;--bg:#f6f7fb;--accent:#1f4e79;--accent2:#8eacc9;
---ok:#1f4e79;--mid:#8eacc9;--bad:#c9b38a;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+--ok:#13807a;--mid:#8eacc9;--bad:#c08a2b;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 @media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#2e2b45;--panel:#1b1a2b;--bg:#12111c}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -220,7 +220,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   const COL = {solved: 'var(--ok)', replied: 'var(--mid)', none: 'var(--bad)'};
   const LAB = {solved: 'Accepted solution', replied: 'Replied, no accepted solution', none: 'No reply'};
   const ORDER = ['solved', 'replied', 'none'];
-  const PAL = ['#1f4e79', '#3f6e9a', '#5b7a99', '#2c5f6f', '#7a8ea3', '#14325c', '#4a7c8c', '#6b7f95', '#2a4d6e', '#8a9bb0', '#355c7d', '#56738f', '#23415f', '#7891a8', '#46637f'];
+  const PAL = ['#1f4e79', '#13807a', '#c08a2b', '#8c2f39', '#3f6e9a', '#5b7a99', '#0e5e59', '#a5741f', '#6e2430', '#7a8ea3', '#2a4d6e', '#4a9a93', '#d1a554', '#a8525b', '#56738f'];
   const fmt = d3.format(','), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const fdate = s => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z'));
   const fdur = h => h == null ? '—' : h < 1 ? Math.max(1, Math.round(h * 60)) + ' min' : h < 48 ? (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h' : Math.round(h / 24) + ' days';
@@ -398,7 +398,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const x = d3.scaleBand().domain(counts.map(c => c.l)).range([m.l, W - m.r]).padding(.18); const y = d3.scaleLinear().domain([0, d3.max(counts, c => c.c) || 1]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('~s'))).call(g => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
-    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#1f4e79', '#8eacc9']);
+    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#13807a', '#8c2f39']);
     svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', c => x(c.l)).attr('width', x.bandwidth()).attr('y', c => y(c.c)).attr('height', c => y(0) - y(c.c)).attr('rx', 5).style('fill', (c, i) => cs(i)).style('cursor', 'pointer').style('opacity', c => F.ttr && F.ttr !== c.l ? .3 : 1)
       .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions', F.ttr === c.l ? 'Select to clear' : 'Select to list them'])).on('pointerleave', () => hideTip(host))
       .on('click', (ev, c) => { toggle('ttr', c.l); if (F.ttr) go('all'); });
@@ -547,6 +547,20 @@ details#method summary,details summary{color:var(--fx-navy)!important}
  .sitenav .sn-links a{color:#b8c4d2!important}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#1a2a3f!important;color:#fff!important}
  .rb-table td.t a:hover,.rb-table td.b a,.rb .rb-kpi-go,.rb-hrow .ext,#top-viewed td.num,#top-liked td.num:nth-child(3){color:#9cc0e6!important}
 }
+
+/* accent colours: teal, gold, burgundy */
+#intro,.hero{border-left-color:#c08a2b!important}
+#intro::before,.badge{color:#e3c27f!important}
+#kpi-posts{--fxk:#1f4e79}#kpi-views{--fxk:#13807a}#kpi-median{--fxk:#c08a2b}#kpi-authors{--fxk:#8c2f39}#kpi-likes{--fxk:#3f6e9a}
+.kpis .kpi:nth-child(1){--fxk:#1f4e79}.kpis .kpi:nth-child(2){--fxk:#13807a}.kpis .kpi:nth-child(3){--fxk:#0e5e59}.kpis .kpi:nth-child(4){--fxk:#c08a2b}.kpis .kpi:nth-child(5){--fxk:#8c2f39}.kpis .kpi:nth-child(6){--fxk:#3f6e9a}
+.rb-kpis .rb-card::before,.kpi::before{background:var(--fxk,#1f4e79)!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{color:var(--fxk,#0f2747)!important}
+#by-month .rb-h2::before,#by-month.rb-h2::before,#top-authors .rb-h2::before,#rate-card .h2::before,#ttr-card .h2::before{background:#13807a!important}
+#by-topic .rb-h2::before,#top-viewed .rb-h2::before,#topic-card .h2::before,#heat-card .h2::before{background:#c08a2b!important}
+#by-board .rb-h2::before,#top-liked .rb-h2::before,#boards-card .h2::before,#solver-card .h2::before{background:#8c2f39!important}
+.sitenav .sn-links a.on{box-shadow:inset 0 -2px 0 #c08a2b}
+.p-ok{background:#e0f0ee!important;color:#0e5e59!important}.p-bad{background:#f6ecd9!important;color:#7a5413!important}
+@media (prefers-color-scheme:dark){.rb-kpis .rb-card .rb-kpi-val,.kpi .v{filter:brightness(1.6)}}
 </style>
 </body>
 </html>
