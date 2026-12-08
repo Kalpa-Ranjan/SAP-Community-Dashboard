@@ -857,6 +857,54 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
   .rb-chip { background: #2a2544; border-color: #4c3d80; color: #ddd6fe; }
 }
 </style>
+
+<style>
+.rb .rb-click { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, outline-color .15s; outline: 2px solid transparent; outline-offset: 2px; }
+.rb .rb-click:hover { box-shadow: 0 12px 28px rgba(79,70,229,.16); }
+.rb .rb-click:focus-visible { outline-color: var(--k, #6366f1); }
+.rb .rb-kpi-go { font-size: 12px; font-weight: 600; color: var(--k, #6366f1); margin: 8px 0 0; opacity: .85; }
+.rb .rb-lede [data-draw="k-posts"], .rb .rb-lede [data-draw="k-ythis"], .rb .rb-lede [data-draw="k-ylast"], .rb .rb-lede [data-draw="k-yr"] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-views"] tr, .rb [data-draw="tb-likes"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
+@keyframes rbFlash { 0% { box-shadow: 0 0 0 0 rgba(99,102,241,.55); } 100% { box-shadow: 0 0 0 14px rgba(99,102,241,0); } }
+.rb .rb-flash { animation: rbFlash 1.1s ease-out 1; }
+</style>
+<script>
+(function () {
+  function go(id) { var t = document.getElementById(id); if (!t) return; t.scrollIntoView({behavior: 'smooth', block: 'start'}); t.classList.remove('rb-flash'); void t.offsetWidth; t.classList.add('rb-flash'); }
+  function sortAll(key, dir) {
+    rbUi.sort = {key: key, dir: dir}; rbUi.page = 0;
+    document.querySelectorAll('#rb-all th[data-sort]').forEach(function (h) { h.removeAttribute('aria-sort'); if (h.getAttribute('data-sort') === key) h.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); });
+    dash.draw('tb-all'); dash.draw('pg-info');
+  }
+  function kpiRow() { var st = dash.data('c_kpi'); return st.status === 'ok' && st.data && st.data[0] ? st.data[0] : null; }
+  var tiles = {
+    'kpi-posts': ['Show every post, newest first', function () { sortAll('date', -1); go('all-posts'); }],
+    'kpi-views': ['See the most viewed posts', function () { go('top-viewed'); }],
+    'kpi-median': ['List posts by views', function () { sortAll('views', -1); go('all-posts'); }],
+    'kpi-authors': ['See the most active authors', function () { go('top-authors'); }],
+    'kpi-likes': ['See the most liked posts', function () { go('top-liked'); }]
+  };
+  Object.keys(tiles).forEach(function (id) {
+    document.querySelectorAll('#' + id).forEach(function (c) {
+      var hint = tiles[id][0], fn = tiles[id][1];
+      c.classList.add('rb-click'); c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-label', hint);
+      var h = document.createElement('p'); h.className = 'rb-kpi-go'; h.textContent = hint + ' →'; c.appendChild(h);
+      c.addEventListener('click', fn);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    });
+  });
+  function ledeYear(offset) { var k = kpiRow(); if (k && k.this_year) rbToggle('year', String(Number(k.this_year) + offset)); }
+  var lede = {'k-posts': function () { sortAll('date', -1); go('all-posts'); }, 'k-ythis': function () { ledeYear(0); }, 'k-yr': function () { ledeYear(0); }, 'k-ylast': function () { ledeYear(-1); }};
+  Object.keys(lede).forEach(function (n) { document.querySelectorAll('.rb-lede [data-draw="' + n + '"]').forEach(function (el) { el.title = n === 'k-posts' ? 'Show these posts' : 'Filter to this year'; el.addEventListener('click', lede[n]); }); });
+  function rowClick(sel, fn) {
+    document.querySelectorAll(sel).forEach(function (tb) {
+      tb.addEventListener('click', function (e) { if (e.target.closest('a, button')) return; var tr = e.target.closest('tr[data-key]'); if (tr) fn(tr); });
+    });
+  }
+  rowClick('[data-draw="tb-authors"]', function (tr) { dash.setParams({q: decodeURIComponent(tr.getAttribute('data-key'))}); go('all-posts'); });
+  rowClick('[data-draw="tb-views"], [data-draw="tb-likes"], [data-draw="tb-all"]', function (tr) { var a = tr.querySelector('td.t a'); if (a) window.open(a.href, '_blank', 'noopener'); });
+})();
+</script>
 <script>dash._render();</script>
 </body>
 </html>
