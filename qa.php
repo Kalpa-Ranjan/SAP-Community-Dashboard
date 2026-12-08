@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E %3Cdefs%3E  %3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E   %3Cstop offset="0" stop-color="#4F46E5"/%3E   %3Cstop offset=".55" stop-color="#7C3AED"/%3E   %3Cstop offset="1" stop-color="#DB2777"/%3E  %3C/linearGradient%3E %3C/defs%3E %3Crect width="64" height="64" rx="15" fill="url%28#g%29"/%3E %3Crect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".85"/%3E %3Crect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#fff" opacity=".92"/%3E %3Crect x="42" y="14" width="9" height="37" rx="2.5" fill="#fff"/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-insights-icon-300x300.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAP Q&amp;A on SAP Community – analysis</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
