@@ -242,23 +242,13 @@ window.dash = (function () {
   <section class="rb-grid">
     <div class="rb-card" id="top-viewed">
       <h2 class="rb-h2">Most viewed posts</h2>
-      <p class="rb-note">Views accumulate over time; older posts have therefore had longer to accrue them.</p>
-      <div class="rb-tablewrap">
-        <table class="rb-table" data-source="c_topviews" data-row-key="id">
-          <thead><tr><th data-field="title">Post</th><th data-field="author">Author</th><th class="num" data-field="views">Views</th></tr></thead>
-          <tbody data-draw="tb-views"></tbody>
-        </table>
-      </div>
+      <p class="rb-note">The ten most viewed posts in the current view. Bar shade indicates the year of publication: darker bars are more recent, as older posts have had longer to accrue views. Select a bar to open the post.</p>
+      <div class="rb-topchart dash-skeleton" data-draw="ch-views" data-source="c_topviews"></div>
     </div>
     <div class="rb-card" id="top-liked">
       <h2 class="rb-h2">Most liked posts</h2>
-      <p class="rb-note">Ranked by likes (kudos), with the number of comments shown alongside.</p>
-      <div class="rb-tablewrap">
-        <table class="rb-table" data-source="c_toplikes" data-row-key="id">
-          <thead><tr><th data-field="title">Post</th><th data-field="author">Author</th><th class="num" data-field="likes">Likes</th><th class="num" data-field="comments">Comments</th></tr></thead>
-          <tbody data-draw="tb-likes"></tbody>
-        </table>
-      </div>
+      <p class="rb-note">The ten most liked posts in the current view, ranked by likes (kudos), with the number of comments shown beneath each bar. Select a bar to open the post.</p>
+      <div class="rb-topchart dash-skeleton" data-draw="ch-likes" data-source="c_toplikes"></div>
     </div>
   </section>
 
@@ -447,7 +437,7 @@ dash.calc('c_toplikes', {
   title: 'Most liked posts',
   description: 'The 10 posts in the current view with the most likes (kudos).',
   fn: (posts) => posts.slice().sort((a, b) => b.likes - a.likes || b.views - a.views).slice(0, 10)
-    .map(p => ({id: p.id, title: p.title, url: p.url, author: p.author, author_url: p.author_url, likes: p.likes, comments: p.comments}))
+    .map(p => ({id: p.id, title: p.title, url: p.url, author: p.author, author_url: p.author_url, date: p.date, views: p.views, likes: p.likes, comments: p.comments}))
 });
 </script>
 
@@ -559,6 +549,76 @@ window.rbHbars = function (el, id, labelKey, valKey, o) {
     row.append(lab, track, val, ext);
     el.append(row);
   });
+};
+
+window.rbTopChart = function (el, id, o) {
+  const st = dash.data(id);
+  if (!rbState(el, st)) return;
+  el.replaceChildren();
+  const rows = st.data, W = Math.max(el.clientWidth, 300);
+  const rowH = o.second ? 40 : 30, m = {t: o.legend ? 30 : 8, r: 52, b: 22, l: Math.min(Math.round(W * 0.46), 300)};
+  const H = m.t + rows.length * rowH + m.b;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+  const max = d3.max(rows, r => Math.max(Number(r[o.key]) || 0, o.second ? Number(r[o.second.key]) || 0 : 0)) || 1;
+  const x = d3.scaleLinear().domain([0, max]).nice().range([m.l, W - m.r]);
+  const y = (i) => m.t + i * rowH;
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 70))).tickSize(-(H - m.t - m.b)).tickFormat(d3.format('~s')))
+    .call(g => g.select('.domain').remove()).call(g => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'));
+  if (o.legend) {
+    const lg = svg.append('g').attr('transform', `translate(${m.l},6)`);
+    let lx = 0;
+    o.legend.forEach(item => {
+      if (item.ramp) {
+        const gid = 'ramp-' + id;
+        const def = svg.append('defs').append('linearGradient').attr('id', gid);
+        def.append('stop').attr('offset', '0%').attr('stop-color', item.ramp[0]);
+        def.append('stop').attr('offset', '100%').attr('stop-color', item.ramp[1]);
+        const t1 = lg.append('text').attr('x', lx).attr('y', 10).text(item.from).style('font-size', '11px').style('fill', 'var(--cds-text-secondary)');
+        lx += t1.node().getComputedTextLength() + 6;
+        lg.append('rect').attr('x', lx).attr('y', 1).attr('width', 70).attr('height', 10).attr('rx', 2).style('fill', 'url(#' + gid + ')');
+        lx += 76;
+        const t2 = lg.append('text').attr('x', lx).attr('y', 10).text(item.to).style('font-size', '11px').style('fill', 'var(--cds-text-secondary)');
+        lx += t2.node().getComputedTextLength() + 16;
+      } else {
+        lg.append('rect').attr('x', lx).attr('y', 1).attr('width', 10).attr('height', 10).attr('rx', 2).style('fill', item.color);
+        const t = lg.append('text').attr('x', lx + 15).attr('y', 10).text(item.label).style('font-size', '11px').style('fill', 'var(--cds-text-secondary)');
+        lx += 15 + t.node().getComputedTextLength() + 16;
+      }
+    });
+  }
+  const tip = d3.select(el).append('div').attr('class', 'rb-tip').style('display', 'none');
+  const open = (r) => { if (/^https?:\/\//.test(r.url || '')) window.open(r.url, '_blank', 'noopener'); };
+  const showTip = (ev, r) => {
+    tip.style('display', null).selectAll('*').remove();
+    tip.append('div').text(r.title);
+    tip.append('span').text((r.author || 'Unknown author') + ' · ' + rbFmt.date(r.date));
+    o.tip(r).forEach(line => tip.append('span').text(line));
+    tip.append('span').text('Select to open the post on SAP Community');
+    const [px, py] = d3.pointer(ev, el);
+    const tw = tip.node().offsetWidth;
+    tip.style('left', Math.min(Math.max(0, px - tw / 2), el.clientWidth - tw) + 'px').style('top', Math.max(0, py - 96) + 'px');
+  };
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('class', 'rb-toprow').style('cursor', 'pointer')
+    .attr('tabindex', 0).attr('role', 'link').attr('aria-label', r => r.title + ', ' + rbFmt.int(r[o.key]) + ' ' + o.unit)
+    .on('pointerenter pointermove', showTip).on('pointerleave', () => tip.style('display', 'none'))
+    .on('click', (ev, r) => open(r)).on('keydown', (ev, r) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(r); } });
+  g.append('rect').attr('class', 'rb-tophit').attr('x', 0).attr('y', (r, i) => y(i)).attr('width', W).attr('height', rowH).style('fill', 'transparent');
+  const barH = o.second ? 15 : 18;
+  g.append('rect').attr('class', 'bar').attr('x', m.l).attr('y', (r, i) => y(i) + (o.second ? 5 : (rowH - barH) / 2))
+    .attr('width', r => Math.max(1, x(Number(r[o.key]) || 0) - m.l)).attr('height', barH).attr('rx', 2).style('fill', r => o.color(r));
+  g.append('text').attr('x', r => x(Number(r[o.key]) || 0) + 5).attr('y', (r, i) => y(i) + (o.second ? 5 : (rowH - barH) / 2) + barH / 2 + 4)
+    .text(r => rbFmt.short(Number(r[o.key]) || 0)).style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--color-fg)').style('font-variant-numeric', 'tabular-nums');
+  if (o.second) {
+    g.append('rect').attr('x', m.l).attr('y', (r, i) => y(i) + 23).attr('width', r => Math.max(1, x(Number(r[o.second.key]) || 0) - m.l)).attr('height', 7).attr('rx', 2).style('fill', o.second.color);
+    g.append('text').attr('x', r => x(Number(r[o.second.key]) || 0) + 5).attr('y', (r, i) => y(i) + 30)
+      .text(r => rbFmt.int(Number(r[o.second.key]) || 0)).style('font-size', '10px').style('fill', 'var(--cds-text-secondary)');
+  }
+  const maxChars = Math.max(12, Math.floor((m.l - 34) / 6.4));
+  g.append('text').attr('x', 2).attr('y', (r, i) => y(i) + rowH / 2 + 4).text((r, i) => String(i + 1).padStart(2, '0'))
+    .style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--cds-text-secondary)').style('font-variant-numeric', 'tabular-nums');
+  g.append('text').attr('class', 'rb-toplabel').attr('x', 26).attr('y', (r, i) => y(i) + rowH / 2 + 4)
+    .text(r => r.title.length > maxChars ? r.title.slice(0, maxChars - 1).trimEnd() + '…' : r.title)
+    .style('font-size', '12px').style('fill', 'var(--color-fg)');
 };
 
 window.rbBody = function (el, id, key, cols) {
@@ -710,13 +770,28 @@ dash.draw('tb-authors', (el) => {
     {key: 'last_post', cls: 'nw', fmt: rbFmt.date}
   ]);
 });
-dash.draw('tb-views', (el) => {
-  const rows = rbBody(el, 'c_topviews', 'id', [1, 2, 3]);
-  rbRows(el, rows, 'id', [{cls: 't', node: titleCell}, {node: authorCell}, {key: 'views', cls: 'num', fmt: rbFmt.int}]);
+dash.draw('ch-views', (el) => {
+  const st = dash.data('c_topviews');
+  const yrs = (st.data || []).map(r => +String(r.date || '').slice(0, 4)).filter(Boolean);
+  const lo = d3.min(yrs) || 2016, hi = d3.max(yrs) || 2026;
+  const shade = d3.scaleLinear().domain([lo, hi === lo ? lo + 1 : hi]).range(['#a9bfd6', '#14325c']).interpolate(d3.interpolateRgb).clamp(true);
+  rbTopChart(el, 'c_topviews', {
+    key: 'views', unit: 'views', aria: 'Bar chart of the ten most viewed posts',
+    color: r => shade(+String(r.date || '').slice(0, 4) || lo),
+    legend: [{ramp: ['#a9bfd6', '#14325c'], from: 'Published ' + lo, to: String(hi)}],
+    tip: r => {
+      const months = Math.max(1, (Date.now() - new Date(r.date + 'T00:00:00Z')) / 2629746000);
+      return [rbFmt.int(r.views) + ' views', rbFmt.int(Math.round(r.views / months)) + ' views per month since publication'];
+    }
+  });
 });
-dash.draw('tb-likes', (el) => {
-  const rows = rbBody(el, 'c_toplikes', 'id', [1, 2, 3, 4]);
-  rbRows(el, rows, 'id', [{cls: 't', node: titleCell}, {node: authorCell}, {key: 'likes', cls: 'num', fmt: rbFmt.int}, {key: 'comments', cls: 'num', fmt: rbFmt.int}]);
+dash.draw('ch-likes', (el) => {
+  rbTopChart(el, 'c_toplikes', {
+    key: 'likes', unit: 'likes', aria: 'Bar chart of the ten most liked posts, with comments',
+    color: () => '#b85c38', second: {key: 'comments', color: '#6a4c93'},
+    legend: [{label: 'Likes (kudos)', color: '#b85c38'}, {label: 'Comments', color: '#6a4c93'}],
+    tip: r => [rbFmt.int(r.likes) + ' likes · ' + rbFmt.int(r.comments) + ' comments', rbFmt.int(r.views) + ' views']
+  });
 });
 
 function sortedAll() {
@@ -887,7 +962,7 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 .rb .rb-click:focus-visible { outline-color: var(--k, #6366f1); }
 .rb .rb-kpi-go { font-size: 12px; font-weight: 600; color: var(--k, #6366f1); margin: 8px 0 0; opacity: .85; }
 .rb .rb-lede [data-draw="k-posts"], .rb .rb-lede [data-draw="k-ythis"], .rb .rb-lede [data-draw="k-ylast"], .rb .rb-lede [data-draw="k-yr"] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-.rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-views"] tr, .rb [data-draw="tb-likes"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
+.rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
 @keyframes rbFlash { 0% { box-shadow: 0 0 0 0 rgba(99,102,241,.55); } 100% { box-shadow: 0 0 0 14px rgba(99,102,241,0); } }
 .rb .rb-flash { animation: rbFlash 1.1s ease-out 1; }
 .rb .rb-list-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; font-size: 12px; color: var(--color-fg-muted, #64748b); }
@@ -958,9 +1033,20 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
     });
   });
   rowClick('[data-draw="tb-authors"]', function (tr) { dash.setParams({q: decodeURIComponent(tr.getAttribute('data-key'))}); go('all-posts'); });
-  rowClick('[data-draw="tb-views"], [data-draw="tb-likes"], [data-draw="tb-all"]', function (tr) { var a = tr.querySelector('td.t a'); if (a) window.open(a.href, '_blank', 'noopener'); });
+  rowClick('[data-draw="tb-all"]', function (tr) { var a = tr.querySelector('td.t a'); if (a) window.open(a.href, '_blank', 'noopener'); });
 })();
 </script>
+
+<style>
+.rb-topchart{position:relative;min-height:200px}
+.rb-topchart svg{display:block;width:100%;overflow:visible}
+.rb-topchart .tick text{font-size:11px;fill:var(--cds-text-secondary)}
+.rb-topchart .rb-toprow:hover .rb-tophit,.rb-topchart .rb-toprow:focus .rb-tophit{fill:rgba(31,78,121,.07)!important}
+.rb-topchart .rb-toprow:hover .rb-toplabel,.rb-topchart .rb-toprow:focus .rb-toplabel{fill:#1f4e79!important;text-decoration:underline}
+.rb-topchart .rb-toprow:focus{outline:none}
+.rb-topchart .rb-toprow:focus-visible .rb-tophit{stroke:#1f4e79;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.rb-topchart .rb-toprow:hover .rb-toplabel{fill:#9cc0e6!important}}
+</style>
 <script>dash._render();</script>
 
 <style id="formal-theme">
