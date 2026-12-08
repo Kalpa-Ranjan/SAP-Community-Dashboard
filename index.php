@@ -33,6 +33,11 @@ html, body { margin: 0; background: var(--color-bg); }
 .rb-tabs a{text-decoration:none!important;font-family:var(--font-anthropic-sans);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#fff!important}
 .rb-tabs a.on{background:#fff;color:#0f172a!important}
 </style>
+
+<style>
+#intro .rb-intro { color: rgba(255,255,255,.95); font-size: 17px; line-height: 1.55; max-width: 62rem; margin: 0 0 10px; position: relative; z-index: 1; }
+#intro .rb-title { margin-bottom: 10px; }
+</style>
 </head>
 <body>
 <div class="rb-page">
@@ -152,7 +157,8 @@ window.dash = (function () {
 
 <div class="rb">
   <header id="intro">
-    <h1 class="rb-title">Integration blog posts on SAP Community</h1>
+    <h1 class="rb-title">Integration Dashboard</h1>
+    <p class="rb-intro">Explore 357 blog posts from the SAP Community Integration group: Cloud Integration, API Management, Event Mesh, PI/PO migration and more. Click any chart, topic or board to filter, and open posts and author profiles directly.</p>
     <p class="rb-lede" data-read lang="en"><b data-draw="k-posts" data-source="c_kpi" data-field="posts" data-row="0">—</b> blog posts in the <a href="https://community.sap.com/t5/integration/gh-p/integration" target="_blank" rel="noopener">Integration group</a> match this view. <b data-draw="k-ythis" data-source="c_kpi" data-field="posts_this_year" data-row="0">—</b> were published in <span data-draw="k-yr" data-source="c_kpi" data-field="this_year" data-row="0">—</span> (up to <span data-draw="k-latest" data-source="c_kpi" data-field="latest" data-row="0">—</span>), against <b data-draw="k-ylast" data-source="c_kpi" data-field="posts_last_year" data-row="0">—</b> the year before. The most common topic is <span data-draw="k-toptopic" data-source="c_topics" data-field="topic" data-row="0">—</span>.</p>
     <nav class="rb-tabs"><a class="on" href="./">Blog posts</a><a href="qa.php">Forum</a></nav>
   </header>
