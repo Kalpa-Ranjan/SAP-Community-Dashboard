@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E %3Cdefs%3E  %3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E   %3Cstop offset='0' stop-color='%234F46E5'/%3E   %3Cstop offset='.55' stop-color='%237C3AED'/%3E   %3Cstop offset='1' stop-color='%23DB2777'/%3E  %3C/linearGradient%3E %3C/defs%3E %3Crect width='64' height='64' rx='15' fill='url%28%23g%29'/%3E %3Crect x='13' y='34' width='9' height='17' rx='2.5' fill='%23fff' opacity='.85'/%3E %3Crect x='27.5' y='25' width='9' height='26' rx='2.5' fill='%23fff' opacity='.92'/%3E %3Crect x='42' y='14' width='9' height='37' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-insights-icon-300x300.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231F4E79'/%3E%3Cstop offset='1' stop-color='%230F2747'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='url%28%23g%29'/%3E%3Crect x='13' y='34' width='9' height='17' rx='1.5' fill='%23fff' opacity='.7'/%3E%3Crect x='27.5' y='25' width='9' height='26' rx='1.5' fill='%23fff' opacity='.85'/%3E%3Crect x='42' y='14' width='9' height='37' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-community-insights-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integration Forum on SAP Community – analysis</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--line:#e6e8f0;--panel:#fff;--bg:#f6f7fb;--accent:#2563eb;--accent2:#0891b2;
---ok:#10b981;--mid:#f59e0b;--bad:#ef4444;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root{--ink:#0f172a;--muted:#64748b;--line:#e6e8f0;--panel:#fff;--bg:#f6f7fb;--accent:#1f4e79;--accent2:#8eacc9;
+--ok:#1f4e79;--mid:#8eacc9;--bad:#c9b38a;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 @media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#2e2b45;--panel:#1b1a2b;--bg:#12111c}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -118,7 +118,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 </style>
 </head>
 <body>
-<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"> <defs>  <linearGradient id="sng" x1="0" y1="0" x2="1" y2="1">   <stop offset="0" stop-color="#4F46E5"/>   <stop offset=".55" stop-color="#7C3AED"/>   <stop offset="1" stop-color="#DB2777"/>  </linearGradient> </defs> <rect width="64" height="64" rx="15" fill="url(#sng)"/> <rect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".85"/> <rect x="27.5" y="25" width="9" height="26" rx="2.5" fill="#fff" opacity=".92"/> <rect x="42" y="14" width="9" height="37" rx="2.5" fill="#fff"/></svg><span>SAP RAP Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/" class="on" aria-current="page">Integration</a></div></div></nav>
+<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0F2747"/></linearGradient></defs><rect width="64" height="64" rx="12" fill="url(#sng)"/><rect x="13" y="34" width="9" height="17" rx="1.5" fill="#fff" opacity=".7"/><rect x="27.5" y="25" width="9" height="26" rx="1.5" fill="#fff" opacity=".85"/><rect x="42" y="14" width="9" height="37" rx="1.5" fill="#fff"/></svg><span>SAP Community Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/" class="on" aria-current="page">Integration</a></div></div></nav>
 <script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
 
 <div class="qa">
@@ -126,7 +126,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <span class="badge">SAP Community · Integration · Forum</span>
     <h1>Integration questions on SAP Community</h1>
     <p id="lede">Loading…</p>
-    <nav class="tabs"><a href="./" target="_top">Blog posts</a><a class="on" href="#">Forum</a><a href="https://community.sap.com/t5/integration-forum/bd-p/integrationforum-board" target="_blank" rel="noopener">Ask on SAP Community ↗</a></nav>
+    <nav class="tabs"><a href="./" target="_top">Blog posts</a><a class="on" href="#">Forum</a><a href="https://community.sap.com/t5/integration-forum/bd-p/integrationforum-board" target="_blank" rel="noopener">Post a question on SAP Community ↗</a></nav>
   </header>
 
   <section class="card" id="filters">
@@ -134,8 +134,8 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
       <label class="field">Year<select id="f-year"></select></label>
       <label class="field">Topic<select id="f-topic"></select></label>
       <label class="field">Status<select id="f-status">
-        <option value="">All statuses</option><option value="answered">Got a reply</option><option value="solved">Accepted solution</option>
-        <option value="replied">Replied, no accepted solution</option><option value="none">No reply yet</option></select></label>
+        <option value="">All statuses</option><option value="answered">Received a reply</option><option value="solved">Accepted solution</option>
+        <option value="replied">Replied, no accepted solution</option><option value="none">No reply</option></select></label>
       <label class="field" style="flex:2 1 14rem">Search titles or authors<input id="f-q" type="search" placeholder="e.g. iFlow, groovy, API Management" autocomplete="off"></label>
       <button class="btn" id="clear" type="button">Clear filters</button>
     </div>
@@ -146,23 +146,23 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
   <section class="card" id="insights-card">
     <h2 class="h2">Key findings</h2>
-    <p class="note">Worked out from the questions in the current view.</p>
+    <p class="note">Derived from the questions in the current view.</p>
     <ul class="insights" id="insights"></ul>
   </section>
 
   <section class="grid2">
     <div class="card" id="year-card"><h2 class="h2">Questions per year, by outcome</h2>
-      <p class="note">Click a bar to see that year's questions. The latest year is only partly complete.</p>
+      <p class="note">Select a bar to list the questions for that year. The current year is incomplete.</p>
       <div class="legend" id="lg-status"></div><div class="chart" id="ch-year"></div></div>
-    <div class="card" id="rate-card"><h2 class="h2">How often questions get solved</h2>
-      <p class="note">Share of each year's questions that got any reply, and that got an accepted solution.</p>
-      <div class="legend"><span><i style="background:var(--accent2)"></i>Got a reply</span><span><i style="background:var(--ok)"></i>Accepted solution</span></div>
+    <div class="card" id="rate-card"><h2 class="h2">Solution rate by year</h2>
+      <p class="note">Share of each year's questions that received a reply, and that received an accepted solution.</p>
+      <div class="legend"><span><i style="background:var(--accent2)"></i>Received a reply</span><span><i style="background:var(--ok)"></i>Accepted solution</span></div>
       <div class="chart" id="ch-rate"></div></div>
   </section>
 
   <section class="grid2">
     <div class="card" id="month-card"><h2 class="h2">Questions per month, last 24 months</h2>
-      <p class="note">Stacked by outcome; click a bar to see that month's questions. Recent questions have had less time to be answered.</p>
+      <p class="note">Stacked by outcome; select a bar to list that month's questions. Recent questions have had less time to receive answers.</p>
       <div class="chart" id="ch-month"></div></div>
     <div class="card" id="ttr-card"><h2 class="h2">Time to an accepted solution</h2>
       <p class="note">From the question being posted to the reply that was marked as the solution.</p>
@@ -171,30 +171,30 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
   <section class="grid2">
     <div class="card" id="topic-card"><h2 class="h2">Topics and how well they get solved</h2>
-      <p class="note">Bar length is the number of questions; colours split them by outcome. Click a topic to see its questions. A question can fall under several topics.</p>
+      <p class="note">Bar length shows the number of questions, divided by outcome. Select a topic to list its questions. A question may be assigned to several topics.</p>
       <div class="legend" id="lg-status2"></div><div id="ch-topic"></div></div>
     <div class="card" id="boards-card"><h2 class="h2">Where questions are asked</h2>
-      <p class="note">Questions per SAP Community board, split by outcome. Click a board to see its questions, or ↗ to open it on SAP Community.</p>
+      <p class="note">Questions per SAP Community board, divided by outcome. Select a board to list its questions, or ↗ to open the board on SAP Community.</p>
       <div class="legend" id="lg-status3"></div><div id="ch-board"></div></div>
   </section>
 
   <section class="card" id="heat-card"><h2 class="h2">When questions are asked</h2>
-    <p class="note">Questions by weekday and hour, India Standard Time (IST). Darker means more questions. Click a cell to see the questions asked in that hour, or a weekday to see that day.</p>
+    <p class="note">Questions by weekday and hour, India Standard Time (IST). Darker cells indicate more questions. Select a cell to list the questions asked in that hour, or a weekday to list that day.</p>
     <div class="chart" id="ch-heat"></div>
   </section>
 
   <section class="grid2">
     <div class="card" id="solver-card"><h2 class="h2">Top solution providers</h2>
-      <p class="note">People whose replies were most often marked as the accepted solution. Names open their SAP Community profile.</p>
+      <p class="note">Members whose replies were most often marked as the accepted solution. Names open their SAP Community profile.</p>
       <div class="tablewrap"><table><thead><tr><th>Member</th><th class="num">Accepted solutions</th><th class="num">Median time</th></tr></thead><tbody id="tb-solvers"></tbody></table></div></div>
     <div class="card"><h2 class="h2">Most-viewed open questions</h2>
-      <p class="note">Questions many people looked at that still have no accepted solution: good candidates to answer.</p>
+      <p class="note">Questions that have been viewed frequently that do not yet have an accepted solution.</p>
       <div class="tablewrap"><table><thead><tr><th>Question</th><th class="num">Views</th><th class="num">Replies</th></tr></thead><tbody id="tb-open"></tbody></table></div></div>
   </section>
 
   <section class="card" id="all">
-    <h2 class="h2">Every question in this view</h2>
-    <p class="note">Click a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
+    <h2 class="h2">All questions in the current view</h2>
+    <p class="note">Select a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
     <div class="list-chips" id="list-chips" hidden></div>
     <div class="tablewrap"><table id="tb-all-t"><thead><tr>
       <th data-sort="title"><button type="button">Question</button></th>
@@ -208,8 +208,8 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     <div class="pager"><button id="prev" type="button">← Previous</button><span id="pg"></span><button id="next" type="button">Next →</button></div>
   </section>
 
-  <details><summary>How these numbers were collected</summary>
-    <p>Snapshot of <span id="snap"></span> from SAP Community's public search API (LiQL): every top-level thread on the Integration group's Forum board, with its reply count, views and whether it is marked solved. For solved questions, the time to solution is measured from the question to the earliest reply marked as the accepted solution, and that reply's author is the solution provider. “No reply yet” means the reply count was zero at the snapshot. Weekday and hour are converted to India Standard Time. Topics come from keywords in the question title.</p>
+  <details><summary>Methodology</summary>
+    <p>Snapshot of <span id="snap"></span> from SAP Community's public search API (LiQL): every top-level thread on the Integration group's Forum board, with its reply count, views and whether it is marked solved. For solved questions, the time to solution is measured from the question to the earliest reply marked as the accepted solution, and that reply's author is the solution provider. “No reply” means the reply count was zero at the snapshot. Weekday and hour are converted to India Standard Time. Topics come from keywords in the question title.</p>
   </details>
   <p class="foot">Data: SAP Community public search API · Independent analysis, not affiliated with SAP SE.</p>
 </div>
@@ -218,9 +218,9 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 (function () {
   const D = window.QA;
   const COL = {solved: 'var(--ok)', replied: 'var(--mid)', none: 'var(--bad)'};
-  const LAB = {solved: 'Accepted solution', replied: 'Replied, no accepted solution', none: 'No reply yet'};
+  const LAB = {solved: 'Accepted solution', replied: 'Replied, no accepted solution', none: 'No reply'};
   const ORDER = ['solved', 'replied', 'none'];
-  const PAL = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444', '#14b8a6', '#f97316', '#84cc16', '#06b6d4', '#a855f7'];
+  const PAL = ['#1f4e79', '#3f6e9a', '#5b7a99', '#2c5f6f', '#7a8ea3', '#14325c', '#4a7c8c', '#6b7f95', '#2a4d6e', '#8a9bb0', '#355c7d', '#56738f', '#23415f', '#7891a8', '#46637f'];
   const fmt = d3.format(','), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const fdate = s => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z'));
   const fdur = h => h == null ? '—' : h < 1 ? Math.max(1, Math.round(h * 60)) + ' min' : h < 48 ? (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h' : Math.round(h / 24) + ' days';
@@ -294,24 +294,24 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const c = el('chips'); c.replaceChildren();
     const names = {year: 'Year', month: 'Month', topic: 'Topic', board: 'Board', status: 'Status', ttr: 'Time to solution', slot: 'Asked', solver: 'Solved by', q: 'Search'};
     const act = Object.keys(names).filter(k => F[k]);
-    const label = k => k === 'status' ? (F[k] === 'answered' ? 'Got a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k];
+    const label = k => k === 'status' ? (F[k] === 'answered' ? 'Received a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k];
     drawListChips(act, names, label);
-    if (!act.length) { c.textContent = 'No filters: showing every Integration question.'; return; }
+    if (!act.length) { c.textContent = 'No filters applied; all Integration questions are shown.'; return; }
     c.append('Filtered by');
-    act.forEach(k => { const s = document.createElement('span'); s.className = 'chip'; s.append(names[k] + ': ' + (k === 'status' ? (F[k] === 'answered' ? 'Got a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k])); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + names[k] + ' filter'); x.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; s.append(x); c.append(s); });
+    act.forEach(k => { const s = document.createElement('span'); s.className = 'chip'; s.append(names[k] + ': ' + (k === 'status' ? (F[k] === 'answered' ? 'Received a reply' : LAB[F[k]]) : k === 'month' ? d3.utcFormat('%B %Y')(new Date(F[k] + '-01T00:00:00Z')) : k === 'slot' ? slotLabel(F[k]) : F[k])); const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + names[k] + ' filter'); x.onclick = () => { if (k === 'q') el('f-q').value = ''; setF({[k]: ''}); }; s.append(x); c.append(s); });
   }
 
   function drawKpis(R) {
     const n = R.length, solved = R.filter(q => q.status === 'solved'), replied = R.filter(q => q.replies > 0), none = n - replied.length;
     const mt = median(solved.map(q => q.hours).filter(h => h != null)), mv = median(R.map(q => q.views));
     const K = [
-      ['Questions', fmt(n), 'In the current view', '#6366f1', 'List every question', () => { sortAll('date', -1); go('all'); }],
-      ['Got a reply', pct(replied.length, n) + '%', fmt(replied.length) + ' questions', '#0891b2', F.status === 'answered' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'answered')],
-      ['Accepted solution', pct(solved.length, n) + '%', fmt(solved.length) + ' solved', '#059669', F.status === 'solved' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'solved')],
-      ['Median time to solution', fdur(mt), 'For solved questions', '#d97706', 'See the time breakdown', () => go('ttr-card')],
-      ['No reply yet', fmt(none), pct(none, n) + '% of questions', '#dc2626', F.status === 'none' ? 'Clear this filter' : 'Show only these', () => toggle('status', 'none')],
-      ['Median views', mv == null ? '—' : fmt(Math.round(mv)), 'Per question', '#db2777', 'List questions by views', () => { sortAll('views', -1); go('all'); }]];
-    const stMap = {'Got a reply': 'answered', 'Accepted solution': 'solved', 'No reply yet': 'none'};
+      ['Questions', fmt(n), 'In the current view', '#0f2747', 'View all questions', () => { sortAll('date', -1); go('all'); }],
+      ['Received a reply', pct(replied.length, n) + '%', fmt(replied.length) + ' questions', '#0f2747', F.status === 'answered' ? 'Clear this filter' : 'Show these only', () => toggle('status', 'answered')],
+      ['Accepted solution', pct(solved.length, n) + '%', fmt(solved.length) + ' solved', '#0f2747', F.status === 'solved' ? 'Clear this filter' : 'Show these only', () => toggle('status', 'solved')],
+      ['Median time to solution', fdur(mt), 'For solved questions', '#0f2747', 'View the time breakdown', () => go('ttr-card')],
+      ['No reply', fmt(none), pct(none, n) + '% of questions', '#0f2747', F.status === 'none' ? 'Clear this filter' : 'Show these only', () => toggle('status', 'none')],
+      ['Median views', mv == null ? '—' : fmt(Math.round(mv)), 'Per question', '#0f2747', 'Sort questions by views', () => { sortAll('views', -1); go('all'); }]];
+    const stMap = {'Received a reply': 'answered', 'Accepted solution': 'solved', 'No reply': 'none'};
     el('kpis').replaceChildren(...K.map(([l, v, s, c, hint, fn]) => { const d = document.createElement('div'); d.className = 'card kpi clk' + (stMap[l] && F.status === stMap[l] ? ' on' : ''); d.style.setProperty('--k', c);
       d.setAttribute('role', 'button'); d.tabIndex = 0; d.setAttribute('aria-label', l + ': ' + hint);
       const a = document.createElement('p'); a.className = 'l'; a.textContent = l; const b = document.createElement('p'); b.className = 'v'; b.textContent = v; const e = document.createElement('p'); e.className = 's'; e.textContent = s;
@@ -319,7 +319,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
       d.onclick = fn; d.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } }; return d; }));
     const lede = el('lede'); lede.replaceChildren();
     const B = t => { const b = document.createElement('b'); b.textContent = t; return b; };
-    lede.append(B(fmt(n)), ' questions in the ', link('Integration group forum', 'https://community.sap.com/t5/integration-forum/bd-p/integrationforum-board'), ' match this view. ', B(pct(replied.length, n) + '%'), ' got at least one reply and ', B(pct(solved.length, n) + '%'), ' have an accepted solution', mt != null ? ', typically within ' : '.', ...(mt != null ? [B(fdur(mt)), '.'] : []));
+    lede.append(B(fmt(n)), ' questions in the ', link('Integration group forum', 'https://community.sap.com/t5/integration-forum/bd-p/integrationforum-board'), ' match this view. ', B(pct(replied.length, n) + '%'), ' received at least one reply and ', B(pct(solved.length, n) + '%'), ' have an accepted solution', mt != null ? ', with a median time to solution of ' : '.', ...(mt != null ? [B(fdur(mt)), '.'] : []));
   }
 
   function drawInsights(R) {
@@ -327,15 +327,15 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const add = parts => { const li = document.createElement('li'); parts.forEach(p => li.append(typeof p === 'string' ? p : (() => { if (p.f) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ins'; bt.textContent = p.b; bt.title = 'Filter to this'; bt.onclick = () => { setF(p.f); if (p.go) go(p.go); }; return bt; } const b = document.createElement('b'); b.textContent = p.b; return b; })())); ul.append(li); };
     if (!R.length) { add(['No questions match the current filters.']); return; }
     const solvedH = R.filter(q => q.status === 'solved' && q.hours != null).map(q => q.hours);
-    if (solvedH.length >= 5) { const day = solvedH.filter(h => h <= 24).length; add(['Of the questions that were solved, ', {b: pct(day, solvedH.length) + '%'}, ' got their accepted solution within 24 hours, and ', {b: pct(solvedH.filter(h => h > 24 * 7).length, solvedH.length) + '%'}, ' took longer than a week.']); }
+    if (solvedH.length >= 5) { const day = solvedH.filter(h => h <= 24).length; add(['Of the questions that were solved, ', {b: pct(day, solvedH.length) + '%'}, ' received their accepted solution within 24 hours, and ', {b: pct(solvedH.filter(h => h > 24 * 7).length, solvedH.length) + '%'}, ' took longer than a week.']); }
     const byY = d3.rollups(R, v => v.length, q => q.year).sort((a, b) => b[1] - a[1]);
     if (byY.length > 1) add(['The busiest year was ', {b: byY[0][0], f: {year: byY[0][0], month: ''}}, ' with ', {b: fmt(byY[0][1])}, ' questions.']);
     const T = D.topics.map(([n]) => { const t = R.filter(q => q.topics.includes(n)); return {n, c: t.length, r: pct(t.filter(q => q.status === 'solved').length, t.length)}; }).filter(t => t.c >= 15);
     if (T.length > 2) { const most = T.slice().sort((a, b) => b.c - a.c)[0], best = T.slice().sort((a, b) => b.r - a.r)[0], worst = T.slice().sort((a, b) => a.r - b.r)[0];
-      add(['The most asked-about topic is ', {b: most.n, f: {topic: most.n}}, ' (' + fmt(most.c) + ' questions). ', {b: best.n, f: {topic: best.n}}, ' questions are solved most often (' + best.r + '%), ', {b: worst.n, f: {topic: worst.n}}, ' least often (' + worst.r + '%).']); }
+      add(['The most frequently raised topic is ', {b: most.n, f: {topic: most.n}}, ' (' + fmt(most.c) + ' questions). ', {b: best.n, f: {topic: best.n}}, ' questions are solved most often (' + best.r + '%), ', {b: worst.n, f: {topic: worst.n}}, ' least often (' + worst.r + '%).']); }
     const cells = d3.rollups(R, v => v.length, q => q.wd, q => q.hr); let top = null; cells.forEach(([w, hs]) => hs.forEach(([h, c]) => { if (!top || c > top[2]) top = [w, h, c]; }));
-    if (top) add(['Questions peak on ', {b: ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][top[0]] + ' around ' + String(top[1]).padStart(2, '0') + ':00 IST', f: {slot: top[0] + '-' + top[1]}, go: 'all'}, '. Weekends see ', {b: pct(R.filter(q => q.wd >= 5).length, R.length) + '%'}, ' of all questions.']);
-    const open = R.filter(q => q.status === 'none'); if (open.length) add([{b: fmt(open.length), f: {status: 'none'}, go: 'all'}, ' questions have no reply at all; together they have been viewed ', {b: fmt(d3.sum(open, q => q.views))}, ' times.']);
+    if (top) add(['Questions peak on ', {b: ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][top[0]] + ' around ' + String(top[1]).padStart(2, '0') + ':00 IST', f: {slot: top[0] + '-' + top[1]}, go: 'all'}, '. Weekends account for ', {b: pct(R.filter(q => q.wd >= 5).length, R.length) + '%'}, ' of all questions.']);
+    const open = R.filter(q => q.status === 'none'); if (open.length) add([{b: fmt(open.length), f: {status: 'none'}, go: 'all'}, ' questions have received no reply; together they have been viewed ', {b: fmt(d3.sum(open, q => q.views))}, ' times.']);
     const sv = d3.rollups(R.filter(q => q.solver), v => v.length, q => q.solver[0]).sort((a, b) => b[1] - a[1]);
     if (sv.length) add(['The top solution provider is ', {b: sv[0][0], f: {solver: sv[0][0]}, go: 'all'}, ' with ', {b: fmt(sv[0][1])}, ' accepted solutions; the top 10 members provided ', {b: pct(d3.sum(sv.slice(0, 10), s => s[1]), d3.sum(sv, s => s[1])) + '%'}, ' of all accepted solutions.']);
   }
@@ -354,7 +354,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     svg.append('g').selectAll('g').data(series).join('g').style('fill', s => COL[s.key]).selectAll('rect').data(s => s).join('rect')
       .attr('x', d => x(d.data[xKey])).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])))
       .style('opacity', d => isSel && isSel() && !isSel(d.data) ? .3 : 1).style('cursor', onClick ? 'pointer' : null)
-      .on('pointermove', (ev, d) => { const r = d.data, t = r.solved + r.replied + r.none; showTip(host, ev, tickFmt(r[xKey], true), [fmt(t) + ' questions', pct(r.solved, t) + '% accepted solution', pct(r.replied, t) + '% replied, not accepted', pct(r.none, t) + '% no reply', ...(onClick ? [isSel && isSel() && isSel(r) ? 'Click to clear' : 'Click to see these questions'] : [])]); })
+      .on('pointermove', (ev, d) => { const r = d.data, t = r.solved + r.replied + r.none; showTip(host, ev, tickFmt(r[xKey], true), [fmt(t) + ' questions', pct(r.solved, t) + '% accepted solution', pct(r.replied, t) + '% replied, not accepted', pct(r.none, t) + '% no reply', ...(onClick ? [isSel && isSel() && isSel(r) ? 'Select to clear' : 'Select to list these questions'] : [])]); })
       .on('pointerleave', () => hideTip(host)).on('click', (ev, d) => onClick && onClick(d.data));
     if (x.bandwidth() >= 26) svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r[xKey]) + x.bandwidth() / 2).attr('y', r => y(r.solved + r.replied + r.none) - 4).attr('text-anchor', 'middle').text(r => fmt(r.solved + r.replied + r.none));
   }
@@ -382,7 +382,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     [['rep', 'var(--accent2)'], ['sol', 'var(--ok)']].forEach(([k, c]) => {
       svg.append('path').datum(rows).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2.5).attr('d', d3.line().x(r => x(r[0])).y(r => y(r[1][k])));
       svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r[0])).attr('cy', r => y(r[1][k])).attr('r', r => F.year === r[0] ? 7 : 5).style('fill', c).style('stroke', 'var(--panel)').attr('stroke-width', 2).style('cursor', 'pointer').style('opacity', r => F.year && F.year !== r[0] ? .35 : 1)
-        .on('pointermove', (ev, r) => showTip(host, ev, r[0], [fmt(r[1].n) + ' questions', r[1].rep + '% got a reply', r[1].sol + '% accepted solution', F.year === r[0] ? 'Click to clear' : 'Click to filter'])).on('pointerleave', () => hideTip(host))
+        .on('pointermove', (ev, r) => showTip(host, ev, r[0], [fmt(r[1].n) + ' questions', r[1].rep + '% received a reply', r[1].sol + '% accepted solution', F.year === r[0] ? 'Select to clear' : 'Select to filter'])).on('pointerleave', () => hideTip(host))
         .on('click', (ev, r) => toggle('year', r[0], {month: ''}));
     });
     const lastR = rows[rows.length - 1]; svg.append('text').attr('x', x(lastR[0])).attr('y', y(lastR[1].sol) + 18).attr('text-anchor', 'end').style('fill', 'var(--ok)').style('font-weight', 700).text(lastR[1].sol + '%');
@@ -398,9 +398,9 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const x = d3.scaleBand().domain(counts.map(c => c.l)).range([m.l, W - m.r]).padding(.18); const y = d3.scaleLinear().domain([0, d3.max(counts, c => c.c) || 1]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('~s'))).call(g => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
-    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#10b981', '#f97316']);
+    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#1f4e79', '#8eacc9']);
     svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', c => x(c.l)).attr('width', x.bandwidth()).attr('y', c => y(c.c)).attr('height', c => y(0) - y(c.c)).attr('rx', 5).style('fill', (c, i) => cs(i)).style('cursor', 'pointer').style('opacity', c => F.ttr && F.ttr !== c.l ? .3 : 1)
-      .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions', F.ttr === c.l ? 'Click to clear' : 'Click to list them'])).on('pointerleave', () => hideTip(host))
+      .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions', F.ttr === c.l ? 'Select to clear' : 'Select to list them'])).on('pointerleave', () => hideTip(host))
       .on('click', (ev, c) => { toggle('ttr', c.l); if (F.ttr) go('all'); });
     svg.append('g').selectAll('text').data(counts).join('text').attr('x', c => x(c.l) + x.bandwidth() / 2).attr('y', c => y(c.c) - 5).attr('text-anchor', 'middle').text(c => pct(c.c, H0.length) + '%');
   }
@@ -440,12 +440,12 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const grid = days.map(() => Array(24).fill(0)); R.forEach(q => grid[q.wd][q.hr]++);
     const W = Math.max(host.clientWidth, 300), m = {t: 6, r: 4, b: 22, l: 34}; const cw = (W - m.l - m.r) / 24, ch = Math.min(28, Math.max(18, cw * 1.1)); const H = m.t + m.b + ch * 7;
     const svg = d3.select(host).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Heatmap of questions by weekday and hour in IST');
-    const max = d3.max(grid.flat()) || 1; const col = d3.scaleSequential(d3.interpolateRgb('#eef2ff', getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4f46e5')).domain([0, max]);
+    const max = d3.max(grid.flat()) || 1; const col = d3.scaleSequential(d3.interpolateRgb('#eef2f7', getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4f46e5')).domain([0, max]);
     const cells = []; grid.forEach((r, d) => r.forEach((c, h) => cells.push({d, h, c})));
     svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', c => m.l + c.h * cw + 1).attr('y', c => m.t + c.d * ch + 1).attr('width', Math.max(1, cw - 2)).attr('height', ch - 2).attr('rx', 3).style('fill', c => c.c ? col(c.c) : '#f8fafc').style('cursor', 'pointer')
       .style('opacity', c => !F.slot ? 1 : (F.slot.startsWith('d') ? 'd' + c.d === F.slot : c.d + '-' + c.h === F.slot) ? 1 : .25)
       .attr('stroke', c => F.slot === c.d + '-' + c.h ? 'var(--ink)' : null).attr('stroke-width', 1.5)
-      .on('pointermove', (ev, c) => showTip(host, ev, days[c.d] + ' ' + String(c.h).padStart(2, '0') + ':00–' + String(c.h).padStart(2, '0') + ':59 IST', [fmt(c.c) + ' questions', F.slot === c.d + '-' + c.h ? 'Click to clear' : 'Click to list them'])).on('pointerleave', () => hideTip(host))
+      .on('pointermove', (ev, c) => showTip(host, ev, days[c.d] + ' ' + String(c.h).padStart(2, '0') + ':00–' + String(c.h).padStart(2, '0') + ':59 IST', [fmt(c.c) + ' questions', F.slot === c.d + '-' + c.h ? 'Select to clear' : 'Select to list them'])).on('pointerleave', () => hideTip(host))
       .on('click', (ev, c) => { toggle('slot', c.d + '-' + c.h); if (F.slot) go('all'); });
     svg.append('g').selectAll('text').data(days).join('text').attr('x', m.l - 6).attr('y', (d, i) => m.t + i * ch + ch / 2 + 4).attr('text-anchor', 'end').text(d => d)
       .style('cursor', 'pointer').style('font-weight', (d, i) => F.slot === 'd' + i ? 700 : null).on('click', (ev, d) => toggle('slot', 'd' + days.indexOf(d)))
@@ -463,7 +463,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   }
   function drawOpen(R) {
     const tb = el('tb-open'); const rows = R.filter(q => q.status !== 'solved').sort((a, b) => b.views - a.views).slice(0, 10);
-    if (!rows.length) return empty(tb, 3, 'Every question in this view has an accepted solution.');
+    if (!rows.length) return empty(tb, 3, 'All questions in the current view has an accepted solution.');
     tb.replaceChildren(...rows.map(q => { const tr = document.createElement('tr'); tr.append(tdNode(link(q.title, q.url), 't'), tdNode(fmt(q.views), 'num'), tdNode(fmt(q.replies), 'num')); tr.className = 'clk'; tr.onclick = e => { if (!e.target.closest('a') && q.url) window.open(q.url, '_blank', 'noopener'); }; return tr; }));
   }
   function drawAll(R) {
@@ -481,5 +481,72 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   render();
 })();
 </script>
+
+<style id="formal-theme">
+/* Formal theme: navy and slate, flat surfaces */
+:root{--fx-navy:#0f2747;--fx-blue:#1f4e79;--fx-steel:#8eacc9;--fx-light:#e8edf3;--fx-line:#d9dee5;--fx-bg:#f4f6f8;--fx-ink:#1b2430;--fx-muted:#5f6b7a;--fx-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{background:var(--fx-bg)!important}
+body{color:var(--fx-ink)}
+#intro,.hero{background:var(--fx-navy)!important;border-radius:6px!important;box-shadow:none!important;border-left:6px solid var(--fx-steel)}
+#intro::after,.hero::after{display:none!important}
+#intro::before,.badge{background:none!important;border:0!important;padding:0!important;border-radius:0!important;letter-spacing:.16em!important;color:#b8c7d9!important;font-size:12px!important;font-weight:600}
+#intro .rb-title,.hero h1{font-family:var(--fx-sans)!important;font-weight:600!important;letter-spacing:-.01em;color:#fff!important}
+#intro .rb-intro,#intro .rb-lede,.hero p{color:#d5deea!important}
+#intro .rb-lede b,.hero b{color:#fff!important}
+.rb-tabs a,.tabs a{border-radius:4px!important;border-color:rgba(255,255,255,.35)!important}
+.rb-tabs a.on,.tabs a.on{background:#fff!important;color:var(--fx-navy)!important}
+.rb-card,.card,details#method{border-radius:6px!important;box-shadow:none!important;border:1px solid var(--fx-line)!important;background:#fff}
+#filters{background:#fff!important}
+.rb-field,.field{color:var(--fx-muted)!important}
+.dash-select,.rb-search,.field select,.field input{border-radius:4px!important;border-color:var(--fx-line)!important}
+.dash-select:focus,.rb-search:focus,.field select:focus,.field input:focus{outline:none;border-color:var(--fx-blue)!important;box-shadow:0 0 0 3px rgba(31,78,121,.15)!important}
+#rb-clear,.btn{background:var(--fx-navy)!important;color:#fff!important;border-radius:4px!important;box-shadow:none!important}
+.rb-chip,.chip,.rb-lf-chip,.lchip{background:var(--fx-light)!important;border:1px solid #cfd8e3!important;color:var(--fx-ink)!important;border-radius:4px!important}
+.rb-lf-all,.lall{background:#fff!important;border:1px solid #cfd8e3!important;color:var(--fx-navy)!important;border-radius:4px!important}
+.rb-lf-all:hover,.lall:hover,.rb-lf-chip:hover,.lchip:hover{background:#dde5ee!important}
+.rb-kpis .rb-card,.kpi{background:#fff!important;--k:var(--fx-navy)!important}
+.rb-kpis .rb-card::before,.kpi::before{height:3px!important;background:var(--fx-blue)!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{color:var(--fx-navy)!important;font-family:var(--fx-sans)!important;font-weight:600}
+.rb .rb-kpi-go,.kpi .go,.kpi button,.kpi a{color:var(--fx-blue)!important}
+.rb-kpis .rb-card:hover,.rb .rb-click:hover{transform:none!important;box-shadow:0 0 0 1px var(--fx-blue)!important}
+.rb-h2::before,.h2::before{width:4px!important;height:18px!important;border-radius:0!important;background:var(--fx-blue)!important}
+.rb-h2,.h2{color:var(--fx-navy)}
+.insights b{color:var(--fx-navy)!important}
+.rb-hrow:hover,.hrow:hover{background:#f0f3f7!important}
+.rb-hrow.sel,.hrow.sel{background:var(--fx-light)!important;outline:1px solid #b8c6d6!important}
+.rb-hrow .lab:hover{color:var(--fx-blue)!important}
+.rb-hrow .ext{color:var(--fx-blue)!important}
+.rb-hrow .track,.hrow .track{border-radius:2px!important}
+.rb-hrow .bar{border-radius:2px!important}
+.rb-table thead th,th{background:#eef1f5!important;color:#3d4a5c!important}
+.rb-table tbody tr:nth-child(even) td{background:#fafbfc!important}
+.rb-table tbody tr:hover td,tbody tr:hover td{background:#eef3f8!important}
+.rb-table td.t a,.rb-table th button:hover{color:var(--fx-navy)!important}
+.rb-table td.t a:hover,.rb-table td.b a{color:var(--fx-blue)!important}
+#top-viewed td.num,#top-liked td.num:nth-child(3){color:var(--fx-blue)!important}
+#top-authors .rb-linkbtn{background:var(--fx-light)!important;color:var(--fx-navy)!important;border-radius:4px!important}
+.rb-pager .rb-btn,.pager button,.rb-btn{border-radius:4px!important;border-color:#cfd8e3!important;color:var(--fx-navy)!important}
+.rb-tip,.tip{border-radius:4px!important}
+.rb-tip div{color:var(--fx-navy)!important}
+details#method summary,details summary{color:var(--fx-navy)!important}
+.rb-foot{border-image:none!important;border-top:1px solid var(--fx-line)!important}
+.p-ok{background:#e3ebf4!important;color:#14325c!important}.p-mid{background:#eef1f5!important;color:#3d4a5c!important}.p-bad{background:#f3eee4!important;color:#6b5428!important}
+.sitenav{background:#fff!important;border-bottom:1px solid var(--fx-line)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sitenav .sn-brand{color:var(--fx-navy)!important;font-weight:600!important}
+.sitenav .sn-brand svg{box-shadow:none!important;border-radius:6px!important}
+.sitenav .sn-links a{border-radius:4px!important;color:#3d4a5c!important}
+.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:var(--fx-light)!important;color:var(--fx-navy)!important}
+@media (prefers-color-scheme:dark){
+ :root{--fx-line:#24344a;--fx-bg:#0d1520;--fx-ink:#e2e8f0;--fx-muted:#9aa8b8;--fx-light:#1a2a3f}
+ .rb-card,.card,details#method,#filters,.rb-kpis .rb-card,.kpi,.sitenav{background:#121e2d!important}
+ .rb-kpis .rb-card .rb-kpi-val,.kpi .v,.rb-h2,.h2,.insights b,.sitenav .sn-brand,.rb-table td.t a{color:#e2e8f0!important}
+ .rb-table thead th,th{background:#17263a!important;color:#b8c4d2!important}
+ .rb-table tbody tr:nth-child(even) td{background:#101b29!important}
+ .rb-table tbody tr:hover td,tbody tr:hover td,.rb-hrow:hover,.hrow:hover{background:#1a2a3f!important}
+ .rb-chip,.chip,.rb-lf-chip,.lchip,.rb-lf-all,.lall,#top-authors .rb-linkbtn,.rb-pager .rb-btn,.rb-btn{background:#1a2a3f!important;border-color:#2c405a!important;color:#e2e8f0!important}
+ .sitenav .sn-links a{color:#b8c4d2!important}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#1a2a3f!important;color:#fff!important}
+ .rb-table td.t a:hover,.rb-table td.b a,.rb .rb-kpi-go,.rb-hrow .ext,#top-viewed td.num,#top-liked td.num:nth-child(3){color:#9cc0e6!important}
+}
+</style>
 </body>
 </html>
