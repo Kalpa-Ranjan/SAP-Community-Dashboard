@@ -867,9 +867,9 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
 .rb [data-draw="tb-authors"] tr, .rb [data-draw="tb-views"] tr, .rb [data-draw="tb-likes"] tr, .rb [data-draw="tb-all"] tr { cursor: pointer; }
 @keyframes rbFlash { 0% { box-shadow: 0 0 0 0 rgba(99,102,241,.55); } 100% { box-shadow: 0 0 0 14px rgba(99,102,241,0); } }
 .rb .rb-flash { animation: rbFlash 1.1s ease-out 1; }
-.rb .rb-back { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; color: #4f46e5; background: #eef2ff; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.rb .rb-back:hover { background: #e0e7ff; }
-.rb #all-posts .rb-h2 { display: flex; align-items: center; gap: 10px; }
+.rb .rb-h2 .rb-clear-one { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; color: #b91c1c; background: #fee2e2; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.rb .rb-h2 .rb-clear-one:hover { background: #fecaca; }
+.rb .rb-h2 .rb-clear-one[hidden] { display: none; }
 .rb [data-draw="ch-year"], .rb [data-draw="ch-month"] { cursor: pointer; }
 </style>
 <script>
@@ -911,10 +911,24 @@ details#method summary { cursor: pointer; color: #5b21b6; font-weight: 600; }
     baseToggle(name, value);
     if (was !== value) setTimeout(function () { go('all-posts'); }, 60);
   };
-  document.querySelectorAll('#all-posts .rb-h2').forEach(function (h) {
-    var back = document.createElement('button'); back.type = 'button'; back.className = 'rb-back'; back.textContent = '↑ Back to charts';
-    back.addEventListener('click', function () { go('by-year'); });
-    h.appendChild(back);
+  var CLEARS = {'by-year': ['year', 'Clear year filter'], 'by-month': ['month', 'Clear month filter'], 'by-topic': ['topic', 'Clear topic filter'], 'by-board': ['board', 'Clear board filter']};
+  Object.keys(CLEARS).forEach(function (id) {
+    document.querySelectorAll('#' + id + ' .rb-h2').forEach(function (h) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rb-clear-one'; b.hidden = true;
+      b.addEventListener('click', function (e) { e.stopPropagation(); var o = {}; o[CLEARS[id][0]] = null; dash.setParams(o); });
+      h.appendChild(b);
+    });
+  });
+  dash.onData(function () {
+    var f = dash.params();
+    Object.keys(CLEARS).forEach(function (id) {
+      var key = CLEARS[id][0], v = f[key];
+      document.querySelectorAll('#' + id + ' .rb-clear-one').forEach(function (b) {
+        b.hidden = !v;
+        if (v) b.textContent = '✕ ' + (key === 'month' ? rbFmt.month(v) : v);
+        b.title = CLEARS[id][1];
+      });
+    });
   });
   rowClick('[data-draw="tb-authors"]', function (tr) { dash.setParams({q: decodeURIComponent(tr.getAttribute('data-key'))}); go('all-posts'); });
   rowClick('[data-draw="tb-views"], [data-draw="tb-likes"], [data-draw="tb-all"]', function (tr) { var a = tr.querySelector('td.t a'); if (a) window.open(a.href, '_blank', 'noopener'); });
