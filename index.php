@@ -156,10 +156,11 @@ details.method li{margin:4px 0}
 .flash{animation:fl 1.2s ease-out}
 @keyframes fl{0%{box-shadow:0 0 0 3px rgba(192,138,43,.6)}100%{box-shadow:0 0 0 0 rgba(192,138,43,0)}}
 
-td .cx{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--navy);background:#fff;border:1px solid #cfd8e3;border-radius:4px;padding:3px 9px;cursor:pointer;line-height:1.3}
-td .cx:hover{border-color:var(--blue);background:var(--light)}
-td .cx[aria-expanded="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-td .cx i{font-style:normal;font-size:10px;opacity:.8}
+td.nm[data-i]{cursor:pointer}
+td.nm[data-i]:hover,td.nm[data-i]:focus-visible{color:var(--blue);outline:none}
+td.nm[data-i]:hover .ds{color:var(--ink)}
+tr.open td{background:var(--light)!important}
+tr.open td.nm{box-shadow:inset 3px 0 0 var(--teal)}
 tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
 .codebox{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:4px;background:#0f2747;overflow:hidden}
 .codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;background:#14325c;color:#d5deea;font-size:12.5px;font-weight:500}
@@ -603,18 +604,22 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
     document.querySelectorAll('table.list th').forEach(th => { if (th.dataset.k === ui.sort) th.setAttribute('aria-sort', ui.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
     const pages = Math.max(1, Math.ceil(cur.length / ui.per)); ui.page = Math.min(ui.page, pages - 1);
     const slice = cur.slice(ui.page * ui.per, ui.page * ui.per + ui.per);
-    document.getElementById('list-note').textContent = `${fmt(cur.length)} objects match the current view. Each object shows a one-line description derived from its name and an illustrative code example. Select a column heading to sort, or a type, module or component to filter by it.`;
+    document.getElementById('list-note').textContent = `${fmt(cur.length)} objects match the current view. Each object shows a one-line description derived from its name; select an object to see an illustrative code example. Select a column heading to sort, or a type, module or component to filter by it.`;
     const tb = document.getElementById('list');
-    tb.innerHTML = slice.length ? slice.map((r, i) => `<tr><td class="nm">${esc(r.n)}<span class="ds">${esc(r.d)}</span><button type="button" class="cx" data-i="${i}" aria-expanded="false">Code example <i>▾</i></button></td><td><button class="lnk" data-k="type" data-v="${D.types[r.t]}">${esc(tLabel(r.t))}</button></td><td><button class="lnk" data-k="module" data-v="${r.m}" title="${esc(mName(r.m))}">${r.m}</button></td><td class="sc"><button class="lnk" data-k="comp" data-v="${r.sub}">${esc(D.comps[r.c])}</button></td><td class="sc">${esc(D.swcs[r.s])}</td><td><span class="pill p${r.st}">${D.states[r.st]}</span></td><td class="su">${esc(r.su || '')}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">No objects match the current filters.</td></tr>';
+    tb.innerHTML = slice.length ? slice.map((r, i) => `<tr><td class="nm" data-i="${i}" tabindex="0" role="button" aria-expanded="false" title="Show code example">${esc(r.n)}<span class="ds">${esc(r.d)}</span></td><td><button class="lnk" data-k="type" data-v="${D.types[r.t]}">${esc(tLabel(r.t))}</button></td><td><button class="lnk" data-k="module" data-v="${r.m}" title="${esc(mName(r.m))}">${r.m}</button></td><td class="sc"><button class="lnk" data-k="comp" data-v="${r.sub}">${esc(D.comps[r.c])}</button></td><td class="sc">${esc(D.swcs[r.s])}</td><td><span class="pill p${r.st}">${D.states[r.st]}</span></td><td class="su">${esc(r.su || '')}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">No objects match the current filters.</td></tr>';
     tb.querySelectorAll('.lnk').forEach(b => b.onclick = () => { if (F[b.dataset.k] !== b.dataset.v) set(b.dataset.k, b.dataset.v, false); });
-    tb.querySelectorAll('.cx').forEach(b => b.onclick = () => {
+    const toggleCode = (b) => {
       const tr = b.closest('tr'), open = tr.nextElementSibling && tr.nextElementSibling.classList.contains('code');
-      if (open) { tr.nextElementSibling.remove(); b.innerHTML = 'Code example <i>▾</i>'; b.setAttribute('aria-expanded', 'false'); return; }
+      if (open) { tr.nextElementSibling.remove(); tr.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.title = 'Show code example'; return; }
       const r = slice[+b.dataset.i], code = codeExample(r);
       const row = document.createElement('tr'); row.className = 'code';
       row.innerHTML = `<td colspan="7"><div class="codebox"><div class="codehead"><span>Example: using ${esc(r.n)} in ABAP Cloud</span><button type="button" class="copy">Copy</button></div><pre><code>${hl(code)}</code></pre><p class="codenote">Illustrative example. Names in angle brackets are placeholders; check the object's fields, keys and methods in ADT.</p></div></td>`;
       row.querySelector('.copy').onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(code).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }); };
-      tr.after(row); b.innerHTML = 'Hide code <i>▴</i>'; b.setAttribute('aria-expanded', 'true');
+      tr.after(row); tr.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.title = 'Hide code example';
+    };
+    tb.querySelectorAll('td.nm[data-i]').forEach(b => {
+      b.onclick = () => toggleCode(b);
+      b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCode(b); } };
     });
     const pg = document.getElementById('pager');
     pg.innerHTML = `<button type="button" ${ui.page ? '' : 'disabled'}>Previous</button><span>Page ${ui.page + 1} of ${fmt(pages)}</span><button type="button" ${ui.page < pages - 1 ? '' : 'disabled'}>Next</button>`;
