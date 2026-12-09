@@ -155,6 +155,17 @@ details.method li{margin:4px 0}
 .tip b{display:block;color:var(--navy);margin-bottom:2px}
 .flash{animation:fl 1.2s ease-out}
 @keyframes fl{0%{box-shadow:0 0 0 3px rgba(192,138,43,.6)}100%{box-shadow:0 0 0 0 rgba(192,138,43,0)}}
+
+td .cx{all:unset;display:inline-block;margin-top:4px;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--teal);cursor:pointer}
+td .cx::before{content:"</> ";font-family:ui-monospace,Menlo,Consolas,monospace}
+td .cx:hover{text-decoration:underline}
+tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
+.codebox{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:4px;background:#0f2747;overflow:hidden}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;background:#14325c;color:#d5deea;font-size:12.5px;font-weight:500}
+.codehead .copy{background:#fff;color:var(--navy);border:0;border-radius:3px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.codebox pre{margin:0;padding:12px 14px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;color:#e8edf3;white-space:pre}
+.codebox .k{color:#8ec5ff;font-weight:600}.codebox .s{color:#e3c27f}.codebox .c{color:#8ea3ba;font-style:italic}
+.codenote{margin:0;padding:6px 12px 8px;background:#14325c;color:#9fb1c6;font-size:11.5px}
 @media (max-width:640px){.field,.field.q{flex:1 1 100%;min-width:0}.filters .btn{width:100%}.hero{padding:26px 22px}.card{padding:18px 16px}.hrow{grid-template-columns:minmax(6rem,42%) 1fr auto}}
 @media print{.sitenav,.filters{display:none}}
 </style>
@@ -248,6 +259,7 @@ details.method li{margin:4px 0}
       <li>The data is SAP's Cloudification Repository for SAP S/4HANA Cloud Public Edition (file <code>objectReleaseInfoLatest.json</code> in the <a href="https://github.com/SAP/abap-atc-cr-cv-s4hc" target="_blank" rel="noopener">SAP/abap-atc-cr-cv-s4hc</a> repository on GitHub), as published on <span id="asof"></span>. It lists the ABAP objects that SAP has released for ABAP Cloud development (C1 contract), together with deprecated objects and objects that are not to be released.</li>
       <li>The SAP module is the first segment of each object's application component (for example, <code>SD</code> in <code>SD-SLS-SO</code>). Module names and the four module areas are an editorial grouping for this dashboard.</li>
       <li>SAP's repository does not publish short texts, so the one-line description under each object is derived from SAP naming conventions: the object type, standard prefixes and suffixes (for example <code>I_</code> interface view, <code>C_</code> consumption view, <code>TP</code> transactional RAP view, <code>VH</code> value help, <code>CX_</code> exception class) and the words in the object name, expanded using SAP's standard abbreviations (for example <code>SUPLR</code> supplier, <code>CNTRL</code> central). Where a name cannot be read reliably, the description states only the kind of object. Descriptions are indicative; the object's documentation in the SAP system is authoritative.</li>
+      <li>Code examples are generated from the object's type and name to show the typical way it is used in ABAP Cloud (ABAP SQL, EML, typing, BAdI implementation, authorisation checks and so on). They are illustrative: field names, entity aliases and method names are shown as placeholders in angle brackets.</li>
       <li>Object types follow the ABAP repository type codes; for example, CDS entities (<code>CDS_STOB</code>), behaviour definitions (<code>BDEF</code>) and BAdI definitions (<code>BADI_DEF</code>).</li>
       <li>SAP Business Accelerator Hub APIs (OData, SOAP and events) are not included; they are catalogued separately on api.sap.com.</li>
     </ul>
@@ -285,7 +297,7 @@ details.method li{margin:4px 0}
     if (ph) return role ? r + ': ' + ph : ph;
     return r + ' – ' + (HINT[role] || 'released ABAP object');
   }
-  const rows = D.rows.map(r => { const d = oneLiner(r[1], D.roles[r[6]], r[7]); return {n: r[0], t: r[1], c: r[2], s: r[3], st: r[4], su: r[5] || '', d, m: compMod[r[2]], sub: compSub[r[2]], lc: (r[0] + ' ' + D.comps[r[2]] + ' ' + (r[7] || '')).toLowerCase()}; });
+  const rows = D.rows.map(r => { const d = oneLiner(r[1], D.roles[r[6]], r[7]); return {n: r[0], t: r[1], c: r[2], s: r[3], st: r[4], su: r[5] || '', d, role: D.roles[r[6]] || '', m: compMod[r[2]], sub: compSub[r[2]], lc: (r[0] + ' ' + D.comps[r[2]] + ' ' + (r[7] || '')).toLowerCase()}; });
   const F = {group: '', module: '', comp: '', type: '', state: '', q: ''};
   const LABEL = {group: 'Module area', module: 'Module', comp: 'Component', type: 'Type', state: 'State', q: 'Search'};
   const ui = {sort: 'name', dir: 1, page: 0, per: 50, modulesAll: false, typesAll: false};
@@ -503,6 +515,65 @@ details.method li{margin:4px 0}
     box.querySelectorAll('th[data-t]').forEach(th => th.onclick = () => set('type', th.dataset.t));
   }
 
+
+  // ---------- illustrative code example per object ----------
+  function codeExample(r) {
+    const N = r.n, n = r.n.toLowerCase(), T = D.types[r.t], role = r.role;
+    const dep = r.st === 1 ? `" Note: ${N} is deprecated${r.su ? '; use ' + r.su.split(',')[0].replace(/^Concept: /, '') + ' instead' : ''}.\n` :
+                r.st === 2 ? `" Note: ${N} is not to be released; do not use it in ABAP Cloud code.\n` : '';
+    const cls = (body) => `CLASS zcl_demo DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_oo_adt_classrun.\nENDCLASS.\n\nCLASS zcl_demo IMPLEMENTATION.\n  METHOD if_oo_adt_classrun~main.\n${body.split('\n').map(l => '    ' + l).join('\n')}\n  ENDMETHOD.\nENDCLASS.`;
+    let c;
+    switch (T) {
+      case 'CDS_STOB':
+        if (role === 'Value help') c = `" Use ${N} as a value help in your own CDS view entity\ndefine view entity ZI_Demo as select from <your_source>\n{\n  @Consumption.valueHelpDefinition: [{ entity: { name: '${N}', element: '<key_field>' } }]\n  key <your_field> as <alias>\n}`;
+        else if (role === 'Extension include') c = `" Add a custom field through the released extension include\nextend view entity ${N} with\n{\n  <persistence>.zz_custom_field as ZZCustomField\n}`;
+        else if (role === 'Abstract entity') c = `" Use ${N} as a typed structure, e.g. for an action parameter or event payload\nDATA ls_data TYPE ${n}.\n\n" In a behaviour definition:\n" action myAction parameter ${N};`;
+        else if (role === 'Analytical query' || role === 'Analytical cube') c = `" Analytical ${role === 'Analytical query' ? 'queries' : 'cubes'} are consumed through the analytical engine,\n" e.g. by exposing ${N} in a service definition for an analytical UI:\ndefine service ZUI_Demo_Analytics {\n  expose ${N};\n}`;
+        else if (role === 'Custom entity') c = `" Custom entities are read through a RAP service, not ABAP SQL\ndefine service ZUI_Demo {\n  expose ${N};\n}`;
+        else c = cls(`" Read data through the released CDS view\n" (if the view has parameters, pass them: FROM ${n}( p_<name> = <value> ))\nSELECT * FROM ${n}\n  INTO TABLE @DATA(lt_result)\n  UP TO 10 ROWS.\n\nout->write( lt_result ).`);
+        break;
+      case 'BDEF':
+        if (role.includes('abstract')) c = `" ${N} types the parameter or result of a RAP action or event\nDATA ls_param TYPE ${n}.\n\n" In a behaviour definition:\n" action myAction parameter ${N};`;
+        else c = cls(`" Read instances of the RAP business object with EML\nREAD ENTITIES OF ${n}\n  ENTITY <root_entity_alias>\n  ALL FIELDS WITH VALUE #( ( %key-<key_field> = '<key_value>' ) )\n  RESULT DATA(lt_result)\n  FAILED DATA(ls_failed)\n  REPORTED DATA(ls_reported).\n\nout->write( lt_result ).`);
+        break;
+      case 'CLAS':
+        if (role === 'Exception class') c = cls(`TRY.\n    " call an API that raises ${N}\n  CATCH ${n} INTO DATA(lx_error).\n    out->write( lx_error->get_text( ) ).\nENDTRY.`);
+        else c = cls(`" Typing a reference to the released class\nDATA lo_object TYPE REF TO ${n}.\n\n" Obtain the instance as documented for ${N}\n" (constructor, factory method or static method), e.g.:\n" lo_object = ${n}=>get_instance( ).`);
+        break;
+      case 'INTF':
+        if (role === 'BAdI interface' || /BADI/.test(N)) c = `" Implement ${N} in a BAdI implementation class\nCLASS zcl_demo_badi_impl DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_badi_interface.\n    INTERFACES ${n}.\nENDCLASS.\n\nCLASS zcl_demo_badi_impl IMPLEMENTATION.\n  " implement the methods of ${n} here\nENDCLASS.`;
+        else c = cls(`" Program against the released interface\nDATA lo_ref TYPE REF TO ${n}.\n\n" Obtain an implementation as documented for ${N}, then call its methods:\n" lo_ref->method( ... ).`);
+        break;
+      case 'BADI_DEF':
+        c = `" ${N} is an extension point. In ADT:\n" 1. Create an enhancement implementation (New > Other > BAdI Enhancement Implementation)\n" 2. Add a BAdI implementation for definition ${N}\n" 3. Implement the generated class:\nCLASS zcl_demo_badi DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    INTERFACES if_badi_interface.\n    INTERFACES <badi_interface_of_${n}>.\nENDCLASS.`;
+        break;
+      case 'TABL': c = cls(`" Typing a variable with the released structure or table type\nDATA ls_data TYPE ${n}.\nDATA lt_data TYPE STANDARD TABLE OF ${n} WITH EMPTY KEY.\n\nout->write( ls_data ).`); break;
+      case 'TTYP': c = cls(`DATA lt_data TYPE ${n}.\n\nout->write( |Rows: { lines( lt_data ) }| ).`); break;
+      case 'DTEL': c = cls(`DATA lv_value TYPE ${n}.\n\nout->write( lv_value ).`); break;
+      case 'DOMA': c = `" Domains are not used directly in ABAP code.\n" Reference ${N} in a custom data element (ADT: New > Data Element),\n" or use a released data element that is based on it:\n" DATA lv_value TYPE <data_element_using_${n}>.`; break;
+      case 'FUNC': c = cls(`CALL FUNCTION '${N}'\n  EXPORTING\n    <parameter> = <value>\n  IMPORTING\n    <parameter> = <result>\n  EXCEPTIONS\n    OTHERS      = 1.\nIF sy-subrc <> 0.\n  out->write( 'Call failed' ).\nENDIF.`); break;
+      case 'SUSO': c = `AUTHORITY-CHECK OBJECT '${N}'\n  ID '<auth_field>' FIELD <value>\n  ID 'ACTVT'        FIELD '03'.   " 03 = display; check the object's fields\nIF sy-subrc <> 0.\n  " not authorised\nENDIF.`; break;
+      case 'MSAG': c = `MESSAGE ID '${N}' TYPE 'E' NUMBER '<number>' INTO DATA(lv_text).`; break;
+      case 'XSLT': c = `CALL TRANSFORMATION ${n}\n  SOURCE <source> = <data>\n  RESULT XML DATA(lv_xml).`; break;
+      case 'CHKO': case 'CHKC': case 'CHKV':
+        c = `" ${N} is used in ABAP Test Cockpit configuration, not in code.\n" ADT: Run As > ABAP Test Cockpit With... and select the check variant,\n" or reference it in your ATC configuration${T === 'CHKV' ? ' as the global check variant' : ''}.`; break;
+      default:
+        c = `" ${N} (${T}) is a released repository object of type "${D.typeLabels[T]}".\n" Reference it from your ABAP Cloud development objects as documented by SAP.`;
+    }
+    return dep + c;
+  }
+
+
+  const KW = /\b(CLASS|DEFINITION|PUBLIC|FINAL|CREATE|SECTION|INTERFACES|ENDCLASS|IMPLEMENTATION|METHOD|ENDMETHOD|DATA|TYPE|REF|TO|STANDARD|TABLE|OF|WITH|EMPTY|KEY|SELECT|FROM|INTO|UP|ROWS|TRY|CATCH|ENDTRY|READ|ENTITIES|ENTITY|ALL|FIELDS|VALUE|RESULT|FAILED|REPORTED|CALL|FUNCTION|EXPORTING|IMPORTING|EXCEPTIONS|OTHERS|IF|ENDIF|AUTHORITY-CHECK|OBJECT|ID|FIELD|MESSAGE|NUMBER|TRANSFORMATION|SOURCE|XML|define|view|entity|as|select|from|key|extend|with|service|expose|action|parameter)\b/g;
+  function hl(code) {
+    return code.split('\n').map(line => {
+      const ci = line.indexOf('"');
+      const head = ci >= 0 ? line.slice(0, ci) : line, tail = ci >= 0 ? line.slice(ci) : '';
+      let h = esc(head).replace(/('[^']*'|\|[^|]*\|)/g, '<span class="s">$1</span>').replace(KW, '<span class="k">$1</span>');
+      return h + (tail ? '<span class="c">' + esc(tail) + '</span>' : '');
+    }).join('\n');
+  }
+
   // ---------- list ----------
   const SORT = {
     name: r => r.n, type: r => tLabel(r.t), module: r => r.m, comp: r => D.comps[r.c], swc: r => D.swcs[r.s], state: r => r.st, succ: r => r.su || '￿'
@@ -531,10 +602,19 @@ details.method li{margin:4px 0}
     document.querySelectorAll('table.list th').forEach(th => { if (th.dataset.k === ui.sort) th.setAttribute('aria-sort', ui.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
     const pages = Math.max(1, Math.ceil(cur.length / ui.per)); ui.page = Math.min(ui.page, pages - 1);
     const slice = cur.slice(ui.page * ui.per, ui.page * ui.per + ui.per);
-    document.getElementById('list-note').textContent = `${fmt(cur.length)} objects match the current view. Each object shows a one-line description derived from its name. Select a column heading to sort, or a type, module or component to filter by it.`;
+    document.getElementById('list-note').textContent = `${fmt(cur.length)} objects match the current view. Each object shows a one-line description derived from its name and an illustrative code example. Select a column heading to sort, or a type, module or component to filter by it.`;
     const tb = document.getElementById('list');
-    tb.innerHTML = slice.length ? slice.map(r => `<tr><td class="nm">${esc(r.n)}<span class="ds">${esc(r.d)}</span></td><td><button class="lnk" data-k="type" data-v="${D.types[r.t]}">${esc(tLabel(r.t))}</button></td><td><button class="lnk" data-k="module" data-v="${r.m}" title="${esc(mName(r.m))}">${r.m}</button></td><td class="sc"><button class="lnk" data-k="comp" data-v="${r.sub}">${esc(D.comps[r.c])}</button></td><td class="sc">${esc(D.swcs[r.s])}</td><td><span class="pill p${r.st}">${D.states[r.st]}</span></td><td class="su">${esc(r.su || '')}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">No objects match the current filters.</td></tr>';
+    tb.innerHTML = slice.length ? slice.map((r, i) => `<tr><td class="nm">${esc(r.n)}<span class="ds">${esc(r.d)}</span><button type="button" class="cx" data-i="${i}" aria-expanded="false">Show code example</button></td><td><button class="lnk" data-k="type" data-v="${D.types[r.t]}">${esc(tLabel(r.t))}</button></td><td><button class="lnk" data-k="module" data-v="${r.m}" title="${esc(mName(r.m))}">${r.m}</button></td><td class="sc"><button class="lnk" data-k="comp" data-v="${r.sub}">${esc(D.comps[r.c])}</button></td><td class="sc">${esc(D.swcs[r.s])}</td><td><span class="pill p${r.st}">${D.states[r.st]}</span></td><td class="su">${esc(r.su || '')}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">No objects match the current filters.</td></tr>';
     tb.querySelectorAll('.lnk').forEach(b => b.onclick = () => { if (F[b.dataset.k] !== b.dataset.v) set(b.dataset.k, b.dataset.v, false); });
+    tb.querySelectorAll('.cx').forEach(b => b.onclick = () => {
+      const tr = b.closest('tr'), open = tr.nextElementSibling && tr.nextElementSibling.classList.contains('code');
+      if (open) { tr.nextElementSibling.remove(); b.textContent = 'Show code example'; b.setAttribute('aria-expanded', 'false'); return; }
+      const r = slice[+b.dataset.i], code = codeExample(r);
+      const row = document.createElement('tr'); row.className = 'code';
+      row.innerHTML = `<td colspan="7"><div class="codebox"><div class="codehead"><span>Example: using ${esc(r.n)} in ABAP Cloud</span><button type="button" class="copy">Copy</button></div><pre><code>${hl(code)}</code></pre><p class="codenote">Illustrative example. Names in angle brackets are placeholders; check the object's fields, keys and methods in ADT.</p></div></td>`;
+      row.querySelector('.copy').onclick = (e) => { navigator.clipboard && navigator.clipboard.writeText(code).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }); };
+      tr.after(row); b.textContent = 'Hide code example'; b.setAttribute('aria-expanded', 'true');
+    });
     const pg = document.getElementById('pager');
     pg.innerHTML = `<button type="button" ${ui.page ? '' : 'disabled'}>Previous</button><span>Page ${ui.page + 1} of ${fmt(pages)}</span><button type="button" ${ui.page < pages - 1 ? '' : 'disabled'}>Next</button>`;
     const [prev, , next] = pg.children;
