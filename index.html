@@ -146,8 +146,8 @@ main.wrap{padding-top:1.5rem!important}
 #cards .card>summary:hover{background:#f5f6f7}
 #cards .card[open]{box-shadow:none!important;background:#fff!important}
 #cards .card[open]>summary{background:var(--sapSel)}
-.card summary:after{content:''!important;width:.5rem;height:.5rem;border-right:2px solid var(--sapLabel);border-bottom:2px solid var(--sapLabel);transform:rotate(-45deg);justify-self:center;transition:transform .15s}
-.card[open] summary:after{transform:rotate(45deg)}
+#cards .card>summary::after,#cards .card>summary:has(>.api-catalogue-button)::after{content:''!important;display:block!important;box-sizing:border-box;width:.5rem!important;height:.5rem!important;line-height:0!important;border:0!important;border-right:2px solid var(--sapLabel)!important;border-bottom:2px solid var(--sapLabel)!important;transform:rotate(-45deg);justify-self:center;align-self:center;transition:transform .15s}
+#cards .card[open]>summary::after{transform:rotate(45deg)!important}
 .name{font:700 .9375rem var(--fx-mono)!important;color:var(--sapTitle)!important}
 .tag{background:var(--sapInfoBg)!important;color:#0040b0!important;border-radius:.25rem!important;font:700 .75rem var(--fx-font)!important;padding:.125rem .375rem!important;text-transform:none}
 .symbol-context,.api-detail,.term-card small{color:var(--sapLabel)!important;font-size:.875rem!important}
