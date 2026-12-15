@@ -116,6 +116,13 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 @media (prefers-color-scheme:dark){.sitenav{background:rgba(18,17,28,.88);border-bottom-color:#2e2b45}.sitenav .sn-brand{color:#f1f5f9}.sitenav .sn-links a{color:#cbd5e1}.sitenav .sn-links a:hover,.sitenav .sn-links a.on{background:#2a2544;color:#c7d2fe}}
 @media print{.sitenav{display:none}}
 </style>
+<style id="xl-css">
+.xl-btn{float:right;display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 12px;background:#1d6f42;color:#fff!important;border:1px solid #1d6f42;border-radius:4px;padding:6px 12px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;line-height:1.2}
+.xl-btn:hover{background:#185c37}.xl-btn[disabled]{opacity:.7;cursor:progress}
+.xl-btn svg{flex:none}
+@media(prefers-color-scheme:dark){.xl-btn{background:#21a366;border-color:#21a366}}
+@media print{.xl-btn{display:none}}
+</style>
 </head>
 <body>
 <nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></div></div></nav>
@@ -193,7 +200,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   </section>
 
   <section class="card" id="all">
-    <h2 class="h2">All questions in the current view</h2>
+    <button type="button" class="xl-btn" id="xl-questions" title="Download the questions in this view as an Excel file"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="h2">All questions in the current view</h2>
     <p class="note">Select a column heading to sort. Titles open the question on SAP Community, names open the asker's profile.</p>
     <div class="list-chips" id="list-chips" hidden></div>
     <div class="tablewrap"><table id="tb-all-t"><thead><tr>
@@ -469,7 +476,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   function drawAll(R) {
     const tb = el('tb-all'); const {key, dir} = UI.sort; const sk = {status: q => ORDER.indexOf(q.status), hours: q => q.hours == null ? Infinity * dir : q.hours};
     const rows = R.slice().sort((a, b) => { const x = sk[key] ? sk[key](a) : a[key], y = sk[key] ? sk[key](b) : b[key]; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
-    const pages = Math.max(1, Math.ceil(rows.length / UI.size)); UI.page = Math.min(UI.page, pages - 1);
+    window.qaExportRows = rows; const pages = Math.max(1, Math.ceil(rows.length / UI.size)); UI.page = Math.min(UI.page, pages - 1);
     el('prev').disabled = UI.page <= 0; el('next').disabled = UI.page >= pages - 1;
     el('pg').textContent = rows.length ? 'Questions ' + fmt(UI.page * UI.size + 1) + '–' + fmt(Math.min(rows.length, (UI.page + 1) * UI.size)) + ' of ' + fmt(rows.length) : '—';
     if (!rows.length) return empty(tb, 7, 'No questions match the current filters.');
@@ -573,5 +580,31 @@ details#method summary,details summary{color:var(--fx-navy)!important}
 #top-viewed td.num{color:#2a78b5!important}#top-liked td.num:nth-child(3){color:#b85c38!important}
 @media (prefers-color-scheme:dark){.rb-kpis .rb-card .rb-kpi-val,.kpi .v{filter:brightness(1.6)}}
 </style>
+<script>
+window.xlExport=function(btn,getRows,cols,widths,name){
+  var label=btn.querySelector('span'),orig=label.textContent;
+  function load(){return new Promise(function(ok,fail){if(window.XLSX)return ok();var s=document.createElement('script');s.src='xlsx.mini.min.js';s.onload=function(){ok();};s.onerror=fail;document.head.appendChild(s);});}
+  btn.disabled=true;label.textContent='Preparing…';
+  load().then(function(){
+    var rows=getRows();
+    var ws=XLSX.utils.json_to_sheet(rows,{header:cols});
+    ws['!cols']=widths.map(function(w){return {wch:w};});
+    ws['!autofilter']={ref:'A1:'+XLSX.utils.encode_col(cols.length-1)+(rows.length+1)};
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'List');
+    XLSX.writeFile(wb,name.replace(/[\\\/:*?"<>|&#']/g,' ').replace(/\s+/g,' ').trim().slice(0,120)+'.xlsx',{compression:true});
+  }).catch(function(){alert('The download could not be prepared. Please try again.');})
+  .then(function(){btn.disabled=false;label.textContent=orig;});
+};
+window.xlSuffix=function(obj){var v=[];for(var k in obj){if(obj[k])v.push(String(obj[k]));}return v.length?' - '+v.join(' - '):'';};
+</script>
+<script>
+(function(){var b=document.getElementById('xl-questions');if(!b)return;b.addEventListener('click',function(){
+  var t=(document.querySelector('.hero h1, h1')||{}).textContent||'Questions';
+  var S={solved:'Solved',replied:'Replied',none:'No reply'};
+  xlExport(b,function(){return (window.qaExportRows||[]).map(function(q){return {'Question':q.title,'Asked by':q.author,'Asked':q.date.slice(0,10),'Status':S[q.status]||q.status,'Replies':q.replies,'Views':q.views,'Hours to solution':q.hours==null?'':Math.round(q.hours*10)/10,'Solution provider':q.solver?q.solver[0]:'','Board':q.board,'Topics':(q.topics||[]).join(', '),'Question link':q.url,'Asker profile':q.author_url};});},
+    ['Question','Asked by','Asked','Status','Replies','Views','Hours to solution','Solution provider','Board','Topics','Question link','Asker profile'],[70,22,12,10,8,8,16,22,28,30,60,50],
+    (function(n){n=n.replace(/\s*(Dashboard|Q&A)\s*$/i,'').trim();return /question/i.test(n)?n:n+' questions';})(t));
+});})();
+</script>
 </body>
 </html>
