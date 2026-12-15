@@ -179,6 +179,13 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
 @media (max-width:640px){.field,.field.q{flex:1 1 100%;min-width:0}.filters .btn{width:100%}.hero{padding:26px 22px}.card{padding:18px 16px}.hrow{grid-template-columns:minmax(6rem,42%) 1fr auto}}
 @media print{.sitenav,.filters{display:none}}
 </style>
+<style id="xl-css">
+.xl-btn{float:right;display:inline-flex;align-items:center;gap:6px;margin:0 0 8px 12px;background:#1d6f42;color:#fff!important;border:1px solid #1d6f42;border-radius:4px;padding:6px 12px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;line-height:1.2}
+.xl-btn:hover{background:#185c37}.xl-btn[disabled]{opacity:.7;cursor:progress}
+.xl-btn svg{flex:none}
+@media(prefers-color-scheme:dark){.xl-btn{background:#21a366;border-color:#21a366}}
+@media print{.xl-btn{display:none}}
+</style>
 </head>
 <body>
 <nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/" class="on" aria-current="page">Released APIs</a></div></div></nav>
@@ -253,7 +260,7 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
   </section>
 
   <section class="card" id="list-card" style="--mk:var(--forest)">
-    <h2 class="h2">All objects in the current view</h2>
+    <button type="button" class="xl-btn" id="xl-apis" title="Download the objects in this view as an Excel file"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="h2">All objects in the current view</h2>
     <p class="note" id="list-note"></p>
     <div class="lf" id="list-filters"></div>
     <div class="tw"><table class="list">
@@ -658,6 +665,7 @@ function run(D) {
     const cur = filtered().slice();
     const key = SORT[ui.sort];
     cur.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : a.n < b.n ? -1 : 1) * ui.dir; });
+    window.apiExportRows = () => cur.map(r => ({'Object': r.n, 'Description': r.d, 'Type': tLabel(r.t), 'Type code': D.types[r.t], 'Module': r.m, 'Module name': mName(r.m), 'Application component': D.comps[r.c], 'Software component': D.swcs[r.s], 'Source': D.sources[r.src], 'State': D.states[r.st], 'Successor': r.su || '', 'Code example': codeExample(r)}));
     document.querySelectorAll('table.list th').forEach(th => { if (th.dataset.k === ui.sort) th.setAttribute('aria-sort', ui.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
     const pages = Math.max(1, Math.ceil(cur.length / ui.per)); ui.page = Math.min(ui.page, pages - 1);
     const slice = cur.slice(ui.page * ui.per, ui.page * ui.per + ui.per);
@@ -705,12 +713,36 @@ function run(D) {
   const ed = new URLSearchParams(location.search).get('edition') === 'private' ? 'private' : 'public';
   document.querySelectorAll('#edsw a').forEach(a => { if (a.dataset.ed === ed) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
   try {
-    const r = await fetch('data-' + ed + '.json?v=1797372574');
+    const r = await fetch('data-' + ed + '.json?v=1797377253');
     run(await r.json());
   } catch (e) {
     document.getElementById('intro').textContent = 'The data could not be loaded. Please refresh the page.';
   }
 })();
+</script>
+<script>
+window.xlExport=function(btn,getRows,cols,widths,name){
+  var label=btn.querySelector('span'),orig=label.textContent;
+  function load(){return new Promise(function(ok,fail){if(window.XLSX)return ok();var s=document.createElement('script');s.src='xlsx.mini.min.js';s.onload=function(){ok();};s.onerror=fail;document.head.appendChild(s);});}
+  btn.disabled=true;label.textContent='Preparing…';
+  load().then(function(){
+    var rows=getRows();
+    var ws=XLSX.utils.json_to_sheet(rows,{header:cols});
+    ws['!cols']=widths.map(function(w){return {wch:w};});
+    ws['!autofilter']={ref:'A1:'+XLSX.utils.encode_col(cols.length-1)+(rows.length+1)};
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'List');
+    XLSX.writeFile(wb,name.replace(/[\\\/:*?"<>|&#']/g,' ').replace(/\s+/g,' ').trim().slice(0,120)+'.xlsx',{compression:true});
+  }).catch(function(){alert('The download could not be prepared. Please try again.');})
+  .then(function(){btn.disabled=false;label.textContent=orig;});
+};
+window.xlSuffix=function(obj){var v=[];for(var k in obj){if(obj[k])v.push(String(obj[k]));}return v.length?' - '+v.join(' - '):'';};
+</script>
+<script>
+(function(){var b=document.getElementById('xl-apis');if(!b)return;b.addEventListener('click',function(){
+  var cols=['Object','Description','Type','Type code','Module','Module name','Application component','Software component','Source','State','Successor','Code example'];
+  xlExport(b,function(){return window.apiExportRows?window.apiExportRows():[];},cols,[36,60,26,14,8,30,22,22,24,16,30,70],
+    document.title.replace(/\s*–.*$/,''));
+});})();
 </script>
 </body>
 </html>
