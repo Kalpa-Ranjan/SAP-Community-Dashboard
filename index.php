@@ -714,7 +714,7 @@ function run(D) {
   const ed = new URLSearchParams(location.search).get('edition') === 'private' ? 'private' : 'public';
   document.querySelectorAll('#edsw a').forEach(a => { if (a.dataset.ed === ed) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
   try {
-    const r = await fetch('data-' + ed + '.json?v=1797378000');
+    const r = await fetch('data-' + ed + '.json?v=1797378098');
     run(await r.json());
   } catch (e) {
     document.getElementById('intro').textContent = 'The data could not be loaded. Please refresh the page.';
@@ -830,6 +830,7 @@ a{color:var(--sapLink)}
 details#method summary,details summary{color:var(--sapLink)!important;font-weight:700}
 .rb-foot,.foot{border-top:1px solid #d9d9d9!important;color:var(--sapLabel)!important;border-image:none!important}
 .insights b{color:var(--sapText)!important}
+#intro .rb-linkbtn,#intro button,.hero button{color:var(--sapLink)!important;font-weight:700!important;background:none!important}
 /* Excel export: Fiori icon button */
 .xl-btn{background:#fff!important;border:1px solid #bcc3ca!important;border-radius:.5rem!important;width:2.25rem!important;height:2.25rem!important;color:#1d6f42!important}
 .xl-btn:hover{background:var(--sapHover)!important}
