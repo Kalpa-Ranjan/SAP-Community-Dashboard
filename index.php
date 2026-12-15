@@ -184,6 +184,7 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
 .xl-btn:hover{background:#185c37}.xl-btn[disabled]{opacity:.7;cursor:progress}
 .xl-btn svg{flex:none}
 @media(prefers-color-scheme:dark){.xl-btn{background:#21a366;border-color:#21a366}}
+.xl-btn{width:34px;height:32px;justify-content:center;padding:0!important;gap:0}.xl-btn span{display:none}.xl-btn[disabled]{width:auto;padding:6px 12px!important;gap:6px}.xl-btn[disabled] span{display:inline}
 @media print{.xl-btn{display:none}}
 </style>
 </head>
@@ -260,7 +261,7 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
   </section>
 
   <section class="card" id="list-card" style="--mk:var(--forest)">
-    <button type="button" class="xl-btn" id="xl-apis" title="Download the objects in this view as an Excel file"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="h2">All objects in the current view</h2>
+    <button type="button" class="xl-btn" id="xl-apis" title="Export to Excel" aria-label="Export to Excel"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="h2">All objects in the current view</h2>
     <p class="note" id="list-note"></p>
     <div class="lf" id="list-filters"></div>
     <div class="tw"><table class="list">
@@ -713,7 +714,7 @@ function run(D) {
   const ed = new URLSearchParams(location.search).get('edition') === 'private' ? 'private' : 'public';
   document.querySelectorAll('#edsw a').forEach(a => { if (a.dataset.ed === ed) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
   try {
-    const r = await fetch('data-' + ed + '.json?v=1797377253');
+    const r = await fetch('data-' + ed + '.json?v=1797377752');
     run(await r.json());
   } catch (e) {
     document.getElementById('intro').textContent = 'The data could not be loaded. Please refresh the page.';
