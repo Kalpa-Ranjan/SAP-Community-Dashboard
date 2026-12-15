@@ -8,8 +8,8 @@
 <title>RAP Q&amp;A on SAP Community – analysis</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--line:#e6e8f0;--panel:#fff;--bg:#f6f7fb;--accent:#1f4e79;--accent2:#8eacc9;
---ok:#13807a;--mid:#8eacc9;--bad:#c08a2b;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root{--ink:#0f172a;--muted:#64748b;--line:#e6e8f0;--panel:#fff;--bg:#f6f7fb;--accent:#0070f2;--accent2:#89d1ff;
+--ok:#049f9a;--mid:#89d1ff;--bad:#c87b00;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
 @media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#2e2b45;--panel:#1b1a2b;--bg:#12111c}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -124,9 +124,110 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .xl-btn{width:34px;height:32px;justify-content:center;padding:0!important;gap:0}.xl-btn span{display:none}.xl-btn[disabled]{width:auto;padding:6px 12px!important;gap:6px}.xl-btn[disabled] span{display:inline}
 @media print{.xl-btn{display:none}}
 </style>
+<style id="fx-dash">
+:root{--fx-font:"72","72full","Segoe UI",Arial,Helvetica,sans-serif;--sapBg:#f5f6f7;--sapShell:#fff;--sapBrand:#0070f2;--sapLink:#0064d9;--sapText:#1d2d3e;--sapLabel:#556b82;--sapLine:#e5e5e5;--sapField:#556b81;--sapTile:#fff;--sapHover:#eaecee;--sapSel:#ebf8ff;--sapInfoBg:#e1f4ff;
+--sapShadow:0 0 .125rem 0 rgba(34,53,72,.15),0 .125rem .5rem 0 rgba(34,53,72,.15);--sapShadowHi:0 0 .125rem 0 rgba(34,53,72,.15),0 .25rem 1rem 0 rgba(34,53,72,.2)}
+html,body{background:var(--sapBg)!important}
+body,body *:not(code):not(pre):not(.mono):not(svg):not(svg *){font-family:var(--fx-font)!important}
+body{color:var(--sapText)!important;font-size:14px}
+a{color:var(--sapLink)}
+:focus-visible{outline:.125rem solid #0032a5!important;outline-offset:.0625rem}
+/* shell bar */
+.fx-shell{position:sticky;top:0;z-index:100;background:var(--sapShell);box-shadow:0 0 .125rem 0 rgba(34,53,72,.2),0 .125rem .25rem 0 rgba(34,53,72,.2)}
+.fx-shell-in{max-width:1360px;margin:0 auto;height:3.25rem;padding:0 1rem 0 2rem;display:flex;align-items:center;gap:.75rem;box-sizing:border-box}
+.fx-brand{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--sapText)!important;font-weight:700;font-size:1rem;white-space:nowrap}
+.fx-brand svg{width:2rem;height:2rem;border-radius:.375rem}
+.fx-sep{width:1px;height:1.5rem;background:#d9d9d9}.fx-app{font-size:1rem;color:var(--sapText);white-space:nowrap}
+.fx-nav{margin-left:auto;display:flex;gap:.125rem}
+.fx-nav a,.fx-menu nav a{color:var(--sapText)!important;text-decoration:none;font-size:.875rem;padding:.5rem .75rem;border-radius:.5rem;white-space:nowrap}
+.fx-nav a:hover,.fx-menu nav a:hover{background:var(--sapHover)}
+.fx-nav a.on{color:var(--sapLink)!important;font-weight:700;box-shadow:inset 0 -.1875rem 0 var(--sapBrand);border-radius:.5rem .5rem 0 0}
+.fx-menu{display:none;margin-left:auto;position:relative}
+.fx-menu summary{list-style:none;cursor:pointer;padding:.5rem;border-radius:.5rem;color:var(--sapText)!important;display:flex}
+.fx-menu summary::-webkit-details-marker{display:none}
+.fx-menu nav{position:absolute;right:0;top:2.75rem;background:#fff;border-radius:.5rem;box-shadow:var(--sapShadowHi);padding:.25rem;display:flex;flex-direction:column;min-width:12rem;z-index:5}
+@media(max-width:1000px){.fx-nav{display:none}.fx-menu{display:block}}
+@media(max-width:640px){.fx-brand span,.fx-sep{display:none}.fx-shell-in{padding:0 .75rem}}
+/* object page header */
+#intro,.hero{background:var(--sapTile)!important;color:var(--sapText)!important;border:0!important;border-left:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1.5rem 1.75rem!important}
+#intro::before,.badge,.hero .kick{display:inline-block!important;color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;padding:0!important;margin-bottom:.375rem!important}
+#intro .rb-title,.hero h1{color:var(--sapText)!important;font-size:1.5rem!important;font-weight:700!important;letter-spacing:0!important;line-height:1.25!important;margin:0 0 .5rem!important}
+#intro .rb-intro,#intro .rb-lede,.hero p,.hero .intro,.hero .lede{color:var(--sapLabel)!important;font-size:.875rem!important;line-height:1.5!important}
+#intro .rb-lede b,.hero b{color:var(--sapText)!important;font-weight:700}
+#intro a,.hero a:not(.on){color:var(--sapLink)!important}
+.rb-tabs,.tabs,.edsw{display:inline-flex!important;gap:0!important;border:1px solid #bcc3ca;border-radius:.5rem;overflow:hidden;margin-top:.75rem}
+.rb-tabs a,.tabs a,.edsw a{border:0!important;border-right:1px solid #bcc3ca!important;border-radius:0!important;background:#fff!important;color:var(--sapLink)!important;font-weight:700!important;font-size:.875rem!important;padding:.5rem 1rem!important;margin:0!important;text-decoration:none!important}
+.rb-tabs a:last-child,.tabs a:last-child,.edsw a:last-child{border-right:0!important}
+.rb-tabs a.on,.tabs a.on,.edsw a.on,.edsw a[aria-current]{background:var(--sapSel)!important;color:var(--sapLink)!important;box-shadow:inset 0 -.125rem 0 var(--sapBrand)}
+/* cards = Fiori cards */
+.rb-card,.card,details#method,#method{background:var(--sapTile)!important;border:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important}
+.rb-h2,.h2{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important;padding-left:0!important}
+.rb-h2::before,.h2::before{display:none!important}
+.rb-note,.note{color:var(--sapLabel)!important;font-size:.875rem!important}
+/* KPI tiles */
+.rb-kpis .rb-card,.kpi{border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1rem!important}
+.rb-kpis .rb-card::before,.kpi::before{display:none!important}
+.rb-kpis .rb-card:hover,.kpi:hover{box-shadow:var(--sapShadowHi)!important}
+.rb-kpi-label,.kpi .l,.kpi .lab,.kpi h3,.kpi>span:first-child{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{font-size:2.25rem!important;font-weight:300!important;line-height:1.15!important;color:var(--fxk,var(--sapText))!important;filter:none!important}
+.rb-kpi-sub,.kpi .s,.kpi small{color:var(--sapLabel)!important;font-size:.875rem!important}
+.rb .rb-kpi-go,.kpi .go,.kpi button,.kpi a{color:var(--sapLink)!important;font-weight:700}
+/* filter bar */
+#filters{background:var(--sapTile)!important}
+.rb-filters,.filters{gap:.75rem!important}
+.rb-field,.field,.field label{color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important}
+.dash-select,.rb-search,.field select,.field input,select,input[type=search],input[type=text]{height:2.25rem!important;box-sizing:border-box;border:1px solid var(--sapField)!important;border-radius:.25rem!important;background-color:#fff!important;color:var(--sapText)!important;font-size:.875rem!important;box-shadow:none!important}
+.dash-select:hover,.rb-search:hover,.field select:hover,.field input:hover{background-color:#e3f0ff!important;border-color:var(--sapLink)!important}
+.dash-select:focus,.rb-search:focus,.field select:focus,.field input:focus{outline:.125rem solid #0032a5!important;outline-offset:-.0625rem;box-shadow:none!important}
+#rb-clear,.btn,#f-clear{height:2.25rem;background:var(--sapBrand)!important;border:1px solid var(--sapBrand)!important;color:#fff!important;border-radius:.5rem!important;font-weight:700!important;padding:0 .9375rem!important;box-shadow:none!important}
+#rb-clear:hover,.btn:hover{background:#0064d9!important}
+.rb-chip,.chip,.rb-lf-chip,.lchip{background:#f5f6f7!important;border:1px solid #bcc3ca!important;color:var(--sapText)!important;border-radius:.375rem!important;font-size:.8125rem!important}
+.rb-lf-all,.lall{background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700}
+.rb-lf-all:hover,.lall:hover,.rb-lf-chip:hover,.lchip:hover{background:var(--sapHover)!important}
+/* bar lists */
+.rb-hrow:hover,.hrow:hover{background:var(--sapHover)!important}
+.rb-hrow.sel,.hrow.sel{background:var(--sapSel)!important;outline:1px solid var(--sapBrand)!important}
+.rb-hrow .track,.hrow .track{background:#eaecee!important;border-radius:.25rem!important}
+.rb-hrow .bar,.hrow .bar{border-radius:.25rem!important}
+.rb-hrow .lab:hover{color:var(--sapLink)!important}
+.more{border-radius:.5rem!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;font-weight:700}
+/* Fiori responsive table */
+.rb-table thead th,th{background:var(--sapTile)!important;color:var(--sapLabel)!important;font-weight:700!important;font-size:.875rem!important;border-bottom:1px solid #d9d9d9!important}
+.rb-table th button,th button{color:var(--sapLabel)!important;font-weight:700!important}
+.rb-table tbody tr:nth-child(even) td{background:transparent!important}
+.rb-table td,td{border-bottom:1px solid var(--sapLine)!important}
+.rb-table tbody tr:hover td,tbody tr:hover td{background:var(--sapHover)!important}
+.rb-table td.t a,td a{color:var(--sapLink)!important}
+.rb-table td.t a:hover{text-decoration:underline}
+.p-ok,.pill.p0{background:#f5fae5!important;color:#256f3a!important;border-radius:.25rem!important}
+.p-mid,.pill.p1{background:#fff3b8!important;color:#a93e00!important;border-radius:.25rem!important}
+.p-bad,.pill.p2,.pill.p3{background:#ffeaf4!important;color:#aa0808!important;border-radius:.25rem!important}
+.rb-pager .rb-btn,.pager button,.rb-btn{height:2.25rem;background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700!important}
+.rb-pager .rb-btn:not(:disabled):hover,.pager button:not(:disabled):hover{background:var(--sapHover)!important}
+#top-authors .rb-linkbtn{background:var(--sapInfoBg)!important;color:#0040b0!important;border-radius:.25rem!important}
+.rb-tip,.tip{border-radius:.5rem!important;box-shadow:var(--sapShadowHi)!important;border:0!important}
+details#method summary,details summary{color:var(--sapLink)!important;font-weight:700}
+.rb-foot,.foot{border-top:1px solid #d9d9d9!important;color:var(--sapLabel)!important;border-image:none!important}
+.insights b{color:var(--sapText)!important}
+/* Excel export: Fiori icon button */
+.xl-btn{background:#fff!important;border:1px solid #bcc3ca!important;border-radius:.5rem!important;width:2.25rem!important;height:2.25rem!important;color:#1d6f42!important}
+.xl-btn:hover{background:var(--sapHover)!important}
+.xl-btn[disabled]{width:auto!important;color:var(--sapLink)!important}
+/* code boxes (Released APIs) */
+.codebox{border-radius:.5rem!important}
+@media(prefers-color-scheme:dark){
+ :root{--sapBg:#12171c;--sapShell:#1d232a;--sapBrand:#4db1ff;--sapLink:#4db1ff;--sapText:#eaecee;--sapLabel:#a9b4be;--sapLine:#2e3843;--sapTile:#1d232a;--sapHover:#2a323b;--sapSel:#1c3a55;--sapInfoBg:#163651;--sapShadow:0 0 0 1px #2e3843;--sapShadowHi:0 0 0 1px #3d4955}
+ .fx-menu nav,.dash-select,.rb-search,.field select,.field input,select,input,.rb-tabs a,.tabs a,.edsw a,.rb-lf-all,.lall,.rb-pager .rb-btn,.pager button,.rb-btn,.xl-btn,.more{background-color:#1d232a!important;border-color:#3d4955!important}
+ .rb-chip,.chip,.rb-lf-chip,.lchip{background:#242c35!important;border-color:#3d4955!important}
+ #rb-clear,.btn,#f-clear{color:#12171c!important}
+ .rb-tabs a.on,.tabs a.on,.edsw a.on{background:#1c3a55!important}
+ .fx-sep{background:#3d4955}
+}
+@media print{.fx-shell{display:none}}
+</style>
 </head>
 <body>
-<nav class="sitenav" id="sitenav" aria-label="Site"><div class="sn-in"><a class="sn-brand" href="/"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><div class="sn-links"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></div></div></nav>
+<header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0070f2"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">RAP Q&A</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav></details></div></header>
 <script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
 
 <div class="qa">
@@ -228,7 +329,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
   const COL = {solved: 'var(--ok)', replied: 'var(--mid)', none: 'var(--bad)'};
   const LAB = {solved: 'Accepted solution', replied: 'Replied, no accepted solution', none: 'No reply'};
   const ORDER = ['solved', 'replied', 'none'];
-  const PAL = ['#1f4e79', '#13807a', '#c08a2b', '#8c2f39', '#3b7d4f', '#6a4c93', '#b85c38', '#2a78b5', '#5b6b7f', '#0e5e59', '#a5741f', '#6e2430', '#5e9a6e', '#8b6fb3', '#d07a52'];
+  const PAL = ['#0070f2', '#049f9a', '#c87b00', '#df1278', '#75980b', '#8b47d7', '#da6c6c', '#168eff', '#798c77', '#047b77', '#a5741f', '#6e2430', '#5e9a6e', '#8b6fb3', '#d07a52'];
   const fmt = d3.format(','), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const fdate = s => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z'));
   const fdur = h => h == null ? '—' : h < 1 ? Math.max(1, Math.round(h * 60)) + ' min' : h < 48 ? (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h' : Math.round(h / 24) + ' days';
@@ -406,7 +507,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
     const x = d3.scaleBand().domain(counts.map(c => c.l)).range([m.l, W - m.r]).padding(.18); const y = d3.scaleLinear().domain([0, d3.max(counts, c => c.c) || 1]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('~s'))).call(g => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call(axisStyle);
-    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#13807a', '#8c2f39']);
+    const cs = d3.scaleLinear().domain([0, counts.length - 1]).range(['#049f9a', '#df1278']);
     svg.append('g').selectAll('rect').data(counts).join('rect').attr('x', c => x(c.l)).attr('width', x.bandwidth()).attr('y', c => y(c.c)).attr('height', c => y(0) - y(c.c)).attr('rx', 5).style('fill', (c, i) => cs(i)).style('cursor', 'pointer').style('opacity', c => F.ttr && F.ttr !== c.l ? .3 : 1)
       .on('pointermove', (ev, c) => showTip(host, ev, c.l, [fmt(c.c) + ' questions', pct(c.c, H0.length) + '% of solved questions', F.ttr === c.l ? 'Select to clear' : 'Select to list them'])).on('pointerleave', () => hideTip(host))
       .on('click', (ev, c) => { toggle('ttr', c.l); if (F.ttr) go('all'); });
@@ -492,7 +593,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 
 <style id="formal-theme">
 /* Formal theme: navy and slate, flat surfaces */
-:root{--fx-navy:#0f2747;--fx-blue:#1f4e79;--fx-steel:#8eacc9;--fx-light:#e8edf3;--fx-line:#d9dee5;--fx-bg:#f4f6f8;--fx-ink:#1b2430;--fx-muted:#5f6b7a;--fx-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{--fx-navy:#0f2747;--fx-blue:#0070f2;--fx-steel:#89d1ff;--fx-light:#e8edf3;--fx-line:#d9dee5;--fx-bg:#f4f6f8;--fx-ink:#1b2430;--fx-muted:#5f6b7a;--fx-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 html,body{background:var(--fx-bg)!important}
 body{color:var(--fx-ink)}
 #intro,.hero{background:var(--fx-navy)!important;border-radius:6px!important;box-shadow:none!important;border-left:6px solid var(--fx-steel)}
@@ -557,28 +658,28 @@ details#method summary,details summary{color:var(--fx-navy)!important}
 }
 
 /* accent colours: teal, gold, burgundy */
-#intro,.hero{border-left-color:#c08a2b!important}
+#intro,.hero{border-left-color:#c87b00!important}
 #intro::before,.badge{color:#e3c27f!important}
-#kpi-posts{--fxk:#1f4e79}#kpi-views{--fxk:#13807a}#kpi-median{--fxk:#c08a2b}#kpi-authors{--fxk:#8c2f39}#kpi-likes{--fxk:#3f6e9a}
-.kpis .kpi:nth-child(1){--fxk:#1f4e79}.kpis .kpi:nth-child(2){--fxk:#13807a}.kpis .kpi:nth-child(3){--fxk:#0e5e59}.kpis .kpi:nth-child(4){--fxk:#c08a2b}.kpis .kpi:nth-child(5){--fxk:#8c2f39}.kpis .kpi:nth-child(6){--fxk:#3f6e9a}
-.rb-kpis .rb-card::before,.kpi::before{background:var(--fxk,#1f4e79)!important}
+#kpi-posts{--fxk:#0070f2}#kpi-views{--fxk:#049f9a}#kpi-median{--fxk:#c87b00}#kpi-authors{--fxk:#df1278}#kpi-likes{--fxk:#5d36ff}
+.kpis .kpi:nth-child(1){--fxk:#0070f2}.kpis .kpi:nth-child(2){--fxk:#049f9a}.kpis .kpi:nth-child(3){--fxk:#047b77}.kpis .kpi:nth-child(4){--fxk:#c87b00}.kpis .kpi:nth-child(5){--fxk:#df1278}.kpis .kpi:nth-child(6){--fxk:#5d36ff}
+.rb-kpis .rb-card::before,.kpi::before{background:var(--fxk,#0070f2)!important}
 .rb-kpis .rb-card .rb-kpi-val,.kpi .v{color:var(--fxk,#0f2747)!important}
-#by-month .rb-h2::before,#by-month.rb-h2::before,#top-authors .rb-h2::before,#rate-card .h2::before,#ttr-card .h2::before{background:#13807a!important}
-#by-topic .rb-h2::before,#top-viewed .rb-h2::before,#topic-card .h2::before,#heat-card .h2::before{background:#c08a2b!important}
-#by-board .rb-h2::before,#top-liked .rb-h2::before,#boards-card .h2::before,#solver-card .h2::before{background:#8c2f39!important}
-.sitenav .sn-links a.on{box-shadow:inset 0 -2px 0 #c08a2b}
-.p-ok{background:#e0f0ee!important;color:#0e5e59!important}.p-bad{background:#f6ecd9!important;color:#7a5413!important}
+#by-month .rb-h2::before,#by-month.rb-h2::before,#top-authors .rb-h2::before,#rate-card .h2::before,#ttr-card .h2::before{background:#049f9a!important}
+#by-topic .rb-h2::before,#top-viewed .rb-h2::before,#topic-card .h2::before,#heat-card .h2::before{background:#c87b00!important}
+#by-board .rb-h2::before,#top-liked .rb-h2::before,#boards-card .h2::before,#solver-card .h2::before{background:#df1278!important}
+.sitenav .sn-links a.on{box-shadow:inset 0 -2px 0 #c87b00}
+.p-ok{background:#e0f0ee!important;color:#047b77!important}.p-bad{background:#f6ecd9!important;color:#7a5413!important}
 
 /* extended palette: forest, plum, terracotta, ocean, slate */
-#kpi-likes{--fxk:#6a4c93}
-.kpis .kpi:nth-child(3){--fxk:#3b7d4f}.kpis .kpi:nth-child(5){--fxk:#b85c38}.kpis .kpi:nth-child(6){--fxk:#6a4c93}
-#top-authors .rb-h2::before,#solver-card .h2::before{background:#3b7d4f!important}
-#top-viewed .rb-h2::before,#heat-card .h2::before{background:#2a78b5!important}
-#top-liked .rb-h2::before,#ttr-card .h2::before{background:#b85c38!important}
-#all-posts .rb-h2::before,#all .h2::before,#open-card .h2::before{background:#6a4c93!important}
-#method summary,details summary{color:#5b6b7f!important}
+#kpi-likes{--fxk:#8b47d7}
+.kpis .kpi:nth-child(3){--fxk:#75980b}.kpis .kpi:nth-child(5){--fxk:#da6c6c}.kpis .kpi:nth-child(6){--fxk:#8b47d7}
+#top-authors .rb-h2::before,#solver-card .h2::before{background:#75980b!important}
+#top-viewed .rb-h2::before,#heat-card .h2::before{background:#168eff!important}
+#top-liked .rb-h2::before,#ttr-card .h2::before{background:#da6c6c!important}
+#all-posts .rb-h2::before,#all .h2::before,#open-card .h2::before{background:#8b47d7!important}
+#method summary,details summary{color:#798c77!important}
 #top-authors .rb-linkbtn{background:#e5f0e8!important;color:#2c5e3b!important}
-#top-viewed td.num{color:#2a78b5!important}#top-liked td.num:nth-child(3){color:#b85c38!important}
+#top-viewed td.num{color:#168eff!important}#top-liked td.num:nth-child(3){color:#da6c6c!important}
 @media (prefers-color-scheme:dark){.rb-kpis .rb-card .rb-kpi-val,.kpi .v{filter:brightness(1.6)}}
 </style>
 <script>
