@@ -60,6 +60,7 @@ html, body { margin: 0; background: var(--color-bg); }
 .xl-btn:hover{background:#185c37}.xl-btn[disabled]{opacity:.7;cursor:progress}
 .xl-btn svg{flex:none}
 @media(prefers-color-scheme:dark){.xl-btn{background:#21a366;border-color:#21a366}}
+.xl-btn{width:34px;height:32px;justify-content:center;padding:0!important;gap:0}.xl-btn span{display:none}.xl-btn[disabled]{width:auto;padding:6px 12px!important;gap:6px}.xl-btn[disabled] span{display:inline}
 @media print{.xl-btn{display:none}}
 </style>
 </head>
@@ -262,7 +263,7 @@ window.dash = (function () {
   </section>
 
   <section class="rb-card" id="all-posts">
-    <button type="button" class="xl-btn" id="xl-posts" title="Download the posts in this view as an Excel file"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="rb-h2">All posts in the current view</h2>
+    <button type="button" class="xl-btn" id="xl-posts" title="Export to Excel" aria-label="Export to Excel"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13l4 5M12 13l-4 5"/></svg><span>Excel</span></button><h2 class="rb-h2">All posts in the current view</h2>
     <p class="rb-note">Select a column heading to sort. Titles, authors and boards link to the corresponding pages on SAP Community.</p>
     <div class="rb-tablewrap">
       <table class="rb-table" id="rb-all" data-source="p_filtered" data-row-key="id">
