@@ -65,7 +65,7 @@ html, body { margin: 0; background: var(--color-bg); }
 </style>
 </head>
 <body>
-<header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0070f2"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">CAP Dashboard</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/" class="on" aria-current="page">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/" class="on" aria-current="page">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav></details></div></header>
+<header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4E79"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">CAP Dashboard</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/" class="on" aria-current="page">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/" class="on" aria-current="page">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav></details></div></header>
 <script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
 
 <div class="rb-page">
@@ -547,7 +547,7 @@ window.rbVbar = function (el, id, xKey, yKey, o) {
   el.replaceChildren();
   const rows = st.data, sel = o.selected(), W = Math.max(el.clientWidth, 260), H = 240, m = {t: 18, r: 6, b: 26, l: 34};
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
-  const gid = 'grad-' + id, grad = o.grad || ['#0070f2', '#0f2747'];
+  const gid = 'grad-' + id, grad = o.grad ? [o.grad[0], o.grad[0]] : ['#168eff', '#168eff'];
   const lg = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
   lg.append('stop').attr('offset', '0%').attr('stop-color', grad[0]);
   lg.append('stop').attr('offset', '100%').attr('stop-color', grad[1]);
@@ -783,7 +783,7 @@ dash.onData(() => {
 // Charts
 dash.draw('ch-year', (el) => rbVbar(el, 'c_year', 'year', 'posts', {
   aria: 'Bar chart of CAP blog posts per year; click a bar to filter by that year',
-  tick: (d) => d, labelWidth: 36, grad: ['#0070f2', '#0f2747'],
+  tick: (d) => d, labelWidth: 36, grad: ['#0070f2', '#0070f2'],
   selected: () => dash.params().year || (dash.params().month || '').slice(0, 4),
   isSel: (r, s) => r.year === s,
   click: (r) => rbToggle('year', r.year),
@@ -791,7 +791,7 @@ dash.draw('ch-year', (el) => rbVbar(el, 'c_year', 'year', 'posts', {
 }));
 dash.draw('ch-month', (el) => rbVbar(el, 'c_month', 'month', 'posts', {
   aria: 'Bar chart of CAP blog posts per month over the last 24 months; click a bar to filter by that month',
-  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#1a9a92', '#049f9a'],
+  tick: (d) => d3.utcFormat('%b %y')(new Date(d + '-01T00:00:00Z')), labelWidth: 52, grad: ['#1a9a92', '#1a9a92'],
   selected: () => dash.params().month || dash.params().year || '',
   isSel: (r, s) => !!s && r.month.startsWith(s),
   click: (r) => rbToggle('month', r.month),
