@@ -23,21 +23,21 @@ if ($mode === 'schema') {
   $r = $db->query("SELECT COUNT(*) FROM $t"); $out['all'] = $r->fetch_row()[0];
 } elseif ($mode === 'apply') {
   $rows = json_decode(file_get_contents(__DIR__ . '/rap-eml-rows.json'), true);
-  if (!is_array($rows) || count($rows) < 50) { echo '{"error":"rows"}'; exit; }
-  $bdir = dirname(__DIR__) . '/wp-content/abap-atlas-backup'; @mkdir($bdir, 0755, true);
-  $r = $db->query("SELECT * FROM $t WHERE grp='RAP & EML' AND is_example=0"); $old = $r->fetch_all(MYSQLI_ASSOC);
+  if (!is_array($rows) || count($rows) !== 285) { echo '{"error":"rows"}'; exit; }
+  $r = $db->query("SELECT * FROM $t WHERE grp='RAP & EML' AND is_example=0 ORDER BY name, grp, id"); $old = $r->fetch_all(MYSQLI_ASSOC);
+  if (count($old) !== 285) { echo json_encode(array('error' => 'count', 'found' => count($old))); exit; }
+  foreach ($old as $i => $o) { if ($o['name'] !== $rows[$i]['name']) { echo json_encode(array('error' => 'order', 'at' => $i, 'db' => $o['name'], 'file' => $rows[$i]['name'])); exit; } }
+  $bdir = dirname(__DIR__) . '/wp-content/abap-atlas-backup'; if (!is_dir($bdir)) mkdir($bdir, 0755, true);
   $bf = $bdir . '/rap-eml-terms-' . date('Ymd-His') . '.json';
   if (file_put_contents($bf, json_encode($old, JSON_UNESCAPED_UNICODE)) === false) { echo '{"error":"backup"}'; exit; }
-  $db->begin_transaction();
-  $db->query("DELETE FROM $t WHERE grp='RAP & EML' AND is_example=0"); $out['deleted'] = $db->affected_rows;
-  $cols = array_keys($rows[0]); $n = 0;
-  foreach ($rows as $row) {
-    $vals = array(); foreach ($cols as $c) $vals[] = is_int($row[$c]) ? $row[$c] : "'" . $db->real_escape_string((string) $row[$c]) . "'";
-    if (!$db->query("INSERT INTO $t (" . implode(',', $cols) . ") VALUES (" . implode(',', $vals) . ")")) { $db->rollback(); echo json_encode(array('error' => $db->error)); exit; }
+  if (isset($_GET['dry'])) { echo json_encode(array('dry' => true, 'matched' => 285, 'backup' => basename($bf))); exit; }
+  $db->begin_transaction(); $n = 0;
+  foreach ($old as $i => $o) {
+    $ok = $db->query("UPDATE $t SET html=" . "'" . $db->real_escape_string($rows[$i]['html']) . "', search_text='" . $db->real_escape_string($rows[$i]['search_text']) . "' WHERE id=" . (int) $o['id']);
+    if (!$ok) { $db->rollback(); echo json_encode(array('error' => $db->error, 'at' => $i)); exit; }
     $n++;
   }
-  $db->commit(); $out['inserted'] = $n; $out['backup'] = basename($bf);
-  $r = $db->query("SELECT is_example, COUNT(*) FROM $t WHERE grp='RAP & EML' GROUP BY is_example"); $out['counts'] = $r->fetch_all();
-  $r = $db->query("SELECT COUNT(*) FROM $t"); $out['all'] = $r->fetch_row()[0];
+  $db->commit(); $out['updated'] = $n; $out['backup'] = basename($bf);
+  $r = $db->query("SELECT COUNT(*) FROM $t WHERE grp='RAP & EML' AND html LIKE '%Illustrative sequence%'"); $out['placeholders_left'] = $r->fetch_row()[0];
 }
 echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
