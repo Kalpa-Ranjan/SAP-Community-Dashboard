@@ -124,107 +124,6 @@ tr.on td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .xl-btn{width:34px;height:32px;justify-content:center;padding:0!important;gap:0}.xl-btn span{display:none}.xl-btn[disabled]{width:auto;padding:6px 12px!important;gap:6px}.xl-btn[disabled] span{display:inline}
 @media print{.xl-btn{display:none}}
 </style>
-<style id="fx-dash">
-:root{--fx-font:"72","72full","Segoe UI",Arial,Helvetica,sans-serif;--sapBg:#f5f6f7;--sapShell:#fff;--sapBrand:#0070f2;--sapLink:#0064d9;--sapText:#1d2d3e;--sapLabel:#556b82;--sapLine:#e5e5e5;--sapField:#556b81;--sapTile:#fff;--sapHover:#eaecee;--sapSel:#ebf8ff;--sapInfoBg:#e1f4ff;
---sapShadow:0 0 .125rem 0 rgba(34,53,72,.15),0 .125rem .5rem 0 rgba(34,53,72,.15);--sapShadowHi:0 0 .125rem 0 rgba(34,53,72,.15),0 .25rem 1rem 0 rgba(34,53,72,.2)}
-html,body{background:var(--sapBg)!important}
-body,body *:not(code):not(pre):not(.mono):not(svg):not(svg *){font-family:var(--fx-font)!important}
-body{color:var(--sapText)!important;font-size:14px}
-a{color:var(--sapLink)}
-:focus-visible{outline:.125rem solid #0032a5!important;outline-offset:.0625rem}
-/* shell bar */
-.fx-shell{position:sticky;top:0;z-index:100;background:var(--sapShell);box-shadow:0 0 .125rem 0 rgba(34,53,72,.2),0 .125rem .25rem 0 rgba(34,53,72,.2)}
-.fx-shell-in{max-width:1360px;margin:0 auto;height:3.25rem;padding:0 1rem 0 2rem;display:flex;align-items:center;gap:.75rem;box-sizing:border-box}
-.fx-brand{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--sapText)!important;font-weight:700;font-size:1rem;white-space:nowrap}
-.fx-brand svg{width:2rem;height:2rem;border-radius:.375rem}
-.fx-sep{width:1px;height:1.5rem;background:#d9d9d9}.fx-app{font-size:1rem;color:var(--sapText);white-space:nowrap}
-.fx-nav{margin-left:auto;display:flex;gap:.125rem}
-.fx-nav a,.fx-menu nav a{color:var(--sapText)!important;text-decoration:none;font-size:.875rem;padding:.5rem .75rem;border-radius:.5rem;white-space:nowrap}
-.fx-nav a:hover,.fx-menu nav a:hover{background:var(--sapHover)}
-.fx-nav a.on{color:var(--sapLink)!important;font-weight:700;box-shadow:inset 0 -.1875rem 0 var(--sapBrand);border-radius:.5rem .5rem 0 0}
-.fx-menu{display:none;margin-left:auto;position:relative}
-.fx-menu summary{list-style:none;cursor:pointer;padding:.5rem;border-radius:.5rem;color:var(--sapText)!important;display:flex}
-.fx-menu summary::-webkit-details-marker{display:none}
-.fx-menu nav{position:absolute;right:0;top:2.75rem;background:#fff;border-radius:.5rem;box-shadow:var(--sapShadowHi);padding:.25rem;display:flex;flex-direction:column;min-width:12rem;z-index:5}
-@media(max-width:1000px){.fx-nav{display:none}.fx-menu{display:block}}
-@media(max-width:640px){.fx-brand span,.fx-sep{display:none}.fx-shell-in{padding:0 .75rem}}
-/* object page header */
-#intro,.hero{background:var(--sapTile)!important;color:var(--sapText)!important;border:0!important;border-left:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1.5rem 1.75rem!important}
-#intro::before,.badge,.hero .kick{display:inline-block!important;color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;padding:0!important;margin-bottom:.375rem!important}
-#intro .rb-title,.hero h1{color:var(--sapText)!important;font-size:1.5rem!important;font-weight:700!important;letter-spacing:0!important;line-height:1.25!important;margin:0 0 .5rem!important}
-#intro .rb-intro,#intro .rb-lede,.hero p,.hero .intro,.hero .lede{color:var(--sapLabel)!important;font-size:.875rem!important;line-height:1.5!important}
-#intro .rb-lede b,.hero b{color:var(--sapText)!important;font-weight:700}
-#intro a,.hero a:not(.on){color:var(--sapLink)!important}
-.rb-tabs,.tabs,.edsw{display:inline-flex!important;gap:0!important;border:1px solid #bcc3ca;border-radius:.5rem;overflow:hidden;margin-top:.75rem}
-.rb-tabs a,.tabs a,.edsw a{border:0!important;border-right:1px solid #bcc3ca!important;border-radius:0!important;background:#fff!important;color:var(--sapLink)!important;font-weight:700!important;font-size:.875rem!important;padding:.5rem 1rem!important;margin:0!important;text-decoration:none!important}
-.rb-tabs a:last-child,.tabs a:last-child,.edsw a:last-child{border-right:0!important}
-.rb-tabs a.on,.tabs a.on,.edsw a.on,.edsw a[aria-current]{background:var(--sapSel)!important;color:var(--sapLink)!important;box-shadow:inset 0 -.125rem 0 var(--sapBrand)}
-/* cards = Fiori cards */
-.rb-card,.card,details#method,#method{background:var(--sapTile)!important;border:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important}
-.rb-h2,.h2{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important;padding-left:0!important}
-.rb-h2::before,.h2::before{display:none!important}
-.rb-note,.note{color:var(--sapLabel)!important;font-size:.875rem!important}
-/* KPI tiles */
-.rb-kpis .rb-card,.kpi{border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1rem!important}
-.rb-kpis .rb-card::before,.kpi::before{display:none!important}
-.rb-kpis .rb-card:hover,.kpi:hover{box-shadow:var(--sapShadowHi)!important}
-.rb-kpi-label,.kpi .l,.kpi .lab,.kpi h3,.kpi>span:first-child{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important}
-.rb-kpis .rb-card .rb-kpi-val,.kpi .v{font-size:2.25rem!important;font-weight:300!important;line-height:1.15!important;color:var(--fxk,var(--sapText))!important;filter:none!important}
-.rb-kpi-sub,.kpi .s,.kpi small{color:var(--sapLabel)!important;font-size:.875rem!important}
-.rb .rb-kpi-go,.kpi .go,.kpi button,.kpi a{color:var(--sapLink)!important;font-weight:700}
-/* filter bar */
-#filters{background:var(--sapTile)!important}
-.rb-filters,.filters{gap:.75rem!important}
-.rb-field,.field,.field label{color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important}
-.dash-select,.rb-search,.field select,.field input,select,input[type=search],input[type=text]{height:2.25rem!important;box-sizing:border-box;border:1px solid var(--sapField)!important;border-radius:.25rem!important;background-color:#fff!important;color:var(--sapText)!important;font-size:.875rem!important;box-shadow:none!important}
-.dash-select:hover,.rb-search:hover,.field select:hover,.field input:hover{background-color:#e3f0ff!important;border-color:var(--sapLink)!important}
-.dash-select:focus,.rb-search:focus,.field select:focus,.field input:focus{outline:.125rem solid #0032a5!important;outline-offset:-.0625rem;box-shadow:none!important}
-#rb-clear,.btn,#f-clear{height:2.25rem;background:var(--sapBrand)!important;border:1px solid var(--sapBrand)!important;color:#fff!important;border-radius:.5rem!important;font-weight:700!important;padding:0 .9375rem!important;box-shadow:none!important}
-#rb-clear:hover,.btn:hover{background:#0064d9!important}
-.rb-chip,.chip,.rb-lf-chip,.lchip{background:#f5f6f7!important;border:1px solid #bcc3ca!important;color:var(--sapText)!important;border-radius:.375rem!important;font-size:.8125rem!important}
-.rb-lf-all,.lall{background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700}
-.rb-lf-all:hover,.lall:hover,.rb-lf-chip:hover,.lchip:hover{background:var(--sapHover)!important}
-/* bar lists */
-.rb-hrow:hover,.hrow:hover{background:var(--sapHover)!important}
-.rb-hrow.sel,.hrow.sel{background:var(--sapSel)!important;outline:1px solid var(--sapBrand)!important}
-.rb-hrow .track,.hrow .track{background:#eaecee!important;border-radius:.25rem!important}
-.rb-hrow .bar,.hrow .bar{border-radius:.25rem!important}
-.rb-hrow .lab:hover{color:var(--sapLink)!important}
-.more{border-radius:.5rem!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;font-weight:700}
-/* Fiori responsive table */
-.rb-table thead th,th{background:var(--sapTile)!important;color:var(--sapLabel)!important;font-weight:700!important;font-size:.875rem!important;border-bottom:1px solid #d9d9d9!important}
-.rb-table th button,th button{color:var(--sapLabel)!important;font-weight:700!important}
-.rb-table tbody tr:nth-child(even) td{background:transparent!important}
-.rb-table td,td{border-bottom:1px solid var(--sapLine)!important}
-.rb-table tbody tr:hover td,tbody tr:hover td{background:var(--sapHover)!important}
-.rb-table td.t a,td a{color:var(--sapLink)!important}
-.rb-table td.t a:hover{text-decoration:underline}
-.p-ok,.pill.p0{background:#f5fae5!important;color:#256f3a!important;border-radius:.25rem!important}
-.p-mid,.pill.p1{background:#fff3b8!important;color:#a93e00!important;border-radius:.25rem!important}
-.p-bad,.pill.p2,.pill.p3{background:#ffeaf4!important;color:#aa0808!important;border-radius:.25rem!important}
-.rb-pager .rb-btn,.pager button,.rb-btn{height:2.25rem;background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700!important}
-.rb-pager .rb-btn:not(:disabled):hover,.pager button:not(:disabled):hover{background:var(--sapHover)!important}
-#top-authors .rb-linkbtn{background:var(--sapInfoBg)!important;color:#0040b0!important;border-radius:.25rem!important}
-.rb-tip,.tip{border-radius:.5rem!important;box-shadow:var(--sapShadowHi)!important;border:0!important}
-details#method summary,details summary{color:var(--sapLink)!important;font-weight:700}
-.rb-foot,.foot{border-top:1px solid #d9d9d9!important;color:var(--sapLabel)!important;border-image:none!important}
-.insights b{color:var(--sapText)!important}
-/* Excel export: Fiori icon button */
-.xl-btn{background:#fff!important;border:1px solid #bcc3ca!important;border-radius:.5rem!important;width:2.25rem!important;height:2.25rem!important;color:#1d6f42!important}
-.xl-btn:hover{background:var(--sapHover)!important}
-.xl-btn[disabled]{width:auto!important;color:var(--sapLink)!important}
-/* code boxes (Released APIs) */
-.codebox{border-radius:.5rem!important}
-@media(prefers-color-scheme:dark){
- :root{--sapBg:#12171c;--sapShell:#1d232a;--sapBrand:#4db1ff;--sapLink:#4db1ff;--sapText:#eaecee;--sapLabel:#a9b4be;--sapLine:#2e3843;--sapTile:#1d232a;--sapHover:#2a323b;--sapSel:#1c3a55;--sapInfoBg:#163651;--sapShadow:0 0 0 1px #2e3843;--sapShadowHi:0 0 0 1px #3d4955}
- .fx-menu nav,.dash-select,.rb-search,.field select,.field input,select,input,.rb-tabs a,.tabs a,.edsw a,.rb-lf-all,.lall,.rb-pager .rb-btn,.pager button,.rb-btn,.xl-btn,.more{background-color:#1d232a!important;border-color:#3d4955!important}
- .rb-chip,.chip,.rb-lf-chip,.lchip{background:#242c35!important;border-color:#3d4955!important}
- #rb-clear,.btn,#f-clear{color:#12171c!important}
- .rb-tabs a.on,.tabs a.on,.edsw a.on{background:#1c3a55!important}
- .fx-sep{background:#3d4955}
-}
-@media print{.fx-shell{display:none}}
-</style>
 </head>
 <body>
 <header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="sng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0070f2"/><stop offset="1" stop-color="#0B1E38"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sng)"/><path d="M33.66 13.07A19 19 0 1 1 27.08 50.35" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M23.97 49.22A19 19 0 0 1 14.15 25.50" stroke="#3fb8ae" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M15.55 22.50A19 19 0 0 1 30.34 13.07" stroke="#e3b04b" stroke-width="6.5" fill="none" stroke-linecap="round"/><rect x="24" y="33" width="4.4" height="8" rx="1.2" fill="#fff" opacity=".75"/><rect x="29.8" y="28" width="4.4" height="13" rx="1.2" fill="#fff" opacity=".9"/><rect x="35.6" y="23" width="4.4" height="18" rx="1.2" fill="#e3b04b"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">RAP Q&A</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/" class="on" aria-current="page">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/">Released APIs</a></nav></details></div></header>
@@ -708,5 +607,106 @@ window.xlSuffix=function(obj){var v=[];for(var k in obj){if(obj[k])v.push(String
     (function(n){n=n.replace(/\s*(Dashboard|Q&A)\s*$/i,'').trim();return /question/i.test(n)?n:n+' questions';})(t));
 });})();
 </script>
+<style id="fx-dash">
+:root{--fx-font:"72","72full","Segoe UI",Arial,Helvetica,sans-serif;--sapBg:#f5f6f7;--sapShell:#fff;--sapBrand:#0070f2;--sapLink:#0064d9;--sapText:#1d2d3e;--sapLabel:#556b82;--sapLine:#e5e5e5;--sapField:#556b81;--sapTile:#fff;--sapHover:#eaecee;--sapSel:#ebf8ff;--sapInfoBg:#e1f4ff;
+--sapShadow:0 0 .125rem 0 rgba(34,53,72,.15),0 .125rem .5rem 0 rgba(34,53,72,.15);--sapShadowHi:0 0 .125rem 0 rgba(34,53,72,.15),0 .25rem 1rem 0 rgba(34,53,72,.2)}
+html,body{background:var(--sapBg)!important}
+body,body *:not(code):not(pre):not(.mono):not(svg):not(svg *){font-family:var(--fx-font)!important}
+body{color:var(--sapText)!important;font-size:14px}
+a{color:var(--sapLink)}
+:focus-visible{outline:.125rem solid #0032a5!important;outline-offset:.0625rem}
+/* shell bar */
+.fx-shell{position:sticky;top:0;z-index:100;background:var(--sapShell);box-shadow:0 0 .125rem 0 rgba(34,53,72,.2),0 .125rem .25rem 0 rgba(34,53,72,.2)}
+.fx-shell-in{max-width:1360px;margin:0 auto;height:3.25rem;padding:0 1rem 0 2rem;display:flex;align-items:center;gap:.75rem;box-sizing:border-box}
+.fx-brand{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--sapText)!important;font-weight:700;font-size:1rem;white-space:nowrap}
+.fx-brand svg{width:2rem;height:2rem;border-radius:.375rem}
+.fx-sep{width:1px;height:1.5rem;background:#d9d9d9}.fx-app{font-size:1rem;color:var(--sapText);white-space:nowrap}
+.fx-nav{margin-left:auto;display:flex;gap:.125rem}
+.fx-nav a,.fx-menu nav a{color:var(--sapText)!important;text-decoration:none;font-size:.875rem;padding:.5rem .75rem;border-radius:.5rem;white-space:nowrap}
+.fx-nav a:hover,.fx-menu nav a:hover{background:var(--sapHover)}
+.fx-nav a.on{color:var(--sapLink)!important;font-weight:700;box-shadow:inset 0 -.1875rem 0 var(--sapBrand);border-radius:.5rem .5rem 0 0}
+.fx-menu{display:none;margin-left:auto;position:relative}
+.fx-menu summary{list-style:none;cursor:pointer;padding:.5rem;border-radius:.5rem;color:var(--sapText)!important;display:flex}
+.fx-menu summary::-webkit-details-marker{display:none}
+.fx-menu nav{position:absolute;right:0;top:2.75rem;background:#fff;border-radius:.5rem;box-shadow:var(--sapShadowHi);padding:.25rem;display:flex;flex-direction:column;min-width:12rem;z-index:5}
+@media(max-width:1000px){.fx-nav{display:none}.fx-menu{display:block}}
+@media(max-width:640px){.fx-brand span,.fx-sep{display:none}.fx-shell-in{padding:0 .75rem}}
+/* object page header */
+#intro,.hero{background:var(--sapTile)!important;color:var(--sapText)!important;border:0!important;border-left:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1.5rem 1.75rem!important}
+#intro::before,.badge,.hero .kick{display:inline-block!important;color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;background:none!important;padding:0!important;margin-bottom:.375rem!important}
+#intro .rb-title,.hero h1{color:var(--sapText)!important;font-size:1.5rem!important;font-weight:700!important;letter-spacing:0!important;line-height:1.25!important;margin:0 0 .5rem!important}
+#intro .rb-intro,#intro .rb-lede,.hero p,.hero .intro,.hero .lede{color:var(--sapLabel)!important;font-size:.875rem!important;line-height:1.5!important}
+#intro .rb-lede b,.hero b{color:var(--sapText)!important;font-weight:700}
+#intro a,.hero a:not(.on){color:var(--sapLink)!important}
+.rb-tabs,.tabs,.edsw{display:inline-flex!important;gap:0!important;border:1px solid #bcc3ca;border-radius:.5rem;overflow:hidden;margin-top:.75rem}
+.rb-tabs a,.tabs a,.edsw a{border:0!important;border-right:1px solid #bcc3ca!important;border-radius:0!important;background:#fff!important;color:var(--sapLink)!important;font-weight:700!important;font-size:.875rem!important;padding:.5rem 1rem!important;margin:0!important;text-decoration:none!important}
+.rb-tabs a:last-child,.tabs a:last-child,.edsw a:last-child{border-right:0!important}
+.rb-tabs a.on,.tabs a.on,.edsw a.on,.edsw a[aria-current]{background:var(--sapSel)!important;color:var(--sapLink)!important;box-shadow:inset 0 -.125rem 0 var(--sapBrand)}
+/* cards = Fiori cards */
+.rb-card,.card,details#method,#method{background:var(--sapTile)!important;border:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important}
+.rb-h2,.h2{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important;padding-left:0!important}
+.rb-h2::before,.h2::before{display:none!important}
+.rb-note,.note{color:var(--sapLabel)!important;font-size:.875rem!important}
+/* KPI tiles */
+.rb-kpis .rb-card,.kpi{border-radius:1rem!important;box-shadow:var(--sapShadow)!important;padding:1rem!important}
+.rb-kpis .rb-card::before,.kpi::before{display:none!important}
+.rb-kpis .rb-card:hover,.kpi:hover{box-shadow:var(--sapShadowHi)!important}
+.rb-kpi-label,.kpi .l,.kpi .lab,.kpi h3,.kpi>span:first-child{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important}
+.rb-kpis .rb-card .rb-kpi-val,.kpi .v{font-size:2.25rem!important;font-weight:300!important;line-height:1.15!important;color:var(--fxk,var(--sapText))!important;filter:none!important}
+.rb-kpi-sub,.kpi .s,.kpi small{color:var(--sapLabel)!important;font-size:.875rem!important}
+.rb .rb-kpi-go,.kpi .go,.kpi button,.kpi a{color:var(--sapLink)!important;font-weight:700}
+/* filter bar */
+#filters{background:var(--sapTile)!important}
+.rb-filters,.filters{gap:.75rem!important}
+.rb-field,.field,.field label{color:var(--sapLabel)!important;font-size:.875rem!important;font-weight:400!important}
+.dash-select,.rb-search,.field select,.field input,select,input[type=search],input[type=text]{height:2.25rem!important;box-sizing:border-box;border:1px solid var(--sapField)!important;border-radius:.25rem!important;background-color:#fff!important;color:var(--sapText)!important;font-size:.875rem!important;box-shadow:none!important}
+.dash-select:hover,.rb-search:hover,.field select:hover,.field input:hover{background-color:#e3f0ff!important;border-color:var(--sapLink)!important}
+.dash-select:focus,.rb-search:focus,.field select:focus,.field input:focus{outline:.125rem solid #0032a5!important;outline-offset:-.0625rem;box-shadow:none!important}
+#rb-clear,.btn,#f-clear{height:2.25rem;background:var(--sapBrand)!important;border:1px solid var(--sapBrand)!important;color:#fff!important;border-radius:.5rem!important;font-weight:700!important;padding:0 .9375rem!important;box-shadow:none!important}
+#rb-clear:hover,.btn:hover{background:#0064d9!important}
+.rb-chip,.chip,.rb-lf-chip,.lchip{background:#f5f6f7!important;border:1px solid #bcc3ca!important;color:var(--sapText)!important;border-radius:.375rem!important;font-size:.8125rem!important}
+.rb-lf-all,.lall{background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700}
+.rb-lf-all:hover,.lall:hover,.rb-lf-chip:hover,.lchip:hover{background:var(--sapHover)!important}
+/* bar lists */
+.rb-hrow:hover,.hrow:hover{background:var(--sapHover)!important}
+.rb-hrow.sel,.hrow.sel{background:var(--sapSel)!important;outline:1px solid var(--sapBrand)!important}
+.rb-hrow .track,.hrow .track{background:#eaecee!important;border-radius:.25rem!important}
+.rb-hrow .bar,.hrow .bar{border-radius:.25rem!important}
+.rb-hrow .lab:hover{color:var(--sapLink)!important}
+.more{border-radius:.5rem!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;font-weight:700}
+/* Fiori responsive table */
+.rb-table thead th,th{background:var(--sapTile)!important;color:var(--sapLabel)!important;font-weight:700!important;font-size:.875rem!important;border-bottom:1px solid #d9d9d9!important}
+.rb-table th button,th button{color:var(--sapLabel)!important;font-weight:700!important}
+.rb-table tbody tr:nth-child(even) td{background:transparent!important}
+.rb-table td,td{border-bottom:1px solid var(--sapLine)!important}
+.rb-table tbody tr:hover td,tbody tr:hover td{background:var(--sapHover)!important}
+.rb-table td.t a,td a{color:var(--sapLink)!important}
+.rb-table td.t a:hover{text-decoration:underline}
+.p-ok,.pill.p0{background:#f5fae5!important;color:#256f3a!important;border-radius:.25rem!important}
+.p-mid,.pill.p1{background:#fff3b8!important;color:#a93e00!important;border-radius:.25rem!important}
+.p-bad,.pill.p2,.pill.p3{background:#ffeaf4!important;color:#aa0808!important;border-radius:.25rem!important}
+.rb-pager .rb-btn,.pager button,.rb-btn{height:2.25rem;background:#fff!important;border:1px solid #bcc3ca!important;color:var(--sapLink)!important;border-radius:.5rem!important;font-weight:700!important}
+.rb-pager .rb-btn:not(:disabled):hover,.pager button:not(:disabled):hover{background:var(--sapHover)!important}
+#top-authors .rb-linkbtn{background:var(--sapInfoBg)!important;color:#0040b0!important;border-radius:.25rem!important}
+.rb-tip,.tip{border-radius:.5rem!important;box-shadow:var(--sapShadowHi)!important;border:0!important}
+details#method summary,details summary{color:var(--sapLink)!important;font-weight:700}
+.rb-foot,.foot{border-top:1px solid #d9d9d9!important;color:var(--sapLabel)!important;border-image:none!important}
+.insights b{color:var(--sapText)!important}
+/* Excel export: Fiori icon button */
+.xl-btn{background:#fff!important;border:1px solid #bcc3ca!important;border-radius:.5rem!important;width:2.25rem!important;height:2.25rem!important;color:#1d6f42!important}
+.xl-btn:hover{background:var(--sapHover)!important}
+.xl-btn[disabled]{width:auto!important;color:var(--sapLink)!important}
+/* code boxes (Released APIs) */
+.codebox{border-radius:.5rem!important}
+@media(prefers-color-scheme:dark){
+ :root{--sapBg:#12171c;--sapShell:#1d232a;--sapBrand:#4db1ff;--sapLink:#4db1ff;--sapText:#eaecee;--sapLabel:#a9b4be;--sapLine:#2e3843;--sapTile:#1d232a;--sapHover:#2a323b;--sapSel:#1c3a55;--sapInfoBg:#163651;--sapShadow:0 0 0 1px #2e3843;--sapShadowHi:0 0 0 1px #3d4955}
+ .fx-menu nav,.dash-select,.rb-search,.field select,.field input,select,input,.rb-tabs a,.tabs a,.edsw a,.rb-lf-all,.lall,.rb-pager .rb-btn,.pager button,.rb-btn,.xl-btn,.more{background-color:#1d232a!important;border-color:#3d4955!important}
+ .rb-chip,.chip,.rb-lf-chip,.lchip{background:#242c35!important;border-color:#3d4955!important}
+ #rb-clear,.btn,#f-clear{color:#12171c!important}
+ .rb-tabs a.on,.tabs a.on,.edsw a.on{background:#1c3a55!important}
+ .fx-sep{background:#3d4955}
+}
+@media print{.fx-shell{display:none}}
+</style>
 </body>
 </html>
