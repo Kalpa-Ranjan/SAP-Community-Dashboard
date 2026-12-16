@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Released APIs by SAP module – SAP Community Insights</title>
 <meta name="description" content="Statistical overview of SAP's released ABAP Cloud APIs (Cloudification Repository), grouped by SAP module.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070F2'/%3E%3Crect x='20' y='32' width='9' height='16' rx='2' fill='%23fff'/%3E%3Crect x='35' y='16' width='9' height='32' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070F2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://kalpabehera.in/wp-content/uploads/2026/12/sap-community-insights-icon.png">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
@@ -189,7 +189,7 @@ tr.code td{background:#f7f9fb!important;padding:0 10px 12px}
 </style>
 </head>
 <body>
-<header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0070F2"/><rect x="20" y="32" width="9" height="16" rx="2" fill="#fff"/><rect x="35" y="16" width="9" height="32" rx="2" fill="#fff"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">Released APIs</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/" class="on" aria-current="page">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/" class="on" aria-current="page">Released APIs</a></nav></details></div></header>
+<header class="fx-shell" id="sitenav"><div class="fx-shell-in"><a class="fx-brand" href="/" aria-label="SAP Community Insights home"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0070F2"/><circle cx="32" cy="32" r="9" fill="#fff"/></svg><span>SAP Community Insights</span></a><span class="fx-sep" aria-hidden="true"></span><span class="fx-app">Released APIs</span><nav class="fx-nav" aria-label="Site"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/" class="on" aria-current="page">Released APIs</a></nav><details class="fx-menu"><summary aria-label="Open site menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Site menu"><a href="/">Home</a><a href="/rap-dashboard/">RAP</a><a href="/cap-dashboard/">CAP</a><a href="/ai-dashboard/">AI</a><a href="/integration-dashboard/">Integration</a><a href="/abap-keyword/">ABAP Keywords</a><a href="/released-apis-dashboard/" class="on" aria-current="page">Released APIs</a></nav></details></div></header>
 <script>try{if(window.self!==window.top){var n=document.getElementById("sitenav");n.parentNode.removeChild(n);}}catch(e){}</script>
 
 <main class="wrap">
@@ -714,7 +714,7 @@ function run(D) {
   const ed = new URLSearchParams(location.search).get('edition') === 'private' ? 'private' : 'public';
   document.querySelectorAll('#edsw a').forEach(a => { if (a.dataset.ed === ed) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); } });
   try {
-    const r = await fetch('data-' + ed + '.json?v=1797452814');
+    const r = await fetch('data-' + ed + '.json?v=1797452901');
     run(await r.json());
   } catch (e) {
     document.getElementById('intro').textContent = 'The data could not be loaded. Please refresh the page.';
