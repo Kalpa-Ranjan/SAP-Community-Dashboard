@@ -1258,6 +1258,9 @@ a{color:var(--sapLink)}
 .rb-tabs a,.tabs a,.edsw a{border:0!important;border-right:1px solid #bcc3ca!important;border-radius:0!important;background:#fff!important;color:var(--sapLink)!important;font-weight:700!important;font-size:.875rem!important;padding:.5rem 1rem!important;margin:0!important;text-decoration:none!important}
 .rb-tabs a:last-child,.tabs a:last-child,.edsw a:last-child{border-right:0!important}
 .rb-tabs a.on,.tabs a.on,.edsw a.on,.edsw a[aria-current]{background:var(--sapSel)!important;color:var(--sapLink)!important;box-shadow:inset 0 -.125rem 0 var(--sapBrand)}
+/* no header details */
+#intro>p,.hero>p,.hero>.badge,#intro::before{display:none!important}
+#intro .rb-title,.hero h1{margin:0!important}
 /* cards = Fiori cards */
 .rb-card,.card,details#method,#method{background:var(--sapTile)!important;border:0!important;border-radius:1rem!important;box-shadow:var(--sapShadow)!important}
 .rb-h2,.h2{color:var(--sapText)!important;font-size:1rem!important;font-weight:700!important;padding-left:0!important}
