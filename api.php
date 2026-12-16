@@ -10,7 +10,7 @@
  * is served without loading WordPress or touching MySQL.
  * After re-importing the table, bump ATLAS_DATA_VERSION so old answers are ignored.
  */
-const ATLAS_DATA_VERSION = '2026-12-16b';
+const ATLAS_DATA_VERSION = '2026-12-17';
 const ATLAS_PAGE_SIZE = 18;
 const ATLAS_CACHE_MAX_FILES = 20000;
 
