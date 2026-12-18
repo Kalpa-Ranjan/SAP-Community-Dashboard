@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab – SAP RAP coding challenges | SAP Community Insights</title>
+  <meta name="description" content="237 hands-on SAP RAP, CDS, EML and clean core coding challenges with instant checks.">
+  <meta name="theme-color" content="#0070f2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070F2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="api.php?v=6722627728" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="app.0f5d8fc938.js" as="script">
+  <link rel="stylesheet" href="lab.af58f6d174.css">
+      </head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Shell Bar -->
+  <header class="sticky top-0 z-20 bg-[var(--card)] border-b border-[var(--border)] shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="toggle-sidebar-btn" type="button" onclick="toggleSidebar()" title="Toggle Left Problem List" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+          <span>&#9776;</span>
+          <span class="hidden sm:inline">Problems</span>
+        </button>
+        <div class="shrink-0 w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-xs shadow-sm" aria-hidden="true">
+          RAP
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)] truncate">SAP RAP Workbench</h1>
+            <span class="hidden lg:inline-block px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--primary)]">237 Challenges</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shell Search + Progress + Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+          <span id="progress-label" class="text-xs font-bold text-[var(--foreground)] tabular-nums">0 / 237 Solved</span>
+          <div class="hidden sm:block w-16 h-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+            <div id="progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="theme-btn" type="button" onclick="toggleTheme()" title="Switch Light / Dark Theme" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+          <span id="theme-icon">&#9790;</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button type="button" onclick="resetProgress()" title="Reset Progress" class="px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+          Reset
+        </button>
+        <a href="https://buymeacoffee.com/DRKRB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] hover:bg-[var(--warning)] hover:text-[var(--background)] transition-colors">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          </svg>
+          <span class="hidden sm:inline">Coffee</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+    <!-- LeetCode-Style Resizable Split Layout: Left Bar (Questions) + Draggable Resizer + Right Workspace -->
+    <div id="split-container" class="flex flex-col lg:flex-row gap-3 lg:gap-0 items-stretch lg:items-start" style="--sidebar-w: 360px;">
+      <!-- LEFT BAR: Categories + Problem List -->
+      <aside id="left-sidebar" class="w-full lg:w-[var(--sidebar-w)] lg:shrink-0 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm space-y-3 lg:sticky lg:top-16 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h2 class="text-xs font-bold uppercase tracking-wide text-[var(--foreground)] truncate">Problem List</h2>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <select id="status-filter" onchange="renderList()" class="px-2 py-1 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+              <option value="ALL">All</option>
+              <option value="BEG">Beginner</option>
+              <option value="INT">Intermediate</option>
+              <option value="ADV">Advanced</option>
+              <option value="TODO">Unsolved</option>
+              <option value="DONE">Solved</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2x5 Category Tiles inside Left Bar -->
+        <div id="category-grid" class="grid grid-cols-2 gap-1.5"></div>
+
+        <!-- Active Category Heading + Scrollable Question List/Grid -->
+        <div class="pt-2 border-t border-[var(--border)] space-y-2">
+          <div id="active-cat-heading" class="text-xs font-bold text-[var(--foreground)] truncate"></div>
+          <div id="question-list" class="max-h-[380px] overflow-y-auto pr-1 space-y-1.5"></div>
+        </div>
+      </aside>
+
+      <!-- Draggable Splitter Handle (Desktop) -->
+      <div id="split-resizer" title="Drag to expand or squeeze left bar (double-click to reset)" class="hidden lg:flex w-3.5 shrink-0 self-stretch items-center justify-center cursor-col-resize select-none group">
+        <div class="w-1 h-20 rounded-full bg-[var(--border)] group-hover:bg-[var(--primary)] transition-colors"></div>
+      </div>
+
+      <!-- RIGHT WORKSPACE: Object Page + Editor + Console + Data Preview -->
+      <main id="main-workspace" class="flex-1 flex flex-col gap-4 min-w-0">
+        <!-- Fiori Object Page Card (Header + Editor) -->
+        <section id="editor-card" class="w-full order-1 bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden">
+          <!-- Object Page Header -->
+          <div class="p-4 border-b border-[var(--border)] bg-[var(--card)] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="q-num" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums"></span>
+                <span id="q-cat" class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"></span>
+                <span id="q-lang" class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--chart-2)] bg-[var(--background)] text-[var(--chart-2)]"></span>
+                <span id="q-diff" class="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)]"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="prevQuestion()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors cursor-pointer">&larr; Prev</button>
+                <button type="button" onclick="nextQuestion()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors cursor-pointer">Next &rarr;</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <h2 id="q-title" class="text-base sm:text-lg font-bold text-[var(--foreground)]"></h2>
+              <p id="q-prompt" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Code Editor Toolbar & Input -->
+          <div id="editor-toolbar" class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--card)] text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono font-semibold text-[var(--primary)]" id="editor-filename">ZCL_RAP_CODE.abap</span>
+              <span class="hidden sm:inline text-[var(--muted-foreground)]">Ctrl+Enter to Execute</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="toggleHint()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer font-medium">Hint</button>
+              <button type="button" onclick="loadTemplate()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer font-medium">Reset</button>
+              <button type="button" onclick="loadSolution()" class="px-2.5 py-1 rounded-lg border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] hover:bg-[var(--warning)] hover:text-[var(--background)] transition-colors cursor-pointer font-medium">Solution</button>
+              <button id="run-btn" type="button" onclick="compileAndRun()" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-sm">
+                <span id="run-btn-icon">&#9654;</span>
+                <span id="run-btn-text">Compile &amp; Execute</span>
+              </button>
+            </div>
+          </div>
+          <div class="relative flex bg-[var(--background)]">
+            <div id="q-hint-box" class="hidden absolute top-2 right-3 z-30 max-w-sm sm:max-w-md rounded-xl border border-[var(--warning)] bg-[var(--card)] p-3 shadow-lg text-xs text-[var(--foreground)] space-y-1.5">
+              <div class="flex items-center justify-between gap-3 font-semibold text-[var(--warning)]">
+                <span>Hint</span>
+                <button type="button" onclick="toggleHint()" class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer leading-none">&times;</button>
+              </div>
+              <p id="q-hint-text" class="leading-relaxed text-[var(--foreground)]"></p>
+            </div>
+            <div id="line-numbers" aria-hidden="true" class="select-none py-3 px-2.5 text-right font-mono text-xs leading-relaxed text-[var(--muted-foreground)] border-r border-[var(--border)] bg-[var(--card)] min-w-[2.5rem] overflow-hidden">1</div>
+            <textarea id="code-editor" spellcheck="false" rows="12" oninput="syncLineNumbers();markDirty();" onscroll="syncEditorScroll()" onkeydown="handleEditorKeys(event)" class="w-full p-3 font-mono text-xs leading-relaxed bg-[var(--background)] text-[var(--code-foreground)] focus:outline-none resize-y" placeholder="Write your SAP RAP / EML / CDS / BDEF code here..."></textarea>
+          </div>
+        </section>
+
+        <!-- Bottom Console & Fiori Data Preview Split -->
+        <div id="output-panels" class="w-full order-2 grid grid-cols-1 md:grid-cols-2 gap-4 items-start scroll-mt-20">
+          <!-- Runtime Console Card -->
+          <section id="console-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm space-y-2.5 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-[var(--foreground)]">Runtime Console</h3>
+              <span id="run-status" class="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">Ready</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <div id="pipe-1" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-[var(--muted-foreground)] font-medium">1. Syntax</div>
+              <div id="pipe-2" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-[var(--muted-foreground)] font-medium">2. RAP Rules</div>
+              <div id="pipe-3" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-[var(--muted-foreground)] font-medium">3. Execution</div>
+            </div>
+            <div id="console-toast" class="hidden rounded-lg px-3 py-1.5 text-xs font-semibold border"></div>
+            <div id="console-out" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-xs whitespace-pre-wrap leading-relaxed text-[var(--foreground)]">Click "Compile & Execute" (or press Ctrl+Enter) to validate syntax, RAP rules, and simulated execution.</div>
+          </section>
+
+          <!-- SAP Fiori Responsive Tables (RAM Buffer & DB Table) -->
+          <section id="sandbox-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-[var(--foreground)]">Data Preview (sap.m.Table)</h3>
+              <button type="button" onclick="resetSandboxDB()" class="text-xs font-semibold text-[var(--link)] hover:underline cursor-pointer">Reset Table Data</button>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5 overflow-x-auto">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-[var(--warning)]">RAM Transactional Buffer</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">Draft / Memory</span>
+                </div>
+                <div id="buffer-view" class="text-xs text-[var(--muted-foreground)]"></div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5 overflow-x-auto">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-[var(--success)]">Persistent DB Table</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--muted-foreground)]">ZTRAVEL</span>
+                </div>
+                <div id="db-view" class="text-xs text-[var(--muted-foreground)]"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Instant Hover Tooltip for Left Bar Items -->
+    <div id="hover-tooltip" role="tooltip" class="hidden fixed z-50 pointer-events-none max-w-xs px-2.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] shadow-lg text-xs leading-snug"></div>
+
+    <!-- Footer: Open Source License, Copyright, Legal Disclaimer & Buy Me a Coffee -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[var(--muted-foreground)]">
+      <div class="space-y-1.5 max-w-3xl">
+        <div class="font-semibold text-[var(--foreground)]">
+          &copy; 2026 Kalpa Behera &bull; Open Source (<a href="https://github.com/Kalpa-Ranjan/SAP-RAP-Practice/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">MIT License</a>) &bull; <a href="https://github.com/Kalpa-Ranjan/SAP-RAP-Practice" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">GitHub Repo</a>
+        </div>
+        <p class="leading-relaxed">
+          <strong>Legal &amp; Educational Disclaimer:</strong> This SAP RAP Workbench (237 Challenges) is an independent educational tool and client-side syntax/buffer simulator provided &ldquo;as is&rdquo; without warranty of any kind. It does not connect to an SAP NetWeaver / ABAP Cloud kernel.
+        </p>
+        <p class="leading-relaxed">
+          <strong>Trademarks:</strong> SAP, ABAP, SAP S/4HANA, SAP BTP, and SAP Fiori are trademarks or registered trademarks of SAP SE. This project is not affiliated with, endorsed by, or sponsored by SAP SE.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <a href="https://buymeacoffee.com/DRKRB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-semibold text-xs border border-[var(--warning)] bg-[var(--background)] text-[var(--warning)] hover:bg-[var(--warning)] hover:text-[var(--background)] transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" x2="6" y1="2" y2="4"/>
+            <line x1="10" x2="10" y1="2" y2="4"/>
+            <line x1="14" x2="14" y1="2" y2="4"/>
+          </svg>
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lab-status" role="status">Loading challenges…</div>
+<script>
+(function () {
+  var st = document.getElementById('lab-status');
+  function load() {
+    st.textContent = 'Loading challenges…';
+    fetch('api.php?v=6722627728', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        window.__RAP_Q = d.questions;
+        var s = document.createElement('script'); s.src = 'app.0f5d8fc938.js';
+        s.onload = function () { st.remove(); };
+        document.body.appendChild(s);
+      })
+      .catch(function () { st.innerHTML = 'The challenges could not be loaded.<br><button type="button">Try again</button>'; st.querySelector('button').onclick = load; });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
