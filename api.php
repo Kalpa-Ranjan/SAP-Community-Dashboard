@@ -1,8 +1,11 @@
 <?php
 // RAP Lab challenges from MySQL, served from a disk cache with ETag and long-lived browser caching.
 const LAB_VERSION = '6722627728'; // change when the challenges in the database change
-require __DIR__ . '/db.inc.php';
+header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
+$m = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+if ($m !== 'GET' && $m !== 'HEAD') { header('Allow: GET, HEAD'); http_response_code(405); exit; }
+require __DIR__ . '/db.inc.php';
 $dir = dirname(__DIR__) . '/wp-content/cache/rap-lab';
 $file = $dir . '/questions-' . LAB_VERSION . '.json';
 if (!is_file($file) || filemtime($file) < time() - 86400) {
