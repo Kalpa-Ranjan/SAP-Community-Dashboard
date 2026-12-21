@@ -1,6 +1,6 @@
 <?php
 // RAP Lab challenges from MySQL, served from a disk cache with ETag and long-lived browser caching.
-const LAB_VERSION = '6722627728'; // change when the challenges in the database change
+const LAB_VERSION = 'c52988f65d'; // change when the challenges in the database change
 header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
 $m = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
