@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP CAPM Workbench — 32 Side-by-Side BTP Challenges (Where CAPM Beats ABAP)</title>
+  <meta name="description" content="32 interactive SAP Cloud Application Programming Model (CAP) challenges in Node.js and Java with in-browser tests.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070F2'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="api.php?v=96cd79e0ef" as="fetch" crossorigin>
+  <link rel="stylesheet" href="app.fa94dc75e1.css">
+  <script defer src="app.22c9d7c961.js"></script>
+</head>
+<body>
+  <!-- ==================== STICKY FIORI SHELL BAR ==================== -->
+  <header class="lab-header">
+    <div class="lab-header-inner">
+      <div class="header-left">
+        <button type="button" class="btn-top" id="toggleSidebarBtn" title="Toggle problem list sidebar">☰ Problems</button>
+        <button type="button" class="btn-top btn-home" id="homeBtn" title="Home" aria-label="Home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+        <span class="logo-tile">CAP</span>
+        <h1 class="header-title">SAP CAPM Workbench</h1>
+        <span class="count-pill">32 Challenges</span>
+      </div>
+      <div class="header-right">
+        <div class="progress-pill tabular-nums">
+          <span id="progressText">0 / 32 Solved</span>
+          <span class="progress-track"><span class="progress-fill" id="progressFill" style="width:0%"></span></span>
+        </div>
+        <button type="button" class="pill-btn" id="themeBtn">☾ Dark</button>
+        <button type="button" class="pill-btn muted" id="resetAllBtn">Reset</button>
+        <button type="button" class="pill-btn warn" id="openCheatBtn">CAP Cheat Sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== WORKBENCH ==================== -->
+  <div class="lab-shell">
+    <div class="cap-status" id="cap-status" role="status" hidden></div>
+    <div class="workbench" id="workbench">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar" id="sidebar" aria-label="Problem List">
+        <div class="sidebar-head">
+          <h2 class="sidebar-title">Problem List</h2>
+          <select class="filter-select" id="filterSelect" aria-label="Filter problems">
+            <option value="ALL">All</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+            <option value="Unsolved">Unsolved</option>
+            <option value="Solved">Solved</option>
+          </select>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="sidebar-scroll" id="sidebarScroll"></div>
+      </aside>
+
+      <!-- DRAG RESIZER -->
+      <div class="split-resizer" id="splitResizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar">
+        <span class="split-bar"></span>
+      </div>
+
+      <!-- RIGHT WORKSPACE -->
+      <main class="workspace-main">
+        <section class="card" id="editorCard">
+          <div class="editor-meta">
+            <div class="meta-top-row">
+              <div class="badge-row">
+                <span class="badge badge-idx" id="badgeIdx">#1 / 32</span>
+                <span class="badge" id="badgeCat">MM / PTP</span>
+                <span class="badge" id="badgeProc" style="border-color:var(--primary);color:var(--primary);background:var(--card);">MM-PUR · Requisition to PO</span>
+                <span class="badge badge-lang" id="badgeLang">on convertPRtoPO</span>
+                <span class="badge badge-beg" id="badgeDiff">Easy</span>
+                <span class="badge badge-solved" id="badgeSolved" style="display:none;">✓ Solved</span>
+              </div>
+              <div class="nav-arrows">
+                <button type="button" class="btn-nav" id="prevBtn">← Prev</button>
+                <button type="button" class="btn-nav" id="nextBtn">Next →</button>
+              </div>
+            </div>
+            <h2 class="challenge-title" id="challengeTitle"></h2>
+            <div class="question-box" id="challengeQuestion"></div>
+            <div id="processTrail" style="font-size:11.5px;font-weight:500;color:var(--muted-foreground);"></div>
+            <details class="inline-details">
+              <summary>Detailed Requirements, CAP Pipeline &amp; Sample Test Cases</summary>
+              <div class="inline-details-body" id="detailsBody"></div>
+            </details>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="editor-toolbar">
+            <div class="toolbar-left">
+              <div class="rt-toggle" role="group" aria-label="CAPM Runtime">
+                <button type="button" class="rt-btn active" id="rtNodeBtn">Node.js</button>
+                <button type="button" class="rt-btn" id="rtJavaBtn">Java</button>
+              </div>
+              <span class="file-pill" id="filePill">srv/po-service.js</span>
+              <span class="shortcut-hint">Ctrl+Enter to Run</span>
+            </div>
+            <div class="toolbar-right">
+              <button type="button" class="btn-action" id="notesBtn">Notes</button>
+              <button type="button" class="btn-action" id="hintBtn">Hint</button>
+              <button type="button" class="btn-action" id="resetCodeBtn">Reset</button>
+              <button type="button" class="btn-action solution" id="solutionBtn">Solution</button>
+              <button type="button" class="btn-action run" id="runBtn">▶ Run &amp; Verify</button>
+            </div>
+          </div>
+
+          <!-- Drawers -->
+          <div class="drawer-panel" id="notesDrawer">
+            <div class="drawer-head">
+              <span class="drawer-title">Challenge Details &amp; Architecture Notes</span>
+              <span class="status-badge" id="notesComplexity" style="display:none;"></span>
+            </div>
+            <div class="notes-ref-card" id="notesDetails"></div>
+            <div class="drawer-head" style="margin-bottom:6px;">
+              <span class="drawer-title">Personal Study Notes (auto-saved locally)</span>
+            </div>
+            <textarea class="notes-textarea" id="notesInput" placeholder="Write CAP annotations, CDS modeling tips, or interview notes…"></textarea>
+          </div>
+
+          <!-- Code Editor -->
+          <div class="editor-body" style="position:relative">
+            <div class="hint-box hidden" id="hintBox" role="note" aria-label="Hint">
+              <div class="hint-head"><span>Hint</span><button type="button" class="hint-x" id="hintClose" aria-label="Close hint">&times;</button></div>
+              <ol class="hint-list" id="hintList"></ol>
+            </div>
+            <div class="line-gutter" id="lineGutter" aria-hidden="true">1</div>
+            <div class="editor-stage">
+              <pre class="editor-hl" id="codeHighlight" aria-hidden="true"></pre>
+              <textarea class="editor-ta" id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="SAP CAPM JavaScript handler editor"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- OUTPUT PANELS -->
+        <div class="output-grid">
+          <!-- Runtime Console -->
+          <section class="panel-card" id="consoleCard">
+            <div class="panel-head">
+              <h3 class="panel-title">CAP Runtime Console</h3>
+              <span class="status-badge" id="consoleStatus">Ready</span>
+            </div>
+            <div class="pipeline-grid">
+              <div class="pipe-step" id="pipe1">1. Syntax</div>
+              <div class="pipe-step" id="pipe2">2. CAP Contract</div>
+              <div class="pipe-step" id="pipe3">3. Assertions</div>
+            </div>
+            <div class="console-box" id="consoleOut"></div>
+          </section>
+
+          <!-- Request & DB Preview -->
+          <section class="panel-card" id="sandboxCard">
+            <div class="panel-head">
+              <h3 class="panel-title">OData Request &amp; DB Sandbox (sap.m.Table)</h3>
+              <button type="button" class="link-btn" id="resetCaseBtn">Reset Preview Data</button>
+            </div>
+            <div class="case-row" id="casePills"></div>
+            <div id="previewContent" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="lab-footer">
+      <div class="footer-copy">
+        <p><strong>SAP CAPM Workbench (32 Real-Time Challenges)</strong> · Standalone Offline Practice Tool · Design inspired by <strong>kalpabehera.in/lab/</strong></p>
+        <p><strong>Disclaimer:</strong> Runs an independent client-side <code>@sap/cds</code> runtime simulator supporting <code>cds.ApplicationService</code>, CQL (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>UPSERT</code>), <code>cds.tx(req)</code> with automatic rollback, <code>cds.connect.to()</code>, <code>this.emit()</code>, <code>req.error</code>/<code>req.reject</code>, and N+1 query counting. Not affiliated with SAP SE.</p>
+        <p><strong>Trademarks:</strong> SAP, SAP BTP, SAP CAP, SAP Fiori, S/4HANA, and HANA are trademarks or registered trademarks of SAP SE.</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn-footer-primary" id="footerCheatBtn">CAP Cheat Sheet</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CHEAT SHEET DIALOG -->
+  <dialog class="lab-dialog" id="cheatDialog" aria-labelledby="cheatDialogTitle">
+    <div class="dialog-head">
+      <h3 id="cheatDialogTitle">SAP CAPM (@sap/cds) Quick Reference Cheat Sheet</h3>
+      <button type="button" class="btn-nav" id="closeCheatBtn">Close (Esc)</button>
+    </div>
+    <div class="dialog-body">
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+</body>
+</html>
