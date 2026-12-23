@@ -20,7 +20,7 @@ DirectoryIndex index.html
 <Files "sandbox.html">
   <IfModule mod_headers.c>
     Header always unset X-Frame-Options
-    Header always set Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src https://kalpabehera.in 'unsafe-eval'; frame-ancestors https://kalpabehera.in"
+    Header always set Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src https://kalpabehera.in blob: 'unsafe-eval'; worker-src blob:; frame-ancestors https://kalpabehera.in"
   </IfModule>
 </Files>
 <IfModule mod_deflate.c>
