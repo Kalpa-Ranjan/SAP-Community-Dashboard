@@ -1,6 +1,6 @@
 <?php
 // CPI Groovy challenges from MySQL, served from a disk cache with ETag and long-lived browser caching.
-const CPI_VERSION = '917f0702da'; // change when the challenges in the database change
+const CPI_VERSION = '29feb73b93'; // change when the challenges in the database change
 header_remove('X-Powered-By');
 header('X-Content-Type-Options: nosniff');
 $m = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
@@ -27,7 +27,7 @@ if (!is_file($file) || filemtime($file) < time() - 86400) {
       $p['solution'] = $q['solution'];
       $p['explanation'] = $q['explanation'];
       $p['complexity'] = $q['complexity'];
-      $p['tests'] = json_decode($q['tests'], true) ?: array();
+      $p['tests'] = json_decode($q['tests']) ?: array(); // objects stay objects ({} must not become [])
       $rows[] = $p;
     }
   }
