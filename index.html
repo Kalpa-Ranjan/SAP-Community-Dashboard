@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP Blueprint Quest — Client Mission Arcade + MCQ Suite</title>
+  <meta name="description" content="Learn SAP end-to-end business processes with three action games, 10 client mission MCQs and a 155 sub-process lab.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230070F2'/%3E%3Cpath d='M20 44l12-24 12 24z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="api.php?v=60780f46dc" as="fetch" crossorigin>
+  <link rel="stylesheet" href="app.4d4aed68b2.css">
+  <script defer src="app.45bca8a7a9.js"></script>
+</head>
+<body>
+<div id="sap-bp-quest" data-theme="dark">
+  <canvas class="bq-fx" id="bqFx"></canvas>
+  <div class="bq-floaters" id="bqFloaters"></div>
+
+  <!-- HEADER -->
+  <div class="bq-head">
+    <div class="bq-brand">
+      <button type="button" class="bq-home" id="bqHomeBtn" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
+      <div>
+        <h1 class="bq-title">SAP Client Mission Arcade + MCQ Suite</h1>
+        <p class="bq-sub">3 Action Games (Catcher · Pipe Snap · Shooter) + 10 Client E2E MCQs + 155 Sub-Process Lab</p>
+      </div>
+    </div>
+    <div class="bq-hud">
+      <span class="bq-pill" id="bqLvlPill">🏆 Lv.1</span>
+      <span class="bq-pill">⭐ <b id="bqXp">0</b> XP</span>
+      <span class="bq-pill">🧭 <b id="bqDoneM">0</b>/10 E2E</span>
+      <span class="bq-pill">✅ <b id="bqDoneSP">0</b>/155</span>
+      <button type="button" class="bq-btn bq-btn-sm" id="bqSoundBtn" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="bq-btn bq-btn-sm" id="bqThemeBtn" aria-label="Toggle theme">☀️</button>
+      <a class="kb-coffee" href="https://buymeacoffee.com/DRKRB" target="_blank" rel="noopener noreferrer" title="Buy me a coffee" aria-label="Buy me a coffee (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg><span>Coffee</span></a><a class="kb-wa" href="https://whatsapp.com/channel/0029VbElgqfBlHpiRGmUQP0O" target="_blank" rel="noopener noreferrer" title="Follow the SAP channel on WhatsApp" aria-label="Follow the SAP channel on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></a>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="bq-tabs" role="tablist" aria-label="SAP game modes">
+    <button type="button" role="tab" aria-selected="true" aria-controls="bqStage" class="bq-tab active" data-view="hub">🕹️ Mission Hub</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="g1">🎯 L1: E2E Catcher</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="g2">🧩 L2: Flow Pipe Snap</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="g3">🚀 L3: Clean Core Defender</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="mcq">📝 Client MCQs (10 E2E)</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="lab">🏛️ Module Lab (155)</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="bqStage" class="bq-tab" data-view="cat">📚 Catalog (155)</button>
+  </div>
+
+  <!-- STAGE -->
+  <div class="bq-status" id="bqStatus" role="status" hidden></div>
+  <div class="bq-stage" id="bqStage" role="tabpanel" aria-live="polite"></div>
+
+  <div class="bq-foot">
+    <span>3 action games · 10 client missions (60 steps + 10 Clean Core checks) · 155 sub-processes · progress is saved in this browser</span>
+    <span id="bqResetArea"><button type="button" class="bq-btn bq-btn-sm" id="bqResetBtn">Reset Save</button></span>
+  </div>
+</div>
+</body>
+</html>
