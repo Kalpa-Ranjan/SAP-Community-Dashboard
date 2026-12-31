@@ -35,6 +35,16 @@ final class SAP_Released_APIs_REST
     public static function init()
     {
         add_action('rest_api_init', array(__CLASS__, 'routes'));
+        add_filter('rest_post_dispatch', array(__CLASS__, 'cors_on_errors'), 10, 3);
+    }
+
+    /** Lets browsers on other sites read error responses (400/404/503) too. */
+    public static function cors_on_errors($result, $server, $request)
+    {
+        if ($result instanceof WP_HTTP_Response && strpos($request->get_route(), '/' . self::NS . '/') === 0) {
+            $result->header('Access-Control-Allow-Origin', '*');
+        }
+        return $result;
     }
 
     public static function routes()
