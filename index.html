@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Complete SAP OData V2 & V4 errors catalog and resolution guide including Frontend DevTools Inspect (Console & Network), CORS, $batch, CSRF, Gateway, RAP, CAP & UI5." />
+  <title>SAP OData Errors &amp; Troubleshooting Guide – SAP Community Insights</title>
+  <style>
+    /* =====================================================================
+       SAP Fiori Horizon Design Tokens — Morning (Light) & Evening (Dark)
+       ===================================================================== */
+    :root {
+      color-scheme: light dark;
+      --sapShellColor: #ffffff;
+      --sapShell_BorderColor: rgba(34, 53, 72, 0.1);
+      --sapBackgroundColor: #f5f6f7;
+      --sapTile_Background: #ffffff;
+      --sapList_Background: #ffffff;
+      --sapList_AlternatingBackground: #fafbfc;
+      --sapList_Hover_Background: #ebf5ff;
+      --sapList_HeaderBackground: #f5f6f7;
+      --sapField_Background: #ffffff;
+      --sapField_BorderColor: #89919a;
+
+      --sapBrandColor: #0070f2;
+      --sapBrandColor_Hover: #0064d9;
+      --sapBrandColor_Soft: #ebf5ff;
+      --sapBrandColor_FocusGlow: rgba(0, 112, 242, 0.22);
+      --sapTealAccent: #046c7a;
+
+      --sapTextColor: #1d2d3e;
+      --sapContent_LabelColor: #556b82;
+      --sapContent_SubtleText: #6f8295;
+      --sapTitleColor: #1d2d3e;
+      --sapLinkColor: #0064d9;
+
+      --sapBorderColor: #d5dadd;
+      --sapBorderSubtle: #e5e8eb;
+      --sapCodeBg: #141c26;
+      --sapCodeFg: #e5eef8;
+
+      --sapShadow_Shell: 0 1px 0 rgba(34, 53, 72, 0.08), 0 4px 12px rgba(34, 53, 72, 0.05);
+      --sapShadow_0: 0 0 0 1px rgba(34, 53, 72, 0.08), 0 2px 6px rgba(34, 53, 72, 0.05);
+      --sapShadow_1: 0 0 0 1px rgba(0, 112, 242, 0.24), 0 6px 18px rgba(34, 53, 72, 0.09);
+      --sapShadow_2: 0 0 0 1px rgba(34, 53, 72, 0.12), 0 20px 48px rgba(29, 45, 62, 0.22);
+
+      --sapRadius_Card: 16px;
+      --sapRadius_Control: 8px;
+      --sapRadius_Token: 6px;
+      --sapRadius_Pill: 9999px;
+
+      --sapFontFamily: "72", "72full", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --sapFontMono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --max-w: 1400px;
+
+      /* Semantic Object Status Tokens */
+      --cat-client-bg: #fff8d6; --cat-client-fg: #9a4e00; --cat-client-bd: #f2d57e;
+      --cat-auth-bg:   #ffebeb; --cat-auth-fg:   #aa0808; --cat-auth-bd:   #f5bcbc;
+      --cat-route-bg:  #ebf5ff; --cat-route-fg:  #0064d9; --cat-route-bd:  #b5d8ff;
+      --cat-srv-bg:    #ffeef4; --cat-srv-fg:    #a1004c; --cat-srv-bd:    #f6b8d2;
+      --cat-net-bg:    #f4ecff; --cat-net-fg:    #6c2bd9; --cat-net-bd:    #d5bdfc;
+      --cat-batch-bg:  #e5f8f9; --cat-batch-fg:  #046c7a; --cat-batch-bd:  #99dfe5;
+      --cat-ui5-bg:    #f1f8e9; --cat-ui5-fg:    #256f3a; --cat-ui5-bd:    #b8deb8;
+
+      --sev-crit-bg: #ffebeb; --sev-crit-fg: #aa0808; --sev-crit-bd: #f5bcbc;
+      --sev-high-bg: #fff3e0; --sev-high-fg: #b45309; --sev-high-bd: #f6cfa0;
+      --sev-med-bg:  #ebf5ff; --sev-med-fg:  #0064d9; --sev-med-bd:  #b5d8ff;
+      --sev-low-bg:  #eff1f2; --sev-low-fg:  #475e75; --sev-low-bd:  #d1d8de;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --sapShellColor: #1d232a;
+        --sapShell_BorderColor: rgba(255, 255, 255, 0.08);
+        --sapBackgroundColor: #12171c;
+        --sapTile_Background: #1d232a;
+        --sapList_Background: #1d232a;
+        --sapList_AlternatingBackground: #212830;
+        --sapList_Hover_Background: #1a3048;
+        --sapList_HeaderBackground: #171c22;
+        --sapField_Background: #12171c;
+        --sapField_BorderColor: #5b6978;
+
+        --sapBrandColor: #4db1ff;
+        --sapBrandColor_Hover: #6ec0ff;
+        --sapBrandColor_Soft: rgba(77, 177, 255, 0.14);
+        --sapBrandColor_FocusGlow: rgba(77, 177, 255, 0.28);
+        --sapTealAccent: #2dd4bf;
+
+        --sapTextColor: #eaecee;
+        --sapContent_LabelColor: #a9b4be;
+        --sapContent_SubtleText: #8396a8;
+        --sapTitleColor: #ffffff;
+        --sapLinkColor: #4db1ff;
+
+        --sapBorderColor: #34404c;
+        --sapBorderSubtle: #27313b;
+        --sapCodeBg: #0d1218;
+        --sapCodeFg: #dce7f5;
+
+        --sapShadow_Shell: 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.45);
+        --sapShadow_0: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.32);
+        --sapShadow_1: 0 0 0 1px rgba(77, 177, 255, 0.35), 0 8px 22px rgba(0, 0, 0, 0.45);
+        --sapShadow_2: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 56px rgba(0, 0, 0, 0.65);
+
+        --cat-client-bg: rgba(255, 191, 0, 0.16);   --cat-client-fg: #ffd966; --cat-client-bd: rgba(255, 191, 0, 0.3);
+        --cat-auth-bg:   rgba(255, 92, 92, 0.17);   --cat-auth-fg:   #ffa3a3; --cat-auth-bd:   rgba(255, 92, 92, 0.32);
+        --cat-route-bg:  rgba(77, 177, 255, 0.16);  --cat-route-fg:  #8ecaff; --cat-route-bd:  rgba(77, 177, 255, 0.32);
+        --cat-srv-bg:    rgba(255, 102, 178, 0.16); --cat-srv-fg:    #ffa3d1; --cat-srv-bd:    rgba(255, 102, 178, 0.32);
+        --cat-net-bg:    rgba(180, 128, 255, 0.18); --cat-net-fg:    #d4b3ff; --cat-net-bd:    rgba(180, 128, 255, 0.32);
+        --cat-batch-bg:  rgba(45, 212, 191, 0.16);  --cat-batch-fg:  #7ee8db; --cat-batch-bd:  rgba(45, 212, 191, 0.3);
+        --cat-ui5-bg:    rgba(93, 193, 34, 0.16);   --cat-ui5-fg:    #a1e67c; --cat-ui5-bd:    rgba(93, 193, 34, 0.3);
+
+        --sev-crit-bg: rgba(255, 92, 92, 0.18);   --sev-crit-fg: #ffa3a3; --sev-crit-bd: rgba(255, 92, 92, 0.34);
+        --sev-high-bg: rgba(251, 146, 60, 0.18);  --sev-high-fg: #fdba74; --sev-high-bd: rgba(251, 146, 60, 0.34);
+        --sev-med-bg:  rgba(77, 177, 255, 0.16);  --sev-med-fg:  #8ecaff; --sev-med-bd:  rgba(77, 177, 255, 0.32);
+        --sev-low-bg:  rgba(148, 163, 184, 0.18); --sev-low-fg:  #cbd5e1; --sev-low-bd:  rgba(148, 163, 184, 0.3);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --sapShellColor: #1d232a;
+      --sapShell_BorderColor: rgba(255, 255, 255, 0.08);
+      --sapBackgroundColor: #12171c;
+      --sapTile_Background: #1d232a;
+      --sapList_Background: #1d232a;
+      --sapList_AlternatingBackground: #212830;
+      --sapList_Hover_Background: #1a3048;
+      --sapList_HeaderBackground: #171c22;
+      --sapField_Background: #12171c;
+      --sapField_BorderColor: #5b6978;
+
+      --sapBrandColor: #4db1ff;
+      --sapBrandColor_Hover: #6ec0ff;
+      --sapBrandColor_Soft: rgba(77, 177, 255, 0.14);
+      --sapBrandColor_FocusGlow: rgba(77, 177, 255, 0.28);
+      --sapTealAccent: #2dd4bf;
+
+      --sapTextColor: #eaecee;
+      --sapContent_LabelColor: #a9b4be;
+      --sapContent_SubtleText: #8396a8;
+      --sapTitleColor: #ffffff;
+      --sapLinkColor: #4db1ff;
+
+      --sapBorderColor: #34404c;
+      --sapBorderSubtle: #27313b;
+      --sapCodeBg: #0d1218;
+      --sapCodeFg: #dce7f5;
+
+      --sapShadow_Shell: 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.45);
+      --sapShadow_0: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.32);
+      --sapShadow_1: 0 0 0 1px rgba(77, 177, 255, 0.35), 0 8px 22px rgba(0, 0, 0, 0.45);
+      --sapShadow_2: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 56px rgba(0, 0, 0, 0.65);
+
+      --cat-client-bg: rgba(255, 191, 0, 0.16);   --cat-client-fg: #ffd966; --cat-client-bd: rgba(255, 191, 0, 0.3);
+      --cat-auth-bg:   rgba(255, 92, 92, 0.17);   --cat-auth-fg:   #ffa3a3; --cat-auth-bd:   rgba(255, 92, 92, 0.32);
+      --cat-route-bg:  rgba(77, 177, 255, 0.16);  --cat-route-fg:  #8ecaff; --cat-route-bd:  rgba(77, 177, 255, 0.32);
+      --cat-srv-bg:    rgba(255, 102, 178, 0.16); --cat-srv-fg:    #ffa3d1; --cat-srv-bd:    rgba(255, 102, 178, 0.32);
+      --cat-net-bg:    rgba(180, 128, 255, 0.18); --cat-net-fg:    #d4b3ff; --cat-net-bd:    rgba(180, 128, 255, 0.32);
+      --cat-batch-bg:  rgba(45, 212, 191, 0.16);  --cat-batch-fg:  #7ee8db; --cat-batch-bd:  rgba(45, 212, 191, 0.3);
+      --cat-ui5-bg:    rgba(93, 193, 34, 0.16);   --cat-ui5-fg:    #a1e67c; --cat-ui5-bd:    rgba(93, 193, 34, 0.3);
+
+      --sev-crit-bg: rgba(255, 92, 92, 0.18);   --sev-crit-fg: #ffa3a3; --sev-crit-bd: rgba(255, 92, 92, 0.34);
+      --sev-high-bg: rgba(251, 146, 60, 0.18);  --sev-high-fg: #fdba74; --sev-high-bd: rgba(251, 146, 60, 0.34);
+      --sev-med-bg:  rgba(77, 177, 255, 0.16);  --sev-med-fg:  #8ecaff; --sev-med-bd:  rgba(77, 177, 255, 0.32);
+      --sev-low-bg:  rgba(148, 163, 184, 0.18); --sev-low-fg:  #cbd5e1; --sev-low-bd:  rgba(148, 163, 184, 0.3);
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sapFontFamily);
+      background: var(--sapBackgroundColor);
+      color: var(--sapTextColor);
+      line-height: 1.48;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--sapBrandColor); outline-offset: 2px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0.75rem; z-index: 200;
+      padding: 0.5rem 1rem; background: var(--sapBrandColor); color: #fff;
+      border-radius: var(--sapRadius_Control); font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 0.75rem; }
+
+    .ico { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-lg { width: 20px; height: 20px; }
+
+    /* Shell Bar */
+    .shell-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--sapShellColor);
+      box-shadow: var(--sapShadow_Shell);
+      border-bottom: 1px solid var(--sapShell_BorderColor);
+    }
+    .shell-inner {
+      max-width: var(--max-w); margin-inline: auto; padding: 0 1.25rem;
+      min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .sap-logo {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      height: 28px; padding: 0 14px 0 8px;
+      background: linear-gradient(135deg, #00b8f0 0%, #0070f2 62%, #004eb0 100%);
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+      border-radius: 3px 0 0 3px; color: #fff; font-weight: 900; font-size: 0.82rem; letter-spacing: 0.04em;
+    }
+    .back-link {
+      flex-shrink: 0; display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.6rem;
+      border-radius: var(--sapRadius_Control); color: var(--sapLinkColor); font-weight: 700; font-size: 0.82rem; text-decoration: none;
+    }
+    .back-link:hover { background: var(--sapBrandColor_Soft); }
+    .brand-divider { width: 1px; height: 20px; background: var(--sapBorderColor); flex-shrink: 0; }
+    .brand-text { display: flex; align-items: center; gap: 0.5rem; min-width: 0; overflow: hidden; }
+    .brand-text h1 {
+      margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--sapTitleColor);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-env {
+      display: none; padding: 0.12rem 0.5rem; border-radius: var(--sapRadius_Pill);
+      background: var(--sapBrandColor_Soft); color: var(--sapLinkColor);
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+    }
+    @media (min-width: 780px) { .brand-env { display: inline-flex; } }
+
+    .shell-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .shell-btn {
+      appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--sapTextColor); min-height: 36px; padding: 0 0.65rem;
+      border-radius: var(--sapRadius_Control); font: inherit; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .shell-btn:hover { background: var(--sapBrandColor_Soft); color: var(--sapLinkColor); }
+    .shell-btn-outlined { border-color: var(--sapBorderColor); background: var(--sapTile_Background); }
+    .shell-btn-outlined:hover { border-color: var(--sapBrandColor); }
+    .shell-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .shell-icon-only { width: 36px; padding: 0; justify-content: center; border-radius: var(--sapRadius_Pill); }
+    .shell-avatar {
+      width: 32px; height: 32px; margin-left: 0.2rem; border-radius: var(--sapRadius_Pill);
+      background: linear-gradient(135deg, #0070f2 0%, #aa0808 100%);
+      color: #fff; font-size: 0.68rem; font-weight: 700; display: none;
+      align-items: center; justify-content: center; user-select: none;
+    }
+    @media (min-width: 640px) { .shell-avatar { display: inline-flex; } }
+    .btn-label-sm { display: none; }
+    @media (min-width: 580px) { .btn-label-sm { display: inline; } }
+
+    /* IconTabBar */
+    .tab-bar { background: var(--sapShellColor); border-top: 1px solid var(--sapBorderSubtle); }
+    .tab-bar-inner {
+      max-width: var(--max-w); margin-inline: auto; padding: 0 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-x: auto;
+    }
+    .tabs { display: flex; gap: 0.4rem; align-items: stretch; }
+    .tab-btn {
+      appearance: none; border: 0; background: transparent; color: var(--sapContent_LabelColor);
+      font: inherit; font-size: 0.84rem; font-weight: 600; padding: 0.72rem 0.75rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
+      white-space: nowrap; position: relative; border-radius: var(--sapRadius_Control) var(--sapRadius_Control) 0 0;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--sapTextColor); background: var(--sapList_Hover_Background); }
+    .tab-btn[aria-selected="true"] { color: var(--sapLinkColor); font-weight: 700; }
+    .tab-btn[aria-selected="true"]::after {
+      content: ""; position: absolute; left: 0.4rem; right: 0.4rem; bottom: 0;
+      height: 3px; background: var(--sapBrandColor); border-radius: 3px 3px 0 0;
+    }
+    .tab-count {
+      font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.46rem;
+      border-radius: var(--sapRadius_Pill); background: var(--sapBorderSubtle);
+      color: var(--sapContent_LabelColor); font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="true"] .tab-count { background: var(--sapBrandColor_Soft); color: var(--sapLinkColor); }
+    .tab-hint { font-size: 0.75rem; color: var(--sapContent_SubtleText); white-space: nowrap; display: none; align-items: center; gap: 0.38rem; }
+    @media (min-width: 1080px) { .tab-hint { display: inline-flex; } }
+    .kbd {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 19px; padding: 0 5px; border-radius: 4px;
+      border: 1px solid var(--sapBorderColor); background: var(--sapBackgroundColor);
+      color: var(--sapTextColor); font-family: var(--sapFontMono); font-size: 0.68rem; font-weight: 700;
+    }
+
+    main { max-width: var(--max-w); margin-inline: auto; padding: 1.15rem 1.25rem 1.5rem; }
+    .tab-panel[hidden] { display: none; }
+
+    .page-intro {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .page-intro h2 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; color: var(--sapTitleColor); }
+    .page-intro p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--sapContent_LabelColor); }
+
+    /* KPI Tiles (Clickable) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin-bottom: 1.15rem; }
+    .kpi-tile {
+      appearance: none; width: 100%; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
+      background: var(--sapTile_Background); border-radius: var(--sapRadius_Card); padding: 1.05rem 1.15rem;
+      box-shadow: var(--sapShadow_0); display: flex; flex-direction: column; gap: 0.55rem;
+      transition: box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .kpi-tile:hover { box-shadow: var(--sapShadow_1); transform: translateY(-2px); }
+    .kpi-tile:hover .kpi-action { color: var(--sapLinkColor); text-decoration: underline; }
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--sapTitleColor); }
+    .kpi-sub-head { font-size: 0.72rem; color: var(--sapContent_SubtleText); margin-top: 0.1rem; }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--sapBrandColor_Soft); color: var(--sapLinkColor);
+    }
+    .kpi-icon.red { background: var(--sev-crit-bg); color: var(--sev-crit-fg); }
+    .kpi-icon.amber { background: var(--cat-client-bg); color: var(--cat-client-fg); }
+    .kpi-icon.purple { background: var(--cat-net-bg); color: var(--cat-net-fg); }
+    .kpi-icon.green { background: var(--cat-ui5-bg); color: var(--cat-ui5-fg); }
+    .kpi-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+    .kpi-value { font-size: 2.05rem; font-weight: 700; line-height: 1; letter-spacing: -0.025em; color: var(--sapTitleColor); font-variant-numeric: tabular-nums; }
+    .kpi-action { font-size: 0.72rem; font-weight: 700; color: var(--sapContent_LabelColor); white-space: nowrap; }
+
+    /* Cards */
+    .card {
+      background: var(--sapTile_Background); border-radius: var(--sapRadius_Card);
+      box-shadow: var(--sapShadow_0); overflow: hidden; margin-bottom: 1.15rem;
+      scroll-margin-top: 112px;
+    }
+    .card-header {
+      padding: 1rem 1.25rem 0.85rem; border-bottom: 1px solid var(--sapBorderSubtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .card-header h3 { margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--sapTitleColor); }
+    .card-header p { margin: 0.14rem 0 0; font-size: 0.78rem; color: var(--sapContent_LabelColor); }
+    .card-body { padding: 1rem 1.25rem 1.15rem; }
+
+    .summary-split { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-bottom: 1.15rem; }
+    @media (min-width: 1024px) { .summary-split { grid-template-columns: 1.25fr 1fr; } }
+    .summary-split .card { margin-bottom: 0; }
+
+    /* Interactive 5-Step Quick Triage Flow */
+    .triage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem; }
+    .triage-step {
+      appearance: none; border: 1px solid var(--sapBorderSubtle); background: var(--sapBackgroundColor);
+      border-radius: 12px; padding: 0.85rem 0.95rem; text-align: left; font: inherit; color: inherit;
+      cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    .triage-step:hover { border-color: var(--sapBrandColor); background: var(--sapList_Hover_Background); transform: translateY(-1px); }
+    .triage-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.14rem 0.5rem; border-radius: var(--sapRadius_Pill);
+      background: var(--sapBrandColor); color: #fff; font-size: 0.69rem; font-weight: 800; width: fit-content;
+    }
+    .triage-title { font-weight: 700; font-size: 0.86rem; color: var(--sapTitleColor); }
+    .triage-desc { font-size: 0.75rem; color: var(--sapContent_LabelColor); }
+    .triage-jump { margin-top: auto; padding-top: 0.2rem; font-size: 0.72rem; font-weight: 700; color: var(--sapLinkColor); }
+
+    /* Horizontal Bars */
+    .bar-chart-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .bar-row {
+      display: grid; grid-template-columns: 145px 1fr 56px; align-items: center; gap: 0.65rem;
+      padding: 0.3rem 0.45rem; border-radius: var(--sapRadius_Control);
+      border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+      cursor: pointer; transition: background-color 0.14s ease;
+    }
+    .bar-row:hover { background: var(--sapList_Hover_Background); }
+    .bar-label { font-size: 0.78rem; font-weight: 700; color: var(--sapTitleColor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 10px; background: var(--sapBorderSubtle); border-radius: var(--sapRadius_Pill); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: var(--sapRadius_Pill); display: block; transition: width 0.35s ease; }
+    .bar-vals { font-size: 0.75rem; font-weight: 700; color: var(--sapContent_LabelColor); text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Filter Bar */
+    .filter-card {
+      background: var(--sapTile_Background); border-radius: var(--sapRadius_Card);
+      box-shadow: var(--sapShadow_0); padding: 1rem 1.2rem; margin-bottom: 1rem;
+    }
+    .filter-bar { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 860px) { .filter-bar { grid-template-columns: 1.9fr repeat(3, 1fr); } }
+    .field-wrap { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+    .field-wrap label { font-size: 0.74rem; font-weight: 700; color: var(--sapContent_LabelColor); }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 0.65rem; color: var(--sapContent_SubtleText); pointer-events: none; }
+    .search-box input {
+      width: 100%; height: 36px; padding: 0 2.1rem 0 2.1rem;
+      border: 1px solid var(--sapField_BorderColor); border-radius: var(--sapRadius_Control);
+      background: var(--sapField_Background); color: var(--sapTextColor); font: inherit; font-size: 0.84rem;
+    }
+    .search-box input:hover, select:hover { border-color: var(--sapBrandColor); }
+    .search-box input:focus, select:focus {
+      outline: none; border-color: var(--sapBrandColor); box-shadow: 0 0 0 3px var(--sapBrandColor_FocusGlow);
+    }
+    .search-box input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+    .clear-search {
+      position: absolute; right: 0.35rem; border: 0; background: transparent; color: var(--sapContent_LabelColor);
+      cursor: pointer; width: 26px; height: 26px; border-radius: 6px; font-size: 1.05rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .clear-search:hover { background: var(--sapList_Hover_Background); color: var(--sapLinkColor); }
+    .clear-search[hidden] { display: none; }
+    select {
+      width: 100%; height: 36px; padding: 0 0.65rem;
+      border: 1px solid var(--sapField_BorderColor); border-radius: var(--sapRadius_Control);
+      background: var(--sapField_Background); color: var(--sapTextColor); font: inherit; font-size: 0.84rem; cursor: pointer;
+    }
+
+    .token-strip {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--sapBorderSubtle);
+    }
+    .token-strip[hidden] { display: none; }
+    .token-label { font-size: 0.72rem; font-weight: 700; color: var(--sapContent_SubtleText); }
+    .filter-token {
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      padding: 0.18rem 0.3rem 0.18rem 0.55rem; border-radius: var(--sapRadius_Token);
+      background: var(--sapBrandColor_Soft); border: 1px solid var(--sapBorderSubtle);
+      color: var(--sapLinkColor); font-size: 0.73rem; font-weight: 600;
+    }
+    .filter-token button {
+      border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 0.92rem;
+      width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .filter-token button:hover { background: var(--sapBrandColor); color: #fff; }
+
+    /* Toolbar & Segmented Button */
+    .toolbar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      flex-wrap: wrap; padding: 0.85rem 1.2rem; border-bottom: 1px solid var(--sapBorderSubtle);
+    }
+    .toolbar-standalone { background: var(--sapTile_Background); border-radius: var(--sapRadius_Card); box-shadow: var(--sapShadow_0); margin-bottom: 0.9rem; border-bottom: 0; }
+    .result-stats { font-size: 0.84rem; color: var(--sapContent_LabelColor); font-variant-numeric: tabular-nums; }
+    .result-stats strong { color: var(--sapTitleColor); }
+    .toolbar-controls { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .seg-group {
+      display: inline-flex; border: 1px solid var(--sapBorderColor); border-radius: var(--sapRadius_Control);
+      padding: 2px; background: var(--sapBackgroundColor); gap: 2px;
+    }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--sapContent_LabelColor); font: inherit; font-size: 0.75rem; font-weight: 600;
+      padding: 0.28rem 0.65rem; border-radius: 6px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .seg-btn:hover { color: var(--sapTextColor); }
+    .seg-btn.active { background: var(--sapBrandColor_Soft); color: var(--sapLinkColor); border-color: var(--sapBrandColor); }
+
+    .btn {
+      appearance: none; height: 32px; padding: 0 0.8rem; border-radius: var(--sapRadius_Control);
+      font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn-ghost { border: 1px solid var(--sapBorderColor); background: var(--sapTile_Background); color: var(--sapLinkColor); }
+    .btn-ghost:hover { background: var(--sapBrandColor_Soft); border-color: var(--sapBrandColor); }
+    .btn-transparent { border: 1px solid transparent; background: transparent; color: var(--sapLinkColor); }
+    .btn-transparent:hover { background: var(--sapBrandColor_Soft); }
+    .btn-emphasized { border: 1px solid var(--sapBrandColor); background: var(--sapBrandColor); color: #fff; }
+    .btn-emphasized:hover { background: var(--sapBrandColor_Hover); border-color: var(--sapBrandColor_Hover); }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.14rem 0.52rem;
+      border-radius: var(--sapRadius_Pill); font-size: 0.71rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.8; }
+
+    .cat-client { background: var(--cat-client-bg); color: var(--cat-client-fg); border-color: var(--cat-client-bd); }
+    .cat-auth   { background: var(--cat-auth-bg);   color: var(--cat-auth-fg);   border-color: var(--cat-auth-bd); }
+    .cat-route  { background: var(--cat-route-bg);  color: var(--cat-route-fg);  border-color: var(--cat-route-bd); }
+    .cat-srv    { background: var(--cat-srv-bg);    color: var(--cat-srv-fg);    border-color: var(--cat-srv-bd); }
+    .cat-net    { background: var(--cat-net-bg);    color: var(--cat-net-fg);    border-color: var(--cat-net-bd); }
+    .cat-batch  { background: var(--cat-batch-bg);  color: var(--cat-batch-fg);  border-color: var(--cat-batch-bd); }
+    .cat-ui5    { background: var(--cat-ui5-bg);    color: var(--cat-ui5-fg);    border-color: var(--cat-ui5-bd); }
+
+    .sev-crit { background: var(--sev-crit-bg); color: var(--sev-crit-fg); border-color: var(--sev-crit-bd); }
+    .sev-high { background: var(--sev-high-bg); color: var(--sev-high-fg); border-color: var(--sev-high-bd); }
+    .sev-med  { background: var(--sev-med-bg);  color: var(--sev-med-fg);  border-color: var(--sev-med-bd); }
+    .sev-low  { background: var(--sev-low-bg);  color: var(--sev-low-fg);  border-color: var(--sev-low-bd); }
+
+    .code-badge {
+      display: inline-block; padding: 0.16rem 0.5rem; border-radius: var(--sapRadius_Token);
+      background: var(--sapBrandColor_Soft); color: var(--sapLinkColor);
+      border: 1px solid var(--sapBorderSubtle); font-family: var(--sapFontMono);
+      font-weight: 800; font-size: 0.72rem; white-space: nowrap;
+    }
+    .ver-badge {
+      display: inline-block; padding: 0.12rem 0.42rem; border-radius: 5px;
+      background: var(--sapBackgroundColor); color: var(--sapContent_LabelColor);
+      border: 1px solid var(--sapBorderColor); font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+    }
+    .tcode-chip {
+      display: inline-block; padding: 0.14rem 0.46rem; margin: 0.1rem 0.22rem 0.1rem 0;
+      border-radius: var(--sapRadius_Token); background: var(--sapBackgroundColor);
+      border: 1px solid var(--sapBorderColor); font-family: var(--sapFontMono); font-size: 0.72rem; color: var(--sapTextColor);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #table-view-container .table-wrap { max-height: calc(100vh - 235px); min-height: 260px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.825rem; }
+    thead th {
+      position: sticky; top: 0; z-index: 5; background: var(--sapList_HeaderBackground);
+      color: var(--sapContent_LabelColor); text-align: left; padding: 0.68rem 0.82rem;
+      font-weight: 700; font-size: 0.74rem; white-space: nowrap; border-bottom: 1px solid var(--sapBorderColor); user-select: none;
+    }
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { background: var(--sapList_Hover_Background); color: var(--sapLinkColor); }
+    thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .sort-arrow { opacity: 0.45; font-size: 0.68rem; margin-left: 0.2rem; }
+    th[aria-sort] .sort-arrow { opacity: 1; color: var(--sapBrandColor); }
+    tbody tr { background: var(--sapList_Background); border-bottom: 1px solid var(--sapBorderSubtle); transition: background-color 0.12s ease; }
+    tbody tr:nth-child(even) { background: var(--sapList_AlternatingBackground); }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: var(--sapList_Hover_Background); }
+    tbody td { padding: 0.64rem 0.82rem; vertical-align: top; }
+    td.row-chevron { width: 26px; padding-left: 0.15rem; padding-right: 0.65rem; color: var(--sapContent_SubtleText); text-align: center; vertical-align: middle; font-size: 1rem; font-weight: 600; }
+    tbody tr.clickable:hover td.row-chevron { color: var(--sapBrandColor); }
+    .table-cell-sub { display: block; font-size: 0.73rem; color: var(--sapContent_LabelColor); margin-top: 0.15rem; }
+
+    /* Card Grid View */
+    .error-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0.9rem; }
+    .error-card {
+      appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer;
+      background: var(--sapTile_Background); border: 0; border-radius: var(--sapRadius_Card);
+      padding: 1.05rem 1.15rem; box-shadow: var(--sapShadow_0);
+      display: flex; flex-direction: column; gap: 0.55rem;
+      transition: box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .error-card:hover { box-shadow: var(--sapShadow_1); transform: translateY(-2px); }
+    .error-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; }
+    .error-card h4 { margin: 0; font-size: 0.92rem; color: var(--sapTitleColor); line-height: 1.32; }
+    .error-card p { margin: 0; font-size: 0.78rem; color: var(--sapContent_LabelColor); }
+    .error-card-foot { margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--sapBorderSubtle); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.74rem; color: var(--sapLinkColor); font-weight: 700; }
+
+    /* =====================================================================
+       Interactive Chrome/Edge DevTools Simulator (F12 Console / Network)
+       ===================================================================== */
+    .sim-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+    .sim-chip {
+      appearance: none; border: 1px solid var(--sapBorderColor); background: var(--sapTile_Background);
+      color: var(--sapTextColor); padding: 0.36rem 0.78rem; border-radius: var(--sapRadius_Pill);
+      font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .sim-chip:hover { border-color: var(--sapBrandColor); background: var(--sapBrandColor_Soft); color: var(--sapLinkColor); }
+    .sim-chip.active { background: var(--sapBrandColor); border-color: var(--sapBrandColor); color: #fff; }
+
+    .devtools-window {
+      border-radius: 12px; overflow: hidden; border: 1px solid #2d3748;
+      background: #1a202c; color: #e2e8f0; font-family: var(--sapFontMono); font-size: 0.78rem;
+      box-shadow: var(--sapShadow_0);
+    }
+    .devtools-topbar {
+      background: #232a36; border-bottom: 1px solid #353f52;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 0.75rem; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .devtools-tabs { display: flex; gap: 0.1rem; overflow-x: auto; }
+    .dt-tab {
+      appearance: none; border: 0; background: transparent; color: #9aa8bd;
+      padding: 0.58rem 0.75rem; font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+      border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .dt-tab:hover { color: #fff; }
+    .dt-tab.active { color: #63b3ed; border-bottom-color: #63b3ed; }
+    .dt-status-pill {
+      padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    }
+    .dt-status-pill.neg { background: rgba(245, 101, 101, 0.22); color: #fc8181; }
+    .dt-status-pill.crit { background: rgba(246, 173, 85, 0.24); color: #fbd38d; }
+    .devtools-body { padding: 0.95rem 1.05rem; min-height: 175px; max-height: 360px; overflow: auto; }
+    .dt-pre { margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.55; }
+    .dt-kv { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 0.3rem 0.75rem; padding: 0.22rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .dt-k { color: #90cdf4; font-weight: 700; }
+    .dt-v { color: #edf2f7; word-break: break-word; }
+    .dt-verdict {
+      background: #172a3a; border-top: 1px solid #2b4c6f; padding: 0.75rem 1.05rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      font-family: var(--sapFontFamily); font-size: 0.81rem; color: #dbeafe;
+    }
+
+    /* 8-Step Checklist */
+    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 0.8rem; }
+    .inspect-step {
+      background: var(--sapBackgroundColor); border: 1px solid var(--sapBorderSubtle);
+      border-radius: 12px; padding: 0.85rem 0.95rem; display: flex; gap: 0.75rem;
+    }
+    .step-circle {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--sapBrandColor_Soft); color: var(--sapLinkColor);
+      font-weight: 800; font-size: 0.76rem; display: flex; align-items: center; justify-content: center;
+    }
+    .inspect-step h4 { margin: 0 0 0.2rem; font-size: 0.86rem; color: var(--sapTitleColor); }
+    .inspect-step p { margin: 0; font-size: 0.78rem; color: var(--sapContent_LabelColor); }
+
+    /* Code Blocks with Copy */
+    .code-box {
+      position: relative; background: var(--sapCodeBg); color: var(--sapCodeFg);
+      border-radius: 10px; padding: 0.82rem 3.8rem 0.82rem 0.95rem;
+      font-family: var(--sapFontMono); font-size: 0.76rem; line-height: 1.5;
+      white-space: pre-wrap; word-break: break-word; overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute; top: 0.45rem; right: 0.45rem;
+      appearance: none; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: #e2e8f0; border-radius: 6px; padding: 0.22rem 0.52rem; font: inherit;
+      font-size: 0.69rem; font-weight: 700; cursor: pointer; font-family: var(--sapFontFamily);
+    }
+    .copy-btn:hover { background: var(--sapBrandColor); border-color: var(--sapBrandColor); color: #fff; }
+
+    /* T-Codes Grid */
+    .tcode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0.8rem; }
+    .tcode-card {
+      background: var(--sapTile_Background); border-radius: 14px; padding: 0.95rem 1.05rem;
+      box-shadow: var(--sapShadow_0); display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .tcode-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .tcode-card p { margin: 0; font-size: 0.8rem; color: var(--sapContent_LabelColor); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 900px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
+
+    .snippet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0.8rem; }
+    .snippet-card { background: var(--sapBackgroundColor); border: 1px solid var(--sapBorderSubtle); border-radius: 12px; padding: 0.85rem; }
+    .snippet-card h4 { margin: 0 0 0.45rem; font-size: 0.82rem; color: var(--sapTitleColor); }
+
+    /* Empty State */
+    .empty-state {
+      padding: 2.8rem 1.5rem; text-align: center; color: var(--sapContent_LabelColor);
+      background: var(--sapTile_Background); border-radius: var(--sapRadius_Card); box-shadow: var(--sapShadow_0);
+    }
+    .empty-state strong { color: var(--sapTitleColor); font-size: 1rem; }
+    .empty-state p { margin: 0.3rem 0 1rem; font-size: 0.85rem; }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(18, 23, 28, 0.58);
+      backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      width: min(100%, 760px); max-height: 90vh; overflow-y: auto;
+      background: var(--sapTile_Background); border-radius: 18px; box-shadow: var(--sapShadow_2);
+      display: flex; flex-direction: column;
+    }
+    .modal-head {
+      padding: 1.15rem 1.35rem 0.95rem; border-bottom: 1px solid var(--sapBorderSubtle);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+    }
+    .modal-head h2 { margin: 0.45rem 0 0; font-size: 1.12rem; color: var(--sapTitleColor); line-height: 1.3; }
+    .modal-close {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--sapContent_LabelColor);
+      width: 32px; height: 32px; border-radius: var(--sapRadius_Control); font-size: 1.25rem; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--sapList_Hover_Background); color: var(--sapLinkColor); }
+    .modal-body { padding: 1.1rem 1.35rem; display: flex; flex-direction: column; gap: 1rem; font-size: 0.85rem; }
+    .modal-section h3 {
+      margin: 0 0 0.45rem; font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--sapContent_LabelColor); display: flex; align-items: center; gap: 0.4rem;
+    }
+    .modal-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.28rem; }
+    .check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.65rem;
+      border-radius: 8px; background: var(--sapBackgroundColor); border: 1px solid var(--sapBorderSubtle);
+      cursor: pointer; font-size: 0.82rem;
+    }
+    .check-item input { margin-top: 0.2rem; accent-color: var(--sapBrandColor); cursor: pointer; }
+    .check-item.done { opacity: 0.65; text-decoration: line-through; }
+    .modal-foot {
+      padding: 0.85rem 1.35rem; border-top: 1px solid var(--sapBorderSubtle);
+      background: var(--sapList_HeaderBackground); display: flex; justify-content: flex-end; gap: 0.45rem; flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 150;
+      padding: 0.6rem 1.15rem; border-radius: 10px; background: #1d2d3e; color: #fff;
+      font-size: 0.82rem; font-weight: 600; box-shadow: var(--sapShadow_2); pointer-events: none;
+    }
+    :root[data-theme="dark"] .toast { background: #354a5f; }
+    .toast[hidden] { display: none; }
+
+    .site-footer {
+      max-width: var(--max-w); margin: 0.5rem auto 2rem; padding: 0 1.25rem;
+      font-size: 0.75rem; color: var(--sapContent_SubtleText);
+      display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+
+    @media print {
+      .shell-header, .tab-bar, .filter-card, .toolbar-controls, .copy-btn, .row-chevron { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      body { background: #fff; color: #000; }
+      .card, .tcode-card, .kpi-tile { box-shadow: none; border: 1px solid #d5dadd; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="shell-header">
+    <div class="shell-inner">
+      <div class="brand">
+        <a class="back-link" href="/sap/" target="_top" title="Back to the SAP page" aria-label="Back to the SAP page">&larr; SAP</a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="sap-logo" aria-hidden="true">OData</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>OData Errors &amp; Resolution Guide</h1>
+          <span class="brand-env">V2 &bull; V4 &bull; Gateway &bull; RAP &bull; CAP &bull; UI5 &bull; DevTools</span>
+        </div>
+      </div>
+      <div class="shell-actions">
+        <button id="shell-search-btn" class="shell-btn shell-icon-only" type="button" title="Search errors (/)" aria-label="Search errors">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button id="export-csv-btn" class="shell-btn shell-btn-outlined" type="button" title="Export filtered errors to CSV">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="btn-label-sm" id="export-csv-label">Export CSV</span>
+        </button>
+        <button id="theme-btn" class="shell-btn shell-icon-only" type="button" aria-label="Toggle light/dark theme">
+          <svg id="theme-icon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <span class="shell-avatar" aria-hidden="true">OD</span>
+      </div>
+    </div>
+
+    <nav class="tab-bar" aria-label="Sections">
+      <div class="tab-bar-inner">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+            Overview
+          </button>
+          <button class="tab-btn" role="tab" id="tab-catalog" aria-selected="false" aria-controls="panel-catalog" data-tab="catalog">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Error Catalog <span class="tab-count" id="tab-err-count">44</span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-devtools" aria-selected="false" aria-controls="panel-devtools" data-tab="devtools">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            Frontend &rarr; Inspect (F12) <span class="tab-count">Console / Network</span>
+          </button>
+          <button class="tab-btn" role="tab" id="tab-backend" aria-selected="false" aria-controls="panel-backend" data-tab="backend">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect><line x1="6" y1="6.5" x2="6.01" y2="6.5"></line><line x1="6" y1="17.5" x2="6.01" y2="17.5"></line></svg>
+            Backend T-Codes &amp; V2/V4 <span class="tab-count" id="tab-tc-count">18</span>
+          </button>
+        </div>
+        <div class="tab-hint">Quick search <span class="kbd">/</span> &bull; Arrow keys switch tabs</div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="page-intro">
+        <div>
+          <h2>OData Troubleshooting Command Center</h2>
+          <p>Every major OData V2/V4 error — HTTP 4xx/5xx, CORS, $batch, CSRF, RAP Draft, CAP &amp; UI5 — with Frontend F12 Console/Network &amp; SAP backend resolution steps</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>5-Step Fast Triage Decision Flow</h3>
+            <p>Start in Browser DevTools (F12 → Console &amp; Network) and jump straight to the matching error category</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="triage-grid">
+            <button type="button" class="triage-step" data-triage-cat="Network & CORS">
+              <span class="triage-num">STEP 1</span>
+              <span class="triage-title">No Status / CORS / SSL?</span>
+              <span class="triage-desc">Console shows CORS policy, Mixed Content, ERR_CERT_*, Status 0, or (canceled).</span>
+              <span class="triage-jump">Open Network &amp; CORS &rsaquo;</span>
+            </button>
+            <button type="button" class="triage-step" data-triage-cat="Auth & Security">
+              <span class="triage-num">STEP 2</span>
+              <span class="triage-title">401 / 403 Auth or CSRF?</span>
+              <span class="triage-desc">Check Response Header <code>x-csrf-token: Required</code>, cookie expiry, or run SU53.</span>
+              <span class="triage-jump">Open Auth &amp; Security &rsaquo;</span>
+            </button>
+            <button type="button" class="triage-step" data-triage-cat="Routing & Service">
+              <span class="triage-num">STEP 3</span>
+              <span class="triage-title">404 / 405 Wrong URL/Verb?</span>
+              <span class="triage-desc">Verify SICF, /IWFND/MAINT_SERVICE, V4 Admin, EntitySet spelling &amp; HTTP method.</span>
+              <span class="triage-jump">Open Routing &amp; Service &rsaquo;</span>
+            </button>
+            <button type="button" class="triage-step" data-triage-cat="Client & Payload">
+              <span class="triage-num">STEP 4</span>
+              <span class="triage-title">400 / 412 / 415 / 422?</span>
+              <span class="triage-desc">Compare Request URL &amp; JSON payload against /$metadata, ETag, and Content-Type.</span>
+              <span class="triage-jump">Open Client &amp; Payload &rsaquo;</span>
+            </button>
+            <button type="button" class="triage-step" data-triage-cat="Server & Backend">
+              <span class="triage-num">STEP 5</span>
+              <span class="triage-title">500 / 501 / 502 / 503 / 504?</span>
+              <span class="triage-desc">Copy transactionid &amp; open /IWFND/ERROR_LOG, ST22, SM59, SMICM, or ST05.</span>
+              <span class="triage-jump">Open Server &amp; Backend &rsaquo;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-split">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Errors by Category</h3>
+              <p>Click any bar to filter the Error Catalog</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="cat-chart" class="bar-chart-list"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Errors by Severity</h3>
+              <p>Quickly focus on Critical / High production blockers</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="sev-chart" class="bar-chart-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ERROR CATALOG -->
+    <section id="panel-catalog" class="tab-panel" role="tabpanel" aria-labelledby="tab-catalog" hidden>
+      <div class="page-intro">
+        <div>
+          <h2>Complete OData Error Catalog</h2>
+          <p>Click any error to open its interactive checklist covering Browser Console, Network tab, Root Causes, Resolution &amp; SAP T-Codes</p>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-bar">
+          <div class="field-wrap">
+            <label for="search-input">Search</label>
+            <div class="search-box">
+              <svg class="ico ico-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="search-input" type="search" placeholder="Search 403, CSRF, CORS, $batch, ST22, SU53, ETag, CAP..." autocomplete="off" />
+              <button id="clear-search-btn" class="clear-search" type="button" aria-label="Clear search" hidden>&times;</button>
+            </div>
+          </div>
+          <div class="field-wrap">
+            <label for="filter-cat">Category</label>
+            <select id="filter-cat"><option value="">All Categories</option></select>
+          </div>
+          <div class="field-wrap">
+            <label for="filter-sev">Severity</label>
+            <select id="filter-sev"><option value="">All Severities</option></select>
+          </div>
+          <div class="field-wrap">
+            <label for="filter-ver">OData Version</label>
+            <select id="filter-ver">
+              <option value="">All Versions (V2 / V4)</option>
+              <option value="V2">OData V2 (incl. Both)</option>
+              <option value="V4">OData V4 (incl. Both)</option>
+            </select>
+          </div>
+        </div>
+        <div id="token-strip" class="token-strip" hidden></div>
+      </div>
+
+      <div id="table-view-container" class="card">
+        <div class="toolbar-row">
+          <div id="result-stats" class="result-stats" aria-live="polite"></div>
+          <div class="toolbar-controls">
+            <button id="reset-filters-btn" class="btn btn-transparent" type="button">Reset Filters</button>
+            <div class="seg-group" role="group" aria-label="View mode">
+              <button type="button" class="seg-btn active" data-view="table">Table</button>
+              <button type="button" class="seg-btn" data-view="cards">Cards</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="error-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="code">Status / Code <span class="sort-arrow">&#8597;</span></th>
+                <th class="sortable" data-sort="title">Error &amp; Symptom <span class="sort-arrow">&#8597;</span></th>
+                <th class="sortable" data-sort="category">Category <span class="sort-arrow">&#8597;</span></th>
+                <th class="sortable" data-sort="severity">Severity <span class="sort-arrow">&#8597;</span></th>
+                <th class="sortable" data-sort="version">Version <span class="sort-arrow">&#8597;</span></th>
+                <th>Key T-Codes / Tools</th>
+                <th style="width:26px;" aria-label="Details"></th>
+              </tr>
+            </thead>
+            <tbody id="error-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="cards-toolbar" class="toolbar-row toolbar-standalone" hidden>
+        <div id="result-stats-cards" class="result-stats"></div>
+        <div class="toolbar-controls">
+          <button id="reset-filters-btn-2" class="btn btn-transparent" type="button">Reset Filters</button>
+          <div class="seg-group" role="group" aria-label="View mode">
+            <button type="button" class="seg-btn" data-view="table">Table</button>
+            <button type="button" class="seg-btn active" data-view="cards">Cards</button>
+          </div>
+        </div>
+      </div>
+      <div id="cards-view-container" class="error-card-grid" hidden></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <strong>No matching OData errors found</strong>
+        <p>Try broadening your search keyword or clearing an active filter.</p>
+        <button type="button" class="btn btn-emphasized" onclick="resetFilters()">Clear All Filters</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: FRONTEND -> INSPECT (F12 CONSOLE / NETWORK) -->
+    <section id="panel-devtools" class="tab-panel" role="tabpanel" aria-labelledby="tab-devtools" hidden>
+      <div class="page-intro">
+        <div>
+          <h2>Frontend &rarr; Inspect (F12) Debugging Guide</h2>
+          <p>Step-by-step Chrome / Edge DevTools workflow for isolating any OData bug inside Console &amp; Network tabs</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Interactive DevTools Simulator (Console &amp; Network)</h3>
+            <p>Select a real OData error scenario and switch across Console, Headers, Payload, Response, Timing &amp; Initiator</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="sim-chips" class="sim-chips"></div>
+          <div class="devtools-window">
+            <div class="devtools-topbar">
+              <div class="devtools-tabs" role="tablist" aria-label="DevTools panel">
+                <button type="button" class="dt-tab active" data-dt="console">Console</button>
+                <button type="button" class="dt-tab" data-dt="headers">Network &rsaquo; Headers</button>
+                <button type="button" class="dt-tab" data-dt="payload">Network &rsaquo; Payload</button>
+                <button type="button" class="dt-tab" data-dt="response">Network &rsaquo; Response</button>
+                <button type="button" class="dt-tab" data-dt="timing">Timing / Initiator</button>
+              </div>
+              <span id="dt-status-pill" class="dt-status-pill neg">403 Forbidden</span>
+            </div>
+            <div id="devtools-body" class="devtools-body"></div>
+            <div class="dt-verdict">
+              <span id="dt-verdict-text"></span>
+              <button type="button" class="btn btn-emphasized" id="dt-open-full-btn">Open Full Resolution &rsaquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>8-Step Frontend &rarr; Inspect &rarr; Console / Network Checklist</h3>
+            <p>Follow this exact sequence every time an Fiori / UI5 app fails to load or save data</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="step-grid">
+            <div class="inspect-step"><span class="step-circle">1</span><div><h4>Open Inspect (F12)</h4><p>Right-click page &rarr; <strong>Inspect</strong> (or <code>F12</code> / <code>Ctrl+Shift+I</code> / <code>Cmd+Opt+I</code>).</p></div></div>
+            <div class="inspect-step"><span class="step-circle">2</span><div><h4>Check Console First</h4><p>Filter by <strong>Errors</strong>. Look immediately for red <code>CORS</code>, <code>Mixed Content</code>, <code>ERR_CERT_*</code>, JS <code>TypeError</code>, or <code>Metadata load failed</code>.</p></div></div>
+            <div class="inspect-step"><span class="step-circle">3</span><div><h4>Prep Network Tab</h4><p>Switch to <strong>Network</strong> &rarr; check <strong>Preserve log</strong> &amp; <strong>Disable cache</strong> &rarr; click <strong>Fetch/XHR</strong> &rarr; filter by <code>$metadata</code>, <code>$batch</code>, or <code>odata</code>.</p></div></div>
+            <div class="inspect-step"><span class="step-circle">4</span><div><h4>Reproduce &amp; Spot Red Rows</h4><p>Trigger the failing action again. Inspect red status codes (<code>4xx</code>/<code>5xx</code>/<code>CORS</code>) <strong>and</strong> green <code>200</code> on <code>$batch</code>!</p></div></div>
+            <div class="inspect-step"><span class="step-circle">5</span><div><h4>Inspect Headers Tab</h4><p>Verify Request URL, Method, <code>Content-Type</code>, <code>X-CSRF-Token</code>, <code>If-Match</code>, <code>Cookie</code>, and Response Header <code>x-csrf-token: Required</code> or <code>sap-message</code>.</p></div></div>
+            <div class="inspect-step"><span class="step-circle">6</span><div><h4>Inspect Payload Tab</h4><p>Check query params (<code>$filter</code>, <code>$expand</code>) and POST/PATCH JSON types against <code>/$metadata</code> (remember V2 decimals are strings!).</p></div></div>
+            <div class="inspect-step"><span class="step-circle">7</span><div><h4>Inspect Preview / Response</h4><p>Read <code>error.message</code>, <code>innererror.errordetails[]</code> (V2), <code>error.details[]</code> (V4), and copy <code>transactionid</code>. On <code>$batch</code>, press <code>Ctrl+F</code> for <code>HTTP/1.1 4</code> or <code>5</code>.</p></div></div>
+            <div class="inspect-step"><span class="step-circle">8</span><div><h4>Timing, Initiator &amp; cURL</h4><p>Use <strong>Timing</strong> to diagnose 408/504 slow TTFB, <strong>Initiator</strong> to jump to the calling JS line, and right-click &rarr; <strong>Copy as cURL</strong> to share with backend.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Handy DevTools Console Snippets</h3>
+            <p>Copy &amp; paste straight into the Browser Console (replace <code>ZSRV</code> with your service name)</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="snippet-grid" class="snippet-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BACKEND T-CODES & V2/V4 FORMAT -->
+    <section id="panel-backend" class="tab-panel" role="tabpanel" aria-labelledby="tab-backend" hidden>
+      <div class="page-intro">
+        <div>
+          <h2>SAP Backend T-Codes, Cache Cleanup &amp; V2 vs V4 Error Format</h2>
+          <p>Handover reference from Frontend DevTools findings to SAP Gateway, S/4HANA, RAP &amp; Security tools</p>
+        </div>
+      </div>
+
+      <div class="compare-grid" style="margin-bottom:1.15rem;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div><h3>OData V2 Error Response Format</h3><p>Check <code>error.innererror.errordetails[]</code> &amp; <code>sap-message</code></p></div>
+          </div>
+          <div class="card-body">
+            <div class="code-box"><button type="button" class="copy-btn" data-copy-target="v2-json">Copy</button><span id="v2-json">{
+  "error": {
+    "code": "ZMSG/012",
+    "message": { "lang": "en", "value": "Validation failed" },
+    "innererror": {
+      "transactionid": "4F9A1C2B8810...",
+      "timestamp": "20270101035400.1200000",
+      "errordetails": [
+        { "code": "ZMSG/012", "message": "Invalid amount", "severity": "error", "propertyref": "NetValue" }
+      ]
+    }
+  }
+}</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div><h3>OData V4 Error Response Format</h3><p>Check <code>error.details[]</code>, <code>target</code> &amp; <code>sap-messages</code></p></div>
+          </div>
+          <div class="card-body">
+            <div class="code-box"><button type="button" class="copy-btn" data-copy-target="v4-json">Copy</button><span id="v4-json">{
+  "error": {
+    "code": "ZMSG/012",
+    "message": "Validation failed",
+    "target": "NetValue",
+    "@Common.numericSeverity": 4,
+    "details": [
+      { "code": "ZMSG/012", "message": "Invalid amount", "target": "NetValue", "@Common.numericSeverity": 4 }
+    ],
+    "innererror": { "transactionid": "4F9A1C2B8810..." }
+  }
+}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcode-grid" id="tcode-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Covers OData V2 &amp; V4, SAP Gateway, S/4HANA RAP, CAP, UI5, CORS, CSRF, $batch &amp; Browser DevTools</span>
+    <span>Independent reference by SAP Community Insights, not affiliated with SAP SE. SAP, Fiori and S/4HANA are trademarks of SAP SE.</span>
+  </footer>
+
+  <!-- Detail Dialog -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="modal-badges" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;"></div>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close details">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const DATA = {"errors": [{"id": 1, "code": "HTTP 400", "title": "Malformed Query Option ($filter / $orderby / $expand / $select)", "category": "Client & Payload", "version": "Both", "severity": "High", "symptom": "List Report or GET call fails immediately when applying filters, sorting, or navigation expand.", "consoleLog": "GET https://host/sap/opu/odata/sap/ZORDER_SRV/Orders?$filter=OrderId eq 123 400 (Bad Request)\nLog: Invalid URI syntax or unknown property name in query option.", "networkSteps": ["Filter Network by Fetch/XHR and click the red 400 request.", "Headers tab: Inspect full Request URL — check single quotes around Edm.String, datetime'...' (V2) vs bare ISO date (V4), and GUID literal syntax.", "Payload / Query String tab: Verify every $filter, $select, $expand, and $orderby property matches $metadata exactly (case-sensitive).", "Response / Preview tab: Read error.message.value (V2) or error.message (V4) and error.details[] for the exact offending token."], "rootCauses": ["Missing single quotes on string filter or wrong date/GUID literal format (V2 vs V4 mismatch).", "Property name typo or wrong capitalization in $filter / $select / $expand.", "Unencoded special characters (&, +, #, %, spaces) in filter values.", "Unsupported operator on the backend (e.g., contains() used on V2 instead of substringof())."], "resolution": ["Frontend: Use encodeURIComponent() for dynamic values or let UI5 sap.ui.model.Filter handle encoding automatically.", "Frontend: Match OData syntax to version — V2 uses substringof('x',Name) and datetime'2026-01-01T00:00:00'; V4 uses contains(Name,'x') and 2026-01-01.", "Frontend: Open /$metadata in a new tab and verify exact property/navigation names and Edm types.", "Backend: Check /IWFND/ERROR_LOG or /IWBEP/ERROR_LOG for the exact URI parser exception and verify filter conversion in DPC_EXT / RAP behavior."], "tcodes": ["/IWFND/ERROR_LOG", "/IWBEP/ERROR_LOG", "SEGW", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZORDER_SRV/Orders?$filter=Customer eq '100045'&$select=OrderId,NetAmount"}, {"id": 2, "code": "HTTP 400", "title": "Edm Data Type / Conversion / Precision Mismatch", "category": "Client & Payload", "version": "Both", "severity": "High", "symptom": "CREATE/UPDATE fails when sending numeric, decimal, date, time, boolean, or oversized string fields.", "consoleLog": "POST .../SalesOrders 400 (Bad Request)\nDeserialization failed: Value '1234.567' exceeds scale or property 'NetValue' expects Edm.String (V2 decimal).", "networkSteps": ["Open the failing POST/PUT/PATCH request in F12 → Network.", "Payload tab: Compare every JSON field type against $metadata (e.g., in OData V2, Edm.Decimal & Edm.Int64 are sent as strings!).", "Check string MaxLength, numeric Precision/Scale, and Date format (/Date(ms)/ vs ISO-8601).", "Response tab: Inspect innererror.errordetails or error.details for the exact property name."], "rootCauses": ["Sending JSON number instead of string for Edm.Decimal / Edm.Int64 in OData V2.", "Sending formatted locale string ('1,250.50' or '31.12.2026') instead of raw canonical value ('1250.50' / '2026-12-31').", "Value exceeds MaxLength or decimal Scale defined in CDS / SEGW.", "Sending null to a non-nullable (Nullable='false') property."], "resolution": ["Frontend: Inspect /$metadata for each field's Type, MaxLength, Precision, Scale, and Nullable attributes.", "Frontend: Serialize OData V2 Edm.Decimal as string ('100.50'), V2 dates as ISO/Date object via UI5 model, and avoid UI-formatted strings in payloads.", "Frontend: Add client-side constraints (maxLength, numeric formatter) before submitting.", "Backend: Widen domain/CDS field length or add input conversion / ALPHA handling in DPC_EXT or RAP validation."], "tcodes": ["/IWFND/ERROR_LOG", "/IWBEP/ERROR_LOG", "SE11", "SEGW", "F12 DevTools"], "sampleRequest": "POST /sap/opu/odata/sap/ZORDER_SRV/Orders\nContent-Type: application/json\n\n{ \"OrderId\": \"50001\", \"NetValue\": \"1250.50\", \"Currency\": \"EUR\" }"}, {"id": 3, "code": "HTTP 400", "title": "Invalid Key Predicate or Missing Mandatory Key Field", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "Single-entity GET/PATCH/DELETE fails with 'Key parameter missing' or 'Syntax error in key predicate'.", "consoleLog": "GET .../Items(OrderId='1001') 400 (Bad Request)\nThe number of key predicates does not match the entity type 'Item'.", "networkSteps": ["Network → Headers: Inspect the exact entity path inside parentheses (...).", "Compare the key count and key names against <Key><PropertyRef .../><\/Key> in /$metadata.", "Check for trailing spaces, unquoted string keys, or draft flag IsActiveEntity in RAP."], "rootCauses": ["Composite key entity called with only one key field.", "RAP Draft-enabled entity missing IsActiveEntity=true/false in key predicate.", "String key missing quotes or numeric/GUID key wrongly quoted."], "resolution": ["Frontend: Always build entity URLs using model.createKey('/EntitySet', { ... }) (V2) or binding context getPath() rather than manual string concatenation.", "Frontend: Include all key properties (including IsActiveEntity for RAP drafts).", "Backend: Verify CDS key fields and EntityType keys in Service Builder / Service Binding."], "tcodes": ["/IWFND/ERROR_LOG", "SEGW", "ADT", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata4/sap/zui_so/srvd/sap/zui_so/0001/SalesOrder(SalesOrder='5001',IsActiveEntity=true)"}, {"id": 4, "code": "HTTP 400", "title": "Invalid sap-client / Missing Client Parameter / Duplicate Key", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "Calls hit the wrong SAP client, return empty data, or fail on create with duplicate key error.", "consoleLog": "POST .../Vendors 400 (Bad Request)\nLogon client invalid or entity with key 'V100' already exists.", "networkSteps": ["Network → Headers: Check Request URL query string for ?sap-client=XXX and Cookie headers for sap-usercontext.", "Check Response body for exact DB/business message regarding client or duplicate key."], "rootCauses": ["Wrong or missing sap-client parameter in URL or destination config.", "Multiple browser tabs switching clients causing stale sap-usercontext cookie.", "Submitting CREATE twice (missing busy indicator / button disable) causing duplicate key."], "resolution": ["Frontend: Add sap-client explicitly in dev proxy (ui5.yaml) or BTP Destination properties.", "Frontend: Disable submit button / set view busy during POST to prevent double-submission.", "Backend: Check number range (SNRO) or duplicate-check logic in CREATE_ENTITY / RAP early numbering."], "tcodes": ["SCC4", "SNRO", "SM59", "/IWFND/ERROR_LOG"], "sampleRequest": "GET /sap/opu/odata/sap/ZSRV/EntitySet?sap-client=100&$top=20"}, {"id": 5, "code": "HTTP 406", "title": "Not Acceptable (Unsupported Accept Header)", "category": "Client & Payload", "version": "Both", "severity": "Low", "symptom": "Server refuses to generate response in the requested format (XML vs JSON vs binary stream).", "consoleLog": "GET .../Attachments('1')/$value 406 (Not Acceptable)\nMedia resource does not support requested Accept header.", "networkSteps": ["Network → Headers → Request Headers: Look closely at the Accept header.", "Compare against supported media type (e.g., application/json, application/atom+xml, application/pdf, */*)."], "rootCauses": ["Hardcoded Accept: application/json sent to a /$value binary stream or metadata XML endpoint.", "OData V4 client sending unsupported odata.metadata parameter or custom MIME type."], "resolution": ["Frontend: Use Accept: */* or the exact file MIME type for /$value downloads, and application/xml for /$metadata.", "Frontend: Match $format=json or Accept: application/json only on data endpoints.", "Backend: Ensure correct MIME type is set via SET_HEADER in GET_STREAM."], "tcodes": ["/IWFND/ERROR_LOG", "SEGW", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZDOC_SRV/DocSet('DOC1')/$value\nAccept: */*"}, {"id": 6, "code": "HTTP 408", "title": "Request Timeout (Client / Proxy Stopped Waiting)", "category": "Client & Payload", "version": "Both", "severity": "High", "symptom": "Request spins for 30–120 seconds then aborts with 408 before backend finishes.", "consoleLog": "GET .../BigTable 408 (Request Timeout)\nThe server timed out waiting for the request.", "networkSteps": ["Network → Timing tab: Check 'Waiting for server response (TTFB)' — long flat bar indicates slow query/backend.", "Check Request URL for missing $top, missing $filter, or broad $expand."], "rootCauses": ["Unbounded GET without $top or selective $filter pulling millions of rows.", "Expensive unindexed SELECT or loop-in-loop processing in backend.", "Slow corporate network / large upload stalling before reaching server."], "resolution": ["Frontend: Always pass $top, $select (only needed fields), and mandatory filters; enable server-side paging.", "Backend: Check ST05 SQL trace and SAT ABAP trace; optimize CDS joins and add secondary DB indexes.", "Basis: Verify ICM timeout settings (icm/server_port_*, icm/keep_alive_timeout) in SMICM."], "tcodes": ["ST05", "SAT", "SMICM", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZBIG_SRV/Items?$top=50&$skip=0&$select=Id,Status,Amount"}, {"id": 7, "code": "HTTP 409", "title": "Conflict (Duplicate Record / Lock / State Conflict)", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "CREATE, UPDATE, or Action fails because the record already exists, is locked, or is in an invalid status.", "consoleLog": "POST .../Approvals 409 (Conflict)\nObject is currently locked by user JSMITH or already approved.", "networkSteps": ["Network → Response/Preview: Read the exact business error message and target property.", "Check whether the client sent two concurrent requests in the Network waterfall."], "rootCauses": ["Enqueue lock held by another user/session (SM12).", "Unique constraint violation in DB / CAP / RAP.", "State transition conflict (e.g., trying to delete an already-posted document)."], "resolution": ["Frontend: Display the backend message clearly via MessagePopover / MessageBox and offer a Refresh action.", "Frontend: Disable action buttons once submitted; refresh entity binding before retry.", "Backend: Check active locks in SM12 and validate state transitions cleanly in RAP/CAP."], "tcodes": ["SM12", "/IWFND/ERROR_LOG", "SE16N"], "sampleRequest": "POST /sap/opu/odata4/sap/zpo/0001/PurchaseOrder('4500001')/approve"}, {"id": 8, "code": "HTTP 410", "title": "Gone (Decommissioned Service Version / Expired Delta Token)", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "Previously working URL or delta-sync call permanently fails with 410 Gone.", "consoleLog": "GET .../Orders?!deltatoken=ABC 410 (Gone)\nDelta token has expired. Perform a full reload.", "networkSteps": ["Network → Headers: Check for !deltatoken or $deltatoken in the query string, or old service version (e.g., /0001/).", "Response tab: Check for instruction to execute a full baseline GET."], "rootCauses": ["Delta token aged out past retention window.", "Service version retired during S/4HANA upgrade or API deprecation."], "resolution": ["Frontend / Integration: Catch HTTP 410, discard stored delta token, and trigger a clean full GET to obtain a fresh delta token.", "Admin: Migrate client URL to the active replacement API version in SAP Business Accelerator Hub."], "tcodes": ["/IWFND/MAINT_SERVICE", "/IWFND/V4_ADMIN", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZSYNC_SRV/Orders  (restart without !deltatoken)"}, {"id": 9, "code": "HTTP 412", "title": "Precondition Failed (ETag / Optimistic Concurrency Mismatch)", "category": "Client & Payload", "version": "Both", "severity": "High", "symptom": "Saving edits fails when another user/process modified the record since it was loaded.", "consoleLog": "PATCH .../Orders('5001') 412 (Precondition Failed)\nETag mismatch — record has been modified by another user.", "networkSteps": ["Network → Request Headers: Inspect the If-Match header value (e.g., W/\"datetimeoffset'...'\").", "Compare against the latest ETag response header returned by a fresh GET on the same entity.", "Check if UI5 cached an older model context before another user/background job updated the record."], "rootCauses": ["Concurrent modification by another user or workflow job.", "Backend updated a timestamp/last-changed field during a previous action without refreshing the frontend model.", "Stale ETag hardcoded in Postman/script or cached locally."], "resolution": ["Frontend: On 412, prompt user 'Data was changed by another user — Refresh & reapply changes' and call model.refresh() / binding.refresh().", "Frontend: Never hardcode If-Match; read the ETag from the latest GET response (or use UI5 automatic ETag handling).", "Backend: Ensure RAP `etag master LastChangedAt` / Gateway `ETag` uses a reliable monotonic timestamp/hash (not mutable formatting)."], "tcodes": ["/IWFND/ERROR_LOG", "SEGW", "ADT", "F12 DevTools"], "sampleRequest": "PATCH /sap/opu/odata4/sap/zso/0001/Order('5001')\nIf-Match: W/\"datetimeoffset'2026-12-23T10:15:30Z'\""}, {"id": 10, "code": "HTTP 413", "title": "Payload Too Large (Oversized Body / File Upload)", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "Uploading a large PDF/Excel or sending a massive $batch fails before reaching application code.", "consoleLog": "POST .../Attachments 413 (Payload Too Large)\nRequest entity exceeds maximum allowed size.", "networkSteps": ["Network → Headers: Check Request Header `Content-Length` (bytes).", "Check Response Server header (nginx, SAP Web Dispatcher, ICM, AppRouter) to see WHICH layer rejected it."], "rootCauses": ["Uploaded file exceeds icm/HTTP/max_request_size_KB or Web Dispatcher/nginx limit.", "Huge base64-encoded file embedded inside a JSON body instead of streaming /$value.", "Hundreds of changes bundled into one single $batch request."], "resolution": ["Frontend: Validate file size before upload; stream binary files using /$value instead of base64 JSON; split large $batch calls into chunks.", "Basis / Infra: Raise `icm/HTTP/max_request_size_KB` (RZ10/SMICM), BTP AppRouter/Web Dispatcher, or proxy body limit (e.g., nginx `client_max_body_size`)."], "tcodes": ["SMICM", "RZ10", "F12 DevTools"], "sampleRequest": "POST /sap/opu/odata/sap/ZDOC_SRV/FileSet  (prefer binary stream over base64 JSON)"}, {"id": 11, "code": "HTTP 415", "title": "Unsupported Media Type (Missing or Wrong Content-Type)", "category": "Client & Payload", "version": "Both", "severity": "High", "symptom": "POST/PUT/PATCH or $batch rejected immediately because Content-Type header doesn't match payload.", "consoleLog": "POST .../$batch 415 (Unsupported Media Type)\nContent-Type 'text/plain' is not supported for this resource.", "networkSteps": ["Network → Request Headers: Verify `Content-Type` header carefully.", "For JSON: must be `application/json`. For $batch: must be `multipart/mixed; boundary=batch_...` matching the body boundary.", "For media upload: must match actual MIME type + `Slug` header if required."], "rootCauses": ["Missing Content-Type header (browser/fetch defaults to text/plain).", "Boundary string mismatch in multipart/mixed $batch header vs body.", "Sending XML Atom payload with application/json header (or vice versa)."], "resolution": ["Frontend: Explicitly set `Content-Type: application/json` for JSON requests and let UI5 ODataModel construct `$batch` headers automatically.", "Postman / cURL: Select raw → JSON (not Text) and remove conflicting manual Content-Type overrides.", "Backend: Verify media type handling in Gateway / CAP handler."], "tcodes": ["/IWFND/ERROR_LOG", "F12 DevTools"], "sampleRequest": "POST /sap/opu/odata/sap/ZSRV/$batch\nContent-Type: multipart/mixed; boundary=batch_123"}, {"id": 12, "code": "HTTP 422", "title": "Unprocessable Entity (Business Validation Error)", "category": "Client & Payload", "version": "V4", "severity": "Medium", "symptom": "Payload syntax is valid JSON, yet save/action fails due to business rules (RAP / CAP / custom validation).", "consoleLog": "POST .../Travel 422 (Unprocessable Entity)\nValidation failed: EndDate must be after BeginDate.", "networkSteps": ["Network → Preview / Response tab: Inspect `error.details[]` — each entry contains `code`, `message`, `target` (field name), and `severity`.", "Check `sap-messages` header if warning/info messages accompany the error."], "rootCauses": ["RAP Validation populates `FAILED` and `REPORTED` structures.", "CAP `req.error(422, 'msg', 'target')` or custom backend rule triggered.", "Mandatory business field blank, invalid date range, or exceeded budget/credit limit."], "resolution": ["Frontend: Bind `error.details[].target` to UI5 MessageManager / MessagePopover so users see inline red field highlights.", "Frontend: Validate obvious rules (date range, required fields) client-side before calling submit.", "Backend: Ensure clear user-friendly message text, accurate `target` property, and correct HTTP status / message severity."], "tcodes": ["/IWFND/ERROR_LOG", "SE91", "ADT", "F12 DevTools"], "sampleRequest": "Response JSON:\n{ \"error\": { \"code\": \"ZMSG/012\", \"message\": \"End date before start date\", \"target\": \"EndDate\" } }"}, {"id": 13, "code": "HTTP 428", "title": "Precondition Required (Missing If-Match Header)", "category": "Client & Payload", "version": "V4", "severity": "Medium", "symptom": "PATCH/PUT/DELETE rejected because ETag concurrency check is enforced and header was omitted.", "consoleLog": "PATCH .../Orders('5001') 428 (Precondition Required)\nHeader 'If-Match' is required for modifying this entity.", "networkSteps": ["Network → Request Headers: Confirm `If-Match` is missing.", "Check the prior GET response headers for the `ETag` value to include."], "rootCauses": ["Custom `fetch()` / Axios / Postman update omitted `If-Match` on an ETag-enabled RAP/V4 entity.", "API client stripped ETag response header before constructing update."], "resolution": ["Frontend: Read the `ETag` from GET response and send `If-Match: <etag>` (never blindly use `*` in production unless explicitly intended).", "UI5: Use standard ODataModel V2/V4 update APIs which attach `If-Match` automatically.", "CORS: If calling cross-origin, ensure `Access-Control-Expose-Headers: ETag` is configured so JS can read ETag."], "tcodes": ["ADT", "/IWFND/V4_ADMIN", "F12 DevTools"], "sampleRequest": "PATCH /sap/opu/odata4/sap/zso/0001/Order('5001')\nIf-Match: W/\"...\""}, {"id": 14, "code": "HTTP 429", "title": "Too Many Requests (Rate Limiting / Throttling)", "category": "Client & Payload", "version": "Both", "severity": "Medium", "symptom": "Burst of rapid requests starts failing after a threshold, often during loops or auto-refresh.", "consoleLog": "GET .../Items 429 (Too Many Requests)\nRetry-After: 30 — rate limit exceeded.", "networkSteps": ["Network → Waterfall: Look for sudden burst of parallel XHR requests firing simultaneously.", "Response Headers: Look for `Retry-After`, `X-RateLimit-Remaining`, or API Management quota headers."], "rootCauses": ["Frontend firing N individual GETs in a loop instead of `$batch` or `$expand`.", "Infinite `onDataReceived` / `refresh()` loop in UI5 controller.", "SAP API Management / BTP / WAF rate limit reached."], "resolution": ["Frontend: Debounce search inputs (300–400ms), batch requests with `$batch`, use `$expand`, and fix infinite refresh loops.", "Frontend / Integration: Implement exponential backoff respecting the `Retry-After` header.", "Admin: Review API quota policies in SAP Integration Suite (API Management) or WAF."], "tcodes": ["F12 DevTools", "SMICM"], "sampleRequest": "Check Response Header: Retry-After: 30"}, {"id": 15, "code": "HTTP 401", "title": "Unauthorized (Expired Session / Missing Auth / Invalid Credentials)", "category": "Auth & Security", "version": "Both", "severity": "Critical", "symptom": "All OData calls fail or pop up a browser Basic Auth dialog after idling or on initial load.", "consoleLog": "GET .../Orders/$metadata 401 (Unauthorized)\nLogon failed — session expired or missing credentials.", "networkSteps": ["Network → Request Headers: Check `Authorization` header (Bearer/Basic) and `Cookie` (`SAP_SESSIONID_*`, `MYSAPSSO2`).", "Response Headers: Check `WWW-Authenticate` and `com.sap.cloud.security` headers.", "Check if an HTML login page was returned instead of JSON (common when SSO redirects XHR!)."], "rootCauses": ["SAP session timed out (idle logout) or `MYSAPSSO2` cookie expired.", "OAuth2/JWT Bearer token expired or missing required scope.", "Wrong username/password in BTP Destination or ui5.yaml proxy.", "User locked or password expired in SU01."], "resolution": ["Frontend: Handle 401 globally in UI5/interceptor — redirect to SSO login or prompt session refresh cleanly.", "Backend / Basis: Check user status & lock in SU01 and session timeout `rdisp/plugin_auto_logout`.", "BTP / Proxy: Refresh Destination credentials, verify OAuth2TokenServiceURL / client secret, and verify Principal Propagation."], "tcodes": ["SU01", "SM59", "STRUST", "SICF", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZSRV/$metadata\nAuthorization: Bearer <valid_jwt_token>"}, {"id": 16, "code": "HTTP 401", "title": "SAML / IAS / BTP Destination Token Exchange Failure", "category": "Auth & Security", "version": "Both", "severity": "Critical", "symptom": "App loads via Launchpad / Work Zone but OData calls fail 401 on Principal Propagation / SAML Assertion.", "consoleLog": "GET /backend/sap/opu/odata4/... 401 (Unauthorized)\nX-AppRouter: Token exchange failed for destination 'S4H_PP'.", "networkSteps": ["Network → Response Headers: Check `x-correlationid`, `x-vcap-request-id`, and `www-authenticate`.", "Check whether the call went through `/sap/...` AppRouter route or bypassed `xs-app.json`."], "rootCauses": ["Expired trust certificate between BTP subaccount, Cloud Connector, and S/4HANA (`STRUST`).", "User email/ID mismatch between IAS/IdP and SAP backend `SU01` / `USREXTID`.", "Wrong `authenticationType` (`OAuth2SAMLBearerAssertion` vs `PrincipalPropagation`) in Destination."], "resolution": ["Check BTP Destination 'Check Connection' and inspect AppRouter logs in Cloud Foundry (`cf logs <approuter>`).", "Verify Cloud Connector Principal Propagation trust & S/4HANA `STRUST` certificates.", "Verify `USREXTID` / email mapping for the user between IdP and S/4HANA."], "tcodes": ["STRUST", "SU01", "SM59", "F12 DevTools"], "sampleRequest": "Check BTP Destination + Cloud Connector Principal Propagation + xs-app.json route"}, {"id": 17, "code": "HTTP 403", "title": "CSRF Token Validation Failed (Missing / Invalid X-CSRF-Token)", "category": "Auth & Security", "version": "Both", "severity": "Critical", "symptom": "All GET calls succeed, but EVERY POST, PUT, PATCH, DELETE, or $batch fails with 403!", "consoleLog": "POST .../Orders 403 (Forbidden)\nCSRF token validation failed — Response Header: x-csrf-token: Required", "networkSteps": ["Network → Response Headers: Look for `x-csrf-token: Required` — instant 100% confirmation of CSRF error!", "Network → Request Headers: Check if `X-CSRF-Token` was sent, empty, or stale.", "Check Request Headers `Cookie`: ensure session cookie from the `Fetch` call matches the `POST` call (`withCredentials: true`)."], "rootCauses": ["Client did not perform `GET` with header `X-CSRF-Token: Fetch` before mutating request.", "Session cookie (`SAP_SESSIONID_*`) was dropped between Fetch and POST (very common with CORS or Postman cookies off).", "CSRF token expired after session timeout or load balancer switched app servers without sticky sessions."], "resolution": ["Frontend: Fetch token via `GET` on service root/`$metadata` with `X-CSRF-Token: Fetch` and send both token AND cookies (`credentials: 'include'`) on POST/PATCH/DELETE.", "UI5: Standard ODataModel V2/V4 handles CSRF automatically — check if custom `jQuery.ajax`/`fetch` bypassed it.", "Infra: Enable sticky sessions (JSESSIONID/SAP_SESSIONID) on proxy/AppRouter/load balancer; never disable CSRF in production."], "tcodes": ["/IWFND/ERROR_LOG", "SICF", "SMICM", "F12 DevTools"], "sampleRequest": "1) GET /sap/opu/odata/sap/ZSRV/\n   X-CSRF-Token: Fetch\n2) POST /sap/opu/odata/sap/ZSRV/Orders\n   X-CSRF-Token: <returned-token>\n   Cookie: SAP_SESSIONID_...=..."}, {"id": 18, "code": "HTTP 403", "title": "Missing SAP Service Authorization (S_SERVICE / PFCG Role / SU53)", "category": "Auth & Security", "version": "Both", "severity": "Critical", "symptom": "Specific user gets 403 on an OData service while admins/developers can open it fine.", "consoleLog": "GET .../ZFIN_REPORT_SRV/$metadata 403 (Forbidden)\nNo authorization for service ZFIN_REPORT_SRV (IWSG/IWSV).", "networkSteps": ["Network → Response Headers: Confirm `x-csrf-token` is NOT `Required` (rules out CSRF).", "Response tab: Check for 'No authorization to access Service' or permission error message.", "Note exact service name & timestamp, then immediately run SU53 / STAUTHTRACE in backend."], "rootCauses": ["User lacks PFCG role containing `IWSG` (Gateway Hub) or `IWSV` (Backend) start authorization (`S_SERVICE`).", "OData V4 service group not assigned in role (`G4BA` in `PFCG`).", "Missing `S_RFC` / `S_RFCACL` for trusted RFC Hub → Backend call."], "resolution": ["Backend: Have the user reproduce the error and immediately run `SU53` (or trace with `STAUTHTRACE` / `ST01`).", "Security: Add the missing `IWSG` / `IWSV` (V2) or `G4BA` (V4) authorization default via `PFCG` Menu → Authorization Default.", "Verify trusted RFC `S_RFCACL` authorization if running Hub deployment."], "tcodes": ["SU53", "PFCG", "STAUTHTRACE", "/IWFND/ERROR_LOG"], "sampleRequest": "Run SU53 immediately after reproducing HTTP 403 (check S_SERVICE / IWSG / IWSV / G4BA)"}, {"id": 19, "code": "HTTP 403", "title": "CDS Access Control (DCL) / Business Object Authorization Failure", "category": "Auth & Security", "version": "Both", "severity": "High", "symptom": "Service opens, yet action/save returns 403 or GET returns 0 rows unexpectedly for a specific user.", "consoleLog": "PATCH .../SalesOrders('5001') 403 (Forbidden)\nNot authorized to change sales organization 1010.", "networkSteps": ["Network → Response tab: Check for business object authorization messages (e.g., Company Code, Plant, Sales Org).", "Compare same GET call between an authorized test user and failing user."], "rootCauses": ["Missing field-level authorization object (`ACTVT`, `BUKRS`, `WERKS`, `VKORG`) in PFCG.", "CDS Access Control (`.dcl`) filters out records or blocks instance-based authorization in RAP.", "Missing `get_instance_authorizations` / `get_global_authorizations` check allowing/denying action."], "resolution": ["Backend: Run `STAUTHTRACE` for the user while reproducing to find exact missing auth object/field value.", "Backend (RAP): Inspect the `.dcl` file and BDEF authorization master implementation (`FOR GLOBAL/INSTANCE AUTHORIZATION`).", "Security: Update user's PFCG role with required org values (`BUKRS`, `WERKS`, `ACTVT`)."], "tcodes": ["SU53", "STAUTHTRACE", "PFCG", "ADT"], "sampleRequest": "Run STAUTHTRACE -> Filter by user -> Inspect failed AUTHORITY-CHECK"}, {"id": 20, "code": "HTTP 404", "title": "OData Service Not Registered or Inactive (SICF / Maint Service)", "category": "Routing & Service", "version": "Both", "severity": "Critical", "symptom": "Calling /$metadata or service root returns 404 'No service found for namespace...'.", "consoleLog": "GET /sap/opu/odata/sap/ZMY_SRV/$metadata 404 (Not Found)\nNo service found for namespace '', name 'ZMY_SRV', version '0001'.", "networkSteps": ["Network → Headers: Double-check exact Request URL path — `/sap/opu/odata/sap/` (V2) vs `/sap/opu/odata4/sap/` (V4), namespace, service name, and version.", "Check Response tab: Gateway returns XML/JSON 'No service found' while Proxy/Web Dispatcher returns generic HTML 404."], "rootCauses": ["Service not activated in `/IWFND/MAINT_SERVICE` (V2) or not published in `/IWFND/V4_ADMIN` (V4).", "ICF node inactive under `SICF` (`/default_host/sap/opu/odata/...`).", "Transport missing service registration entry in target QA/Prod system.", "Wrong `xs-app.json` / `ui5.yaml` / `manifest.json` URI path."], "resolution": ["V2 Backend: Activate service in `/IWFND/MAINT_SERVICE`, assign correct System Alias, and activate its ICF node.", "V4 Backend: Publish Service Group in `/IWFND/V4_ADMIN` (or activate Service Binding in ADT).", "Frontend: Verify `manifest.json` `dataSources.mainService.uri`, `ui5.yaml`, and `xs-app.json` routing regex."], "tcodes": ["/IWFND/MAINT_SERVICE", "/IWFND/V4_ADMIN", "SICF", "/IWFND/ERROR_LOG"], "sampleRequest": "GET /sap/opu/odata/sap/ZMY_SRV/$metadata  (check SICF + /IWFND/MAINT_SERVICE)"}, {"id": 21, "code": "HTTP 404", "title": "Resource / Entity Not Found (Unknown EntitySet or Record ID)", "category": "Routing & Service", "version": "Both", "severity": "Medium", "symptom": "Service loads fine, yet requesting a specific EntitySet or key returns 404.", "consoleLog": "GET .../Orders('999999') 404 (Not Found)\nResource not found for segment 'Orders'.", "networkSteps": ["Network → Headers: Inspect exact segment name and key value in URL.", "Verify exact EntitySet name inside `/$metadata` (`<EntitySet Name='...'>`).", "Check if the record was deleted, archived, or hidden by a CDS DCL authorization filter."], "rootCauses": ["Pluralization mismatch (`Order` vs `Orders` vs `OrderSet`).", "Record ID does not exist in DB (or in this `sap-client`).", "Leading zeros missing on CHAR/NUMC key (e.g. `'123'` instead of `'0000000123'`)."], "resolution": ["Frontend: Match EntitySet name exactly to `/$metadata`; pad leading zeros (ALPHA) only if backend expects them.", "Frontend: Handle 404 gracefully on detail pages with an Illustrated Message ('Record not found or deleted').", "Backend: Implement `CONVERSION_EXIT_ALPHA_INPUT` in `GET_ENTITY` or verify key mapping in CDS."], "tcodes": ["/IWFND/ERROR_LOG", "SE16N", "SEGW", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZORDER_SRV/Orders('0000001001')"}, {"id": 22, "code": "HTTP 404", "title": "Navigation Property / Function Import / Action Not Found", "category": "Routing & Service", "version": "Both", "severity": "Medium", "symptom": "$expand, navigation call, or bound/unbound Action returns 404.", "consoleLog": "POST .../Orders('1001')/ReleaseOrder 404 (Not Found)\nAction 'ReleaseOrder' is not defined on EntityType 'Order'.", "networkSteps": ["Network → Headers: Check exact namespace prefix required in OData V4 bound actions (e.g. `com.sap.gateway.srvd....ActionName`).", "Inspect `/$metadata` to confirm `<NavigationProperty>` or `<FunctionImport>` / `<Action>` name & HTTP method (GET vs POST)."], "rootCauses": ["OData V4 bound action called without full service namespace prefix.", "Function Import called with GET when metadata defines POST (or vice versa).", "Stale metadata cache after adding a new navigation property or action."], "resolution": ["Frontend: Qualify V4 bound actions with the full namespace from `$metadata` (or use `ODataContextBinding.execute()`).", "Backend: Regenerate runtime artifacts (`SEGW` / `ADT`), then run `/IWFND/CACHE_CLEANUP` & `/IWBEP/CACHE_CLEANUP`."], "tcodes": ["/IWFND/CACHE_CLEANUP", "/IWBEP/CACHE_CLEANUP", "SEGW", "ADT"], "sampleRequest": "POST .../Orders('1001')/com.sap.gateway.srvd.zui_so.v0001.releaseOrder"}, {"id": 23, "code": "HTTP 405", "title": "Method Not Allowed (HTTP Verb Not Supported on EntitySet)", "category": "Routing & Service", "version": "Both", "severity": "Medium", "symptom": "POST/PUT/PATCH/DELETE fails with 405 while GET works cleanly.", "consoleLog": "POST .../SalesReportSet 405 (Method Not Allowed)\nThe specified HTTP method is not allowed for the resource.", "networkSteps": ["Network → Headers: Check Request Method (`POST`/`PUT`/`PATCH`/`DELETE`) and Response Header `Allow`.", "Inspect `/$metadata` for `sap:creatable='false'`, `sap:updatable='false'`, `sap:deletable='false'`, or V4 Capabilities annotations."], "rootCauses": ["Read-only EntitySet or CDS view without write behavior (`create`/`update`/`delete` not enabled in BDEF).", "Calling `PATCH` on a Collection URL instead of an Entity key URL (missing `('id')`).", "Calling a POST-only Action/Function Import with GET."], "resolution": ["Frontend: Check URL (POST to `/Orders`, PATCH/DELETE to `/Orders('key')`) and verify HTTP method against `/$metadata`.", "Backend: Enable `create; update; delete;` in RAP Behavior Definition (BDEF) or mark EntitySet Creatable/Updatable in `SEGW`."], "tcodes": ["SEGW", "ADT", "/IWFND/ERROR_LOG", "F12 DevTools"], "sampleRequest": "PATCH /sap/opu/odata/sap/ZSRV/Orders('1001')   (NOT /Orders)"}, {"id": 24, "code": "HTTP 500", "title": "ABAP Short Dump (ST22 — Runtime Exception)", "category": "Server & Backend", "version": "Both", "severity": "Critical", "symptom": "OData call crashes with generic 500 Internal Server Error; backend generates a runtime dump.", "consoleLog": "GET .../Orders 500 (Internal Server Error)\nAn exception was raised — Runtime Error: GETWA_NOT_ASSIGNED / CX_SY_ZERODIVIDE.", "networkSteps": ["Network → Response tab: Copy the `timestamp`, `transactionid`, and `error.code` / `innererror.transactionid`.", "Check if error occurred during GET_ENTITYSET, CREATE_ENTITY, or RAP save sequence."], "rootCauses": ["Unassigned field symbol (`GETWA_NOT_ASSIGNED`), divide by zero, null object reference (`OBJECTS_OBJREF_NOT_ASSIGNED`).", "Type conflict / overflow / `MESSAGE_TYPE_X` inside backend BAPI or custom ABAP code.", "Missing `TRY...CATCH` in DPC_EXT or RAP determination/action."], "resolution": ["Backend: Open `ST22`, filter by User & Timestamp, and inspect exact ABAP line and call stack.", "Backend: Cross-reference `transactionid` in `/IWFND/ERROR_LOG` → Error Context → Backend Error Log.", "Fix root bug, guard field symbols (`IS ASSIGNED`) & object refs (`IS BOUND`), and raise clean business exceptions."], "tcodes": ["ST22", "/IWFND/ERROR_LOG", "/IWBEP/ERROR_LOG", "SE24"], "sampleRequest": "In ST22: filter Today + User -> open Dump -> inspect Source Code Extract"}, {"id": 25, "code": "HTTP 500", "title": "Gateway Framework Exception (CX_MGW_BUSI / TECH_EXCEPTION)", "category": "Server & Backend", "version": "Both", "severity": "High", "symptom": "Backend explicitly raises a Gateway business or technical exception with a SAP message class ID.", "consoleLog": "POST .../POItems 500 (Internal Server Error)\nCX_MGW_BUSI_EXCEPTION: Material 4711 not maintained in plant 1000.", "networkSteps": ["Network → Preview / Response tab: Expand `error.innererror.errordetails` (V2) or `error.details` (V4).", "Note `transactionid` and message class/number (e.g., `ME/051`)."], "rootCauses": ["BAPI returned `TYPE = 'E'` / `'A'` message pushed into Gateway message container.", "Uncaught technical error wrapped in `CX_MGW_TECH_EXCEPTION`.", "Missing message text or wrong HTTP status mapping (e.g. business error returned as 500 instead of 400/422)."], "resolution": ["Backend: Open `/IWFND/ERROR_LOG`, select the entry, click 'Replay' or 'Active Source' to jump directly to the raising ABAP line.", "Backend: Populate `io_tech_request_context` / message container properly (`add_message`) with `iv_http_status_code = 400` for user-correctable errors.", "Frontend: Parse and display all messages via UI5 `MessagePopover`."], "tcodes": ["/IWFND/ERROR_LOG", "/IWBEP/ERROR_LOG", "SE91", "SE24"], "sampleRequest": "In /IWFND/ERROR_LOG: Select row -> Error Context -> Call Stack / Replay"}, {"id": 26, "code": "HTTP 500", "title": "RFC / System Alias Connection Failure (Hub ↔ Backend)", "category": "Server & Backend", "version": "Both", "severity": "Critical", "symptom": "Gateway Hub returns 500 'RFC call ended with Communication Failure / System Failure'.", "consoleLog": "GET .../Products 500 (Internal Server Error)\nRFC Error: Error when opening an RFC connection (CPIC-CALL).", "networkSteps": ["Network → Response tab: Look for `RFC`, `CPIC-CALL`, `DESTINATION`, or `System Alias` text.", "Check if ALL services pointing to that backend fail simultaneously."], "rootCauses": ["Trusted RFC destination broken or backend server unreachable (`SM59`).", "Missing or misconfigured System Alias in `/IWFND/MAINT_SERVICE`.", "User missing `S_RFCACL` authorization for trusted logon."], "resolution": ["Basis: Test RFC connection & Authorization Test in `SM59` (Type 3 ABAP Connection).", "Gateway: Verify System Alias mapping in `/IWFND/MAINT_SERVICE` / `SPRO`.", "Security: Verify trusted relationship (`SMT1`) and `S_RFCACL` role on target backend."], "tcodes": ["SM59", "SMT1", "/IWFND/MAINT_SERVICE", "/IWFND/ERROR_LOG"], "sampleRequest": "SM59 -> Select Backend RFC -> Connection Test + Authorization Test"}, {"id": 27, "code": "HTTP 500", "title": "Database / SQL / CDS Association Error (HANA / RAP / CAP)", "category": "Server & Backend", "version": "V4", "severity": "High", "symptom": "GET/POST fails with SQL exception, NULL constraint violation, or broken CDS association cardinality.", "consoleLog": "GET .../Orders?$expand=_Items 500 (Internal Server Error)\nSQL error 259 / invalid column name or HANA duplicate cardinality.", "networkSteps": ["Network → Response tab: Inspect `error.code` and check if `$expand` triggers the 500 while flat GET succeeds.", "Note correlation ID to locate exact SQL error in ST22 / BTP CF logs."], "rootCauses": ["CDS view referencing deleted/renamed table column or inactive dependent object.", "Missing `NULL` check or NOT NULL column omitted on INSERT.", "Association cardinality violation causing duplicate rows on `$expand`."], "resolution": ["RAP / S/4HANA: Check SQL trace in `ST05`, activate CDS/BDEF cleanly in ADT, and verify association cardinality (`[0..1]` vs `[0..*]`).", "CAP: Inspect `cds watch` or `cf logs <srv>` for exact SQLite/HANA SQL statement & missing migration (`cds deploy`)."], "tcodes": ["ST05", "ST22", "ADT", "SE14"], "sampleRequest": "Test flat GET first, then add $expand one navigation at a time to isolate"}, {"id": 28, "code": "HTTP 501", "title": "Not Implemented (DPC_EXT Method Not Redefined)", "category": "Server & Backend", "version": "Both", "severity": "Medium", "symptom": "Backend explicitly responds 'Method GET_ENTITY / CREATE_ENTITY / EXPANDED_ENTITYSET not implemented'.", "consoleLog": "POST .../Orders 501 (Not Implemented)\nMethod 'ORDERS_CREATE_ENTITY' not implemented in data provider class.", "networkSteps": ["Network → Response tab: Read the exact ABAP method name returned in `error.message`.", "Confirm whether the UI triggered an unexpected operation (e.g., `$expand` or `POST`)."], "rootCauses": ["Developer created EntitySet in `SEGW` without redefining the required `*_DPC_EXT` method.", "Deep insert or `$expand` called without implementing `CREATE_DEEP_ENTITY` or `GET_EXPANDED_ENTITYSET`.", "CAP service defines an action/function in `.cds` without an `.on(...)` handler."], "resolution": ["Backend (V2): Open `SE24` → `ZCL_*_DPC_EXT`, redefine the exact method named in the error, and activate.", "Backend (CAP): Add `this.on('actionName', ...)` handler in the service `.js`/`.ts` implementation.", "Frontend: Disable UI actions/buttons for operations intentionally not supported."], "tcodes": ["SE24", "SEGW", "/IWFND/ERROR_LOG"], "sampleRequest": "Redefine *_GET_ENTITY / *_CREATE_ENTITY / CREATE_DEEP_ENTITY in DPC_EXT"}, {"id": 29, "code": "HTTP 502", "title": "Bad Gateway (Proxy / Cloud Connector / Web Dispatcher Failure)", "category": "Server & Backend", "version": "Both", "severity": "Critical", "symptom": "Browser reaches reverse proxy / BTP AppRouter, which fails to get a valid response from backend.", "consoleLog": "GET /sap/opu/odata/... 502 (Bad Gateway)\nError forwarding request to backend destination.", "networkSteps": ["Network → Headers: Check `Server` header (e.g., `nginx`, `Cloud Foundry`, `SAP Web Dispatcher`) — notice it's NOT the ABAP server.", "Copy `x-vcap-request-id` / `x-correlationid` for BTP/proxy log lookup."], "rootCauses": ["SAP Cloud Connector disconnected or backend virtual host mapping missing/blocked.", "Backend application server restarted mid-request or TLS handshake failed between proxy and S/4HANA.", "Local `ui5.yaml` / `vite` proxy target URL/port incorrect."], "resolution": ["Check SAP Cloud Connector status (green) and Access Control resource whitelist (`/sap/opu/odata/`).", "Check BTP Destination 'Check Connection' and inspect Web Dispatcher / AppRouter logs.", "Local dev: Verify backend host/port & VPN connectivity in `ui5.yaml` / proxy config."], "tcodes": ["SMICM", "STRUST", "F12 DevTools"], "sampleRequest": "Check Cloud Connector Access Control + BTP Destination 'Check Connection'"}, {"id": 30, "code": "HTTP 503", "title": "Service Unavailable (Backend Down / ICF Inactive / No Work Processes)", "category": "Server & Backend", "version": "Both", "severity": "Critical", "symptom": "All or specific OData requests return 503 — maintenance mode, server overload, or stopped ICF service.", "consoleLog": "GET .../Orders 503 (Service Unavailable)\nService cannot currently handle requests.", "networkSteps": ["Network → Response tab: Check if HTML error comes from SAP ICM, Web Dispatcher, or Kubernetes/CF.", "Check `Retry-After` response header if present."], "rootCauses": ["S/4HANA system down for maintenance or patching.", "All dialog work processes exhausted (`SM50`/`SM51`).", "ICF node deactivated or CAP/BTP service instance stopped/out of memory."], "resolution": ["Basis: Verify system status in `SM51`, dialog work processes in `SM50`, and ICM in `SMICM`.", "Check `SICF` node is active (not grayed out).", "BTP / CAP: Check app state & memory usage (`cf app <name>`, restart/scale instances if OOM)."], "tcodes": ["SMICM", "SM50", "SM51", "SICF"], "sampleRequest": "Check SM50 (free DIA processes) + SMICM (HTTP running) + SICF (active)"}, {"id": 31, "code": "HTTP 504", "title": "Gateway Timeout (Backend Exceeded Proxy / Runtime Limit)", "category": "Server & Backend", "version": "Both", "severity": "High", "symptom": "Request runs for exactly 30s, 60s, or 120s and proxy cuts connection with 504.", "consoleLog": "GET .../FullHistory?$expand=Items 504 (Gateway Timeout)\nUpstream server failed to respond in time.", "networkSteps": ["Network → Timing tab: Note exact TTFB duration (e.g., 60.02s — classic reverse proxy timeout!).", "Inspect URL: check missing `$top`, missing `$filter`, heavy `$count=true`, or deep multi-level `$expand`."], "rootCauses": ["Expensive query exceeds AppRouter / Web Dispatcher / API GW timeout (often 30s–120s).", "Missing database index causing full table scan on HANA/DB.", "N+1 SELECT queries inside an ABAP LOOP in `GET_ENTITYSET`."], "resolution": ["Frontend: Add `$top=50`, selective `$select`, remove unnecessary `$expand`, and require filter criteria on List Reports.", "Backend: Optimize query using `ST05` SQL Trace and `SAT` ABAP Trace; replace loop SELECTs with JOIN / FOR ALL ENTRIES / CDS.", "Infra: Only raise proxy/ICM timeout temporarily — fix root query performance first."], "tcodes": ["ST05", "SAT", "SM50", "SMICM"], "sampleRequest": "Optimize: ?$top=50&$select=OrderId,Status&$filter=CreatedOn ge 2026-12-01"}, {"id": 32, "code": "CORS", "title": "CORS Blocked (Missing Access-Control-Allow-Origin / Preflight Failure)", "category": "Network & CORS", "version": "Both", "severity": "Critical", "symptom": "Red console error blocks JS from reading response — Network may show Status `CORS error` or failed `OPTIONS` preflight.", "consoleLog": "Access to fetch at 'https://s4h.corp/sap/opu/odata/...' from origin 'http://localhost:8080' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.", "networkSteps": ["Console tab: Read the exact blocked header/origin message (e.g., `x-csrf-token` or `authorization` not allowed in preflight).", "Network tab: Look for the `OPTIONS` preflight request right before your GET/POST — check its Status (often 401/403/404!).", "Response Headers of OPTIONS: verify `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`, `Access-Control-Allow-Credentials: true`, and `Access-Control-Expose-Headers: x-csrf-token, ETag`."], "rootCauses": ["Frontend served from a different scheme/host/port than the OData server (`localhost:8080` → `s4h.corp:443`).", "Custom header (`X-CSRF-Token`, `If-Match`, `sap-client`) triggers preflight `OPTIONS` that server doesn't handle or rejects with 401.", "Wildcard `*` used together with `credentials: 'include'` (forbidden by browsers!)."], "resolution": ["Local UI5 Dev (Best): Use a same-origin dev proxy (`fiori-tools-proxy` in `ui5.yaml` or Vite proxy) instead of disabling browser security!", "BTP / Prod (Best): Route frontend and OData calls through the SAME AppRouter (`xs-app.json`) or Web Dispatcher origin.", "API / CAP Server: Explicitly whitelist allowed origin (never `*` with credentials), allow `OPTIONS` without auth, and expose `x-csrf-token`, `ETag`, `sap-message`."], "tcodes": ["F12 DevTools", "SMICM", "SICF"], "sampleRequest": "ui5.yaml: configure fiori-tools-proxy -> backend path: /sap -> url: https://s4h.corp"}, {"id": 33, "code": "SSL / TLS", "title": "Mixed Content or Invalid SSL Certificate", "category": "Network & CORS", "version": "Both", "severity": "Critical", "symptom": "HTTPS app refuses HTTP OData call (Mixed Content) or browser blocks untrusted/expired TLS certificate.", "consoleLog": "Mixed Content: The page at 'https://app.example.com' was loaded over HTTPS, but requested an insecure resource 'http://s4h:8000/...'.\nOR: net::ERR_CERT_AUTHORITY_INVALID", "networkSteps": ["Console tab: Check for `Mixed Content` or `ERR_CERT_*` errors.", "Network tab: Click failed request → Security tab (if available) to inspect certificate issuer & expiry date."], "rootCauses": ["Calling `http://` OData endpoint from an `https://` page.", "Self-signed or expired certificate on dev/QA SAP ICM or reverse proxy.", "Hostname mismatch (SAN missing in cert)."], "resolution": ["Use `https://` for ALL OData endpoints in `manifest.json`, Destinations, and proxies.", "Renew/trust the CA certificate in `STRUST` (backend) and local OS/browser trust store (dev only).", "Confirm certificate CN/SAN matches the exact OData domain."], "tcodes": ["STRUST", "SMICM", "F12 DevTools"], "sampleRequest": "Verify certificate expiry & chain in STRUST + Browser Security tab"}, {"id": 34, "code": "CANCELED", "title": "Request (canceled) / Aborted by Browser or UI5", "category": "Network & CORS", "version": "Both", "severity": "Medium", "symptom": "Network tab shows red `(canceled)` with no HTTP status code or response body.", "consoleLog": "(no console error — or AbortError: The user aborted a request)", "networkSteps": ["Network → Status column: Shows `(canceled)`.", "Initiator tab: Trace exact UI5/JS stack line that started the request.", "Check if another identical request fired milliseconds later and succeeded (200)."], "rootCauses": ["User typed quickly in a search/filter field — UI5/AbortController canceled the older superseded GET (NORMAL!).", "User navigated away or closed a dialog before response completed.", "Form `<button>` inside `<form>` triggered native page reload aborting fetch."], "resolution": ["If newer identical request succeeds 200: Safe to ignore (expected debouncing/cancellation).", "If causing missing data: Prevent unintended `<form>` reloads (`event.preventDefault()`), debounce inputs, and check `AbortController` timeouts."], "tcodes": ["F12 DevTools"], "sampleRequest": "Network -> Check Initiator stack trace -> Confirm if superseded by a 200 OK request"}, {"id": 35, "code": "ERR_DNS", "title": "ERR_NAME_NOT_RESOLVED / ERR_CONNECTION_REFUSED", "category": "Network & CORS", "version": "Both", "severity": "Critical", "symptom": "Request fails immediately with no HTTP status because hostname cannot resolve or port is closed.", "consoleLog": "GET https://s4h-dev.internal:44300/sap/... net::ERR_NAME_NOT_RESOLVED\nOR: net::ERR_CONNECTION_REFUSED", "networkSteps": ["Network → Headers: Notice NO Response Headers section exists at all.", "Timing tab: Fails in <50ms at DNS Lookup or Initial Connection."], "rootCauses": ["Corporate VPN disconnected (cannot resolve internal `.internal` hostname).", "Typo in hostname/port or local CAP/UI5 mock server not started.", "Firewall blocking outbound port (e.g., `44300`, `8000`, `4004`)."], "resolution": ["Connect corporate VPN or test DNS (`nslookup <host>`) and port reachability.", "Confirm local CAP/Node server (`cds watch`) or mock server is running on the configured port.", "Check `ui5.yaml` / `.env` / BTP Destination URL for typos."], "tcodes": ["SMICM", "F12 DevTools"], "sampleRequest": "Terminal: nslookup <hostname>   |   Test-NetConnection <hostname> -Port 443"}, {"id": 36, "code": "STATUS 0", "title": "Network Error / Status 0 (Offline, Proxy Block, Silent Drop)", "category": "Network & CORS", "version": "Both", "severity": "High", "symptom": "XHR/fetch rejects with `status: 0` and empty `statusText` — no HTTP code reaches JavaScript.", "consoleLog": "OData request failed: status 0 (Network Error / ERR_FAILED)", "networkSteps": ["Network tab: Enable `Preserve log` and check the exact failed row (is it red `CORS`, `ERR_FAILED`, `ERR_INTERNET_DISCONNECTED`?).", "Check Chrome `Offline` throttling toggle wasn't left on in Network tab!"], "rootCauses": ["Usually a masked CORS failure, untrusted TLS cert, browser extension (AdBlock!), or corporate proxy block.", "Device offline or DevTools Network throttling set to `Offline`.", "VPN dropped mid-request."], "resolution": ["Inspect the exact `net::ERR_*` code in Console and Network Status (Status `0` is just JS hiding the reason).", "Test in Incognito (rules out extensions) and confirm DevTools throttling is `No throttling`.", "Resolve the underlying CORS / SSL / Proxy / Connectivity error."], "tcodes": ["F12 DevTools"], "sampleRequest": "F12 -> Network -> Uncheck Offline throttling -> Read exact net::ERR_* in Console"}, {"id": 37, "code": "$batch", "title": "Partial $batch Failure (Outer 200 OK, Inner 4xx/5xx!)", "category": "Batch & Metadata", "version": "Both", "severity": "Critical", "symptom": "Network tab shows a GREEN `200 OK` on `/$batch`, yet the UI displays errors or missing data!", "consoleLog": "POST .../$batch 200 (OK)  [UI Error: Failed to save item / No data loaded]", "networkSteps": ["CRITICAL: Never trust green `200` on `/$batch`! Click the `$batch` request in F12 → Network.", "Payload tab: See every bundled sub-request (GET/POST/PATCH) inside the multipart body.", "Response tab: Press Ctrl+F and search for `HTTP/1.1 4`, `HTTP/1.1 5`, or `\"error\"` to find the EXACT failing inner request!", "Check boundary IDs (`--batchresponse_...`) to match the failing inner response to its request."], "rootCauses": ["One or more sub-requests inside a `$batch` changeset failed validation, auth, ETag, or dump while the outer `$batch` envelope still returned `200`.", "If one request in a Changeset fails, the whole Changeset rolls back."], "resolution": ["Quick isolation: Temporarily set `useBatch: false` in `manifest.json` (dev only!) to see individual failing HTTP calls directly in Network tab.", "Parse `responseText` / UI5 `attachRequestFailed` & `MessageManager` to surface inner `$batch` errors clearly to users.", "Fix the underlying inner `4xx`/`5xx` error as its own catalog issue."], "tcodes": ["/IWFND/ERROR_LOG", "/IWBEP/ERROR_LOG", "F12 DevTools"], "sampleRequest": "In F12 -> Network -> click $batch -> Response -> Ctrl+F: \"HTTP/1.1 4\" or \"HTTP/1.1 5\""}, {"id": 38, "code": "sap-message", "title": "Hidden Warnings / Business Messages in `sap-message` Header", "category": "Batch & Metadata", "version": "Both", "severity": "Low", "symptom": "Request returns 200/201 OK, yet a warning, info, or partial-save notice wasn't shown in the UI.", "consoleLog": "(no console error — silent message carried in HTTP response header)", "networkSteps": ["Network → Response Headers: Look for `sap-message` (V2) or `sap-messages` (V4).", "Decode the JSON inside `sap-message` to see `code`, `message`, `severity`, `target`, and `details[]`."], "rootCauses": ["Backend reported warnings/info via header instead of aborting request.", "Cross-origin CORS config didn't expose `sap-message` in `Access-Control-Expose-Headers`.", "Custom `fetch()` call ignored the header instead of routing to MessageManager."], "resolution": ["Frontend: Parse `sap-message` / `sap-messages` and push to UI5 `sap.ui.getCore().getMessageManager()` (or let Fiori Elements do it automatically).", "CORS: Add `Access-Control-Expose-Headers: sap-message, sap-messages`."], "tcodes": ["F12 DevTools", "/IWFND/ERROR_LOG"], "sampleRequest": "Response Header: sap-message: {\"code\":\"ZSD/005\",\"message\":\"Credit limit nearing\",\"severity\":\"warning\"}"}, {"id": 39, "code": "$metadata", "title": "Metadata Load Failed / Stale Gateway or Browser Cache", "category": "Batch & Metadata", "version": "Both", "severity": "Critical", "symptom": "Fiori app fails to initialize at startup; newly added CDS/SEGW fields don't appear in `$metadata`!", "consoleLog": "Uncaught Error: Metadata load failed for /sap/opu/odata/sap/ZSRV/\nOR: Property 'ZNewField' not found in EntityType.", "networkSteps": ["Network tab: Filter by `metadata`. Click `$metadata` and verify HTTP 200 + valid XML (not HTML login page!).", "Check DevTools → Disable cache checkbox! Right-click `$metadata` → Open in new tab and Ctrl+F for the new property name."], "rootCauses": ["Stale metadata cached on Gateway Hub (`/IWFND/CACHE_CLEANUP`) or Backend (`/IWBEP/CACHE_CLEANUP`).", "Browser/CDN cached old `$metadata` XML.", "Invalid XML annotation or duplicate property/association name breaking `$metadata` generation."], "resolution": ["Backend: Clear caches in `/IWFND/CACHE_CLEANUP` AND `/IWBEP/CACHE_CLEANUP` (and `/UI2/INVALIDATE_GLOBAL_CACHES` for Launchpad/annotations).", "Frontend: Hard-reload with DevTools `Disable cache` checked (Ctrl+Shift+R).", "Validate `$metadata` XML opens cleanly with no syntax errors; check `/IWFND/ERROR_LOG` for exact annotation error."], "tcodes": ["/IWFND/CACHE_CLEANUP", "/IWBEP/CACHE_CLEANUP", "/UI2/INVALIDATE_GLOBAL_CACHES", "/IWFND/ERROR_LOG"], "sampleRequest": "GET /sap/opu/odata/sap/ZSRV/$metadata?sap-ds-debug=true"}, {"id": 40, "code": "UI5 / V2↔V4", "title": "OData V2 vs V4 Syntax & UI5 Model Binding Mismatch", "category": "UI5 / RAP / CAP", "version": "Both", "severity": "High", "symptom": "SmartTable / List fails with invalid system query option or empty bindings.", "consoleLog": "GET .../Orders?$inlinecount=allpages 400 (Bad Request)\nOR: Unsupported model type for sap.ui.comp.smarttable.SmartTable.", "networkSteps": ["Network → Request URL: Spot V2 params (`$inlinecount=allpages`, `$format=json`, `substringof`) sent to a V4 service — or V4 params (`$count=true`, `contains`) sent to V2!", "Check `manifest.json` `odataVersion`: `'2.0'` vs `'4.0'`."], "rootCauses": ["Wrong `odataVersion` declared in `manifest.json` `dataSources`.", "Using V2-only `SmartTable` / `SmartFilterBar` with an OData V4 model (use `sap.ui.mdc` / Fiori Elements V4 instead).", "Manual V2 `oModel.read()` API called on an OData V4 model (V4 uses `bindList().requestContexts()`)."], "resolution": ["Verify `manifest.json` `settings.odataVersion` matches backend (`/odata/sap/` = V2 vs `/odata4/sap/` = V4).", "Use V4 binding APIs (`bindList`, `bindContext`, `submitBatch`) for `sap.ui.model.odata.v4.ODataModel`.", "Fix query options: V2 `$inlinecount=allpages` ↔ V4 `$count=true`; V2 `substringof('a',Name)` ↔ V4 `contains(Name,'a')`."], "tcodes": ["F12 DevTools", "/IWFND/V4_ADMIN", "/IWFND/MAINT_SERVICE"], "sampleRequest": "V2: ?$inlinecount=allpages&$filter=substringof('SAP',Name)\nV4: ?$count=true&$filter=contains(Name,'SAP')"}, {"id": 41, "code": "PAGING", "title": "Data Truncated at 100 Rows / Broken Server-Driven Paging", "category": "UI5 / RAP / CAP", "version": "Both", "severity": "Medium", "symptom": "ComboBox/Table silently shows only 100 records even though backend has 500+ rows.", "consoleLog": "(no error — silent truncation at 100 items or missing __next / @odata.nextLink)", "networkSteps": ["Network → Response tab: Check item count in `d.results.length` (V2) or `value.length` (V4).", "Check for `d.__next` (V2) or `@odata.nextLink` (V4) at the bottom of the response."], "rootCauses": ["UI5 default `sizeLimit` on ODataModel / JSONModel is `100` rows.", "Backend enforces max page size (e.g., CAP `max: 1000` or Gateway `$top` cap) and client ignores `@odata.nextLink`.", "Custom `GET_ENTITYSET` ignores `is_paging-top` / `is_paging-skip`."], "resolution": ["Frontend: Increase `oModel.setSizeLimit(500)` only for small value-helps; for large lists use growing/paging tables (`growingThreshold`).", "Frontend / Integration: Follow `__next` / `@odata.nextLink` until null to fetch all pages.", "Backend: Implement `is_paging-top` and `is_paging-skip` cleanly in `GET_ENTITYSET` (and fill `es_response_context-inlinecount`)."], "tcodes": ["SEGW", "F12 DevTools"], "sampleRequest": "GET /sap/opu/odata/sap/ZSRV/Orders?$top=50&$skip=0&$inlinecount=allpages"}, {"id": 42, "code": "MEDIA / DEEP", "title": "Media Stream ($value) or Deep Insert Payload Structure Error", "category": "Batch & Metadata", "version": "Both", "severity": "High", "symptom": "File upload fails or header+items deep insert saves only header / fails deserialization.", "consoleLog": "POST .../Orders 400 (Bad Request)\nInvalid deep insert structure: navigation property 'to_Items' must be an array.", "networkSteps": ["Network → Payload tab: Verify navigation property name matches `$metadata` EXACTLY (`to_Items` vs `Items`).", "For V2 deep insert: items array must be `\"to_Items\": [ ... ]` or `{ \"results\": [ ... ] }`.", "For media upload: check `Content-Type` and `Slug` header are present."], "rootCauses": ["Wrong navigation property name or object sent instead of array for 1..N composition.", "EntityType missing `m:HasStream='true'` (V2) or `@Semantics.largeObject` (V4).", "Missing `CREATE_DEEP_ENTITY` or `CREATE_STREAM` implementation."], "resolution": ["Frontend: Match deep insert property names & cardinality exactly against `/$metadata`.", "Backend (V2): Implement `CREATE_DEEP_ENTITY` / `CREATE_STREAM` and mark EntityType `Media` in `SEGW`.", "Backend (RAP): Use `composition [0..*]` with `create { _Items; }` in BDEF and `@Semantics.largeObject` for attachments."], "tcodes": ["SEGW", "ADT", "/IWFND/ERROR_LOG", "F12 DevTools"], "sampleRequest": "POST .../Orders\n{ \"Customer\": \"1001\", \"to_Items\": [{ \"ItemNo\": \"10\", \"Matnr\": \"M1\" }] }"}, {"id": 43, "code": "DRAFT", "title": "RAP / Fiori Elements Draft Lock & Active Entity Error", "category": "UI5 / RAP / CAP", "version": "V4", "severity": "High", "symptom": "User cannot edit a draft document, save fails with 'Draft locked by another user' or `IsActiveEntity` error.", "consoleLog": "POST .../TravelEdit 409/400\nDraft instance is locked by user ABAPDEV or invalid DraftUUID.", "networkSteps": ["Network → Headers: Check `DraftUUID` and `IsActiveEntity` (`true` for active, `false` for draft) in URL key predicate.", "Response tab: Check `error.code` for RAP draft lock / expiration message."], "rootCauses": ["Another user currently holds an active draft lock on the business object.", "Calling `Update`/`Delete` on an active record without calling `Edit` action first in draft-enabled RAP app.", "Stale draft left open after browser crash (expired draft timeout)."], "resolution": ["In Fiori Elements: Use `Edit` → modify draft → `Save` (or `Discard Draft` to release lock).", "Backend (RAP): Verify `draft table`, `total etag`, and `lock master` definitions in BDEF.", "Admin: Discard stale draft records via admin report/action or wait for draft expiry window."], "tcodes": ["ADT", "SM12", "/IWFND/ERROR_LOG", "F12 DevTools"], "sampleRequest": "Check URL key: (TravelUUID=guid'...',IsActiveEntity=false)"}, {"id": 44, "code": "CAP / DB", "title": "CAP (Node.js / Java) OData V4 Service / Persistence Error", "category": "UI5 / RAP / CAP", "version": "V4", "severity": "High", "symptom": "Local `cds watch` or BTP CAP app returns 400/500 due to schema drift, missing binding, or unhandled async error.", "consoleLog": "GET /odata/v4/catalog/Books 500 (Internal Server Error)\nSQLITE_ERROR: no such table: my_bookshop_Books", "networkSteps": ["Network → Headers: Confirm request URL hits `/odata/v4/...` (CAP default V4 path).", "Response tab: Copy `error.message` and check terminal (`cds watch`) or `cf logs <srv> --recent`."], "rootCauses": ["Schema changed without re-running `cds deploy` / HANA HDI container deployment.", "Missing `await` inside custom handler causing unhandled Promise or stale transaction.", "Missing service binding / XSUAA / Destination in `mta.yaml` or `default-env.json`."], "resolution": ["Local: Run `cds deploy --to sqlite` or restart `cds watch` with fresh in-memory DB.", "Cloud / HANA: Rebuild & redeploy HDI module (`cds build --production` → `cf deploy`) and check `cf env <app>`.", "Code: Always `await` DB queries inside `srv.on(...)`, and use `req.reject(400/404/409, 'msg')` instead of throwing raw exceptions."], "tcodes": ["F12 DevTools"], "sampleRequest": "Terminal: cds watch  |  cf logs <cap-srv-name> --recent"}], "devtoolsSim": [{"id": "csrf", "label": "403 CSRF Token Failed", "method": "POST", "status": "403 Forbidden", "statusCls": "neg", "url": "https://s4h.corp/sap/opu/odata/sap/ZORDER_SRV/Orders", "console": "POST https://s4h.corp/sap/opu/odata/sap/ZORDER_SRV/Orders 403 (Forbidden)\nError: CSRF token validation failed", "reqHeaders": [["Request URL", "https://s4h.corp/sap/opu/odata/sap/ZORDER_SRV/Orders"], ["Request Method", "POST"], ["Content-Type", "application/json"], ["X-CSRF-Token", "(missing or stale!)"], ["Cookie", "SAP_SESSIONID_S4H_100=..."]], "resHeaders": [["HTTP Status", "403 Forbidden"], ["x-csrf-token", "Required  <-- Smoking gun!"], ["content-type", "text/plain; charset=utf-8"], ["server", "SAP NetWeaver Application Server"]], "payload": "{\n  \"Customer\": \"100045\",\n  \"NetValue\": \"1250.50\",\n  \"Currency\": \"EUR\"\n}", "response": "CSRF token validation failed", "timing": "DNS: 12ms  |  SSL: 38ms  |  TTFB: 45ms  |  Total: 95ms", "initiator": "OrderCreate.controller.js:84  ->  fetch() (bypassed UI5 ODataModel!)", "verdict": "Step 1: Send GET /sap/opu/odata/sap/ZORDER_SRV/ with header X-CSRF-Token: Fetch. Step 2: Resend POST with the returned token + SAME session cookie (credentials: 'include').", "linkedErrorId": 17}, {"id": "batch", "label": "$batch Partial Failure (200 OK)", "method": "POST", "status": "200 OK (Inner 400!)", "statusCls": "crit", "url": "https://s4h.corp/sap/opu/odata/sap/ZORDER_SRV/$batch", "console": "POST .../ZORDER_SRV/$batch 200 (OK)\n[MessageManager] Material 'MAT-999' does not exist in plant 1000.", "reqHeaders": [["Request URL", "https://s4h.corp/sap/opu/odata/sap/ZORDER_SRV/$batch"], ["Request Method", "POST"], ["Content-Type", "multipart/mixed; boundary=batch_a1b2c3"], ["X-CSRF-Token", "h8Kf92LpQ01x...=="]], "resHeaders": [["HTTP Status", "200 OK  <-- Envelope only! Check Response body!"], ["content-type", "multipart/mixed; boundary=batchresponse_z9"], ["dataserviceversion", "2.0"]], "payload": "--batch_a1b2c3\nContent-Type: multipart/mixed; boundary=changeset_1\n\n--changeset_1\nPOST Orders HTTP/1.1\nContent-Type: application/json\n\n{ \"Customer\": \"100045\", \"Material\": \"MAT-999\" }\n--changeset_1--\n--batch_a1b2c3--", "response": "--batchresponse_z9\nContent-Type: application/http\n\nHTTP/1.1 400 Bad Request   <-- Ctrl+F 'HTTP/1.1 4'\nContent-Type: application/json\n\n{\n  \"error\": {\n    \"code\": \"M3/351\",\n    \"message\": { \"value\": \"Material MAT-999 does not exist in plant 1000\" }\n  }\n}\n--batchresponse_z9--", "timing": "DNS: 0ms  |  TTFB: 310ms  |  Download: 4ms  |  Total: 314ms", "initiator": "ODataModel.submitChanges()  ->  sap.ui.model.odata.v2.ODataModel", "verdict": "Never trust green 200 on /$batch! Open Response tab and Ctrl+F for 'HTTP/1.1 4' or 'HTTP/1.1 5' (or temporarily set useBatch: false in dev).", "linkedErrorId": 37}, {"id": "cors", "label": "CORS Preflight Blocked", "method": "OPTIONS", "status": "CORS error", "statusCls": "neg", "url": "https://s4h.corp/sap/opu/odata4/sap/zui_so/0001/Order", "console": "Access to fetch at 'https://s4h.corp/...' from origin 'http://localhost:8080' has been blocked by CORS policy:\nNo 'Access-Control-Allow-Origin' header is present on the requested resource.", "reqHeaders": [["Request URL", "https://s4h.corp/sap/opu/odata4/sap/zui_so/0001/Order"], ["Request Method", "OPTIONS (Browser preflight)"], ["Origin", "http://localhost:8080"], ["Access-Control-Request-Headers", "authorization,x-csrf-token"]], "resHeaders": [["HTTP Status", "401 Unauthorized (or missing CORS headers)"], ["Access-Control-Allow-Origin", "(MISSING!)"], ["Access-Control-Allow-Headers", "(MISSING!)"]], "payload": "(no request body for OPTIONS preflight)", "response": "Failed to load response data: No data found for resource with given identifier", "timing": "Blocked before JS could read response (Total: 62ms)", "initiator": "Main.controller.js:42  ->  direct cross-origin fetch()", "verdict": "Do NOT turn off browser security! Use a same-origin proxy (fiori-tools-proxy in ui5.yaml for dev, AppRouter xs-app.json or Web Dispatcher for prod).", "linkedErrorId": 32}, {"id": "bad400", "label": "400 Bad $filter Query", "method": "GET", "status": "400 Bad Request", "statusCls": "neg", "url": ".../Orders?$filter=OrderDate ge '2026-01-01' and Amount gt 100", "console": "GET .../Orders?$filter=OrderDate ge '2026-01-01' 400 (Bad Request)\nInvalid operator/literal for Edm.DateTimeOffset property 'OrderDate'.", "reqHeaders": [["Request URL", ".../Orders?$filter=OrderDate ge '2026-01-01' and Amount gt 100"], ["Request Method", "GET"], ["Accept", "application/json"]], "resHeaders": [["HTTP Status", "400 Bad Request"], ["content-type", "application/json; charset=utf-8"], ["sap-server", "true"]], "payload": "Query String Parameters:\n  $filter = OrderDate ge '2026-01-01' and Amount gt 100", "response": "{\n  \"error\": {\n    \"code\": \"/IWBEP/CM_MGW_RT/020\",\n    \"message\": { \"lang\": \"en\", \"value\": \"Invalid property literal for OrderDate\" },\n    \"innererror\": {\n      \"transactionid\": \"4F9A1C2B...\",\n      \"errordetails\": [{ \"code\": \"URI_SYNTAX\", \"severity\": \"error\" }]\n    }\n  }\n}", "timing": "DNS: 0ms  |  TTFB: 58ms  |  Total: 60ms", "initiator": "SmartFilterBar._search()  ->  ODataListBinding", "verdict": "Open /$metadata to verify OrderDate's exact Edm type (V2 uses datetime'2026-01-01T00:00:00', V4 uses 2026-01-01 without quotes).", "linkedErrorId": 1}, {"id": "dump500", "label": "500 ABAP Short Dump (ST22)", "method": "GET", "status": "500 Internal Server Error", "statusCls": "neg", "url": "https://s4h.corp/sap/opu/odata/sap/ZFIN_SRV/Balances", "console": "GET .../ZFIN_SRV/Balances 500 (Internal Server Error)\nServer error — contact system administrator (transactionid: 6A7C1D...)", "reqHeaders": [["Request URL", "https://s4h.corp/sap/opu/odata/sap/ZFIN_SRV/Balances"], ["Request Method", "GET"], ["Accept", "application/json"]], "resHeaders": [["HTTP Status", "500 Internal Server Error"], ["content-type", "application/json"], ["sap-perf-fesrec", "142031.000000"]], "payload": "(GET — no request body)", "response": "{\n  \"error\": {\n    \"code\": \"SY/530\",\n    \"message\": { \"value\": \"An exception was raised\" },\n    \"innererror\": {\n      \"transactionid\": \"6A7C1D8E229100F0\",\n      \"timestamp\": \"20270101035400.1200000\"\n    }\n  }\n}", "timing": "DNS: 0ms  |  TTFB: 1.42s  |  Total: 1.43s", "initiator": "Balances.controller.js:118  ->  oModel.read()", "verdict": "Copy transactionid & timestamp -> open SAP T-Code ST22 (Short Dump) + /IWFND/ERROR_LOG -> click 'Active Source' to jump to the exact crashing ABAP line.", "linkedErrorId": 24}], "tcodes": [{"code": "/IWFND/ERROR_LOG", "area": "Gateway Hub", "desc": "Primary OData V2 & V4 error log on Hub. View call stack, payload, HTTP code, and Replay failed requests."}, {"code": "/IWBEP/ERROR_LOG", "area": "Backend", "desc": "Detailed backend error log in Hub-deployment scenarios when Hub log only shows generic error."}, {"code": "/IWFND/MAINT_SERVICE", "area": "Gateway V2", "desc": "Register, activate, assign System Alias, and open Gateway Client for OData V2 services."}, {"code": "/IWFND/V4_ADMIN", "area": "Gateway V4", "desc": "Publish Service Groups, inspect routing, and test OData V4 services (RAP / S/4HANA)."}, {"code": "/IWFND/GW_CLIENT", "area": "Testing", "desc": "Built-in SAP Gateway Client (Postman inside SAP) with CSRF handling & URI builder."}, {"code": "/IWFND/CACHE_CLEANUP", "area": "Cache", "desc": "Clear OData metadata & model cache on the Gateway Hub after CDS/SEGW changes."}, {"code": "/IWBEP/CACHE_CLEANUP", "area": "Cache", "desc": "Clear OData metadata & model cache on the Backend server."}, {"code": "/UI2/INVALIDATE_GLOBAL_CACHES", "area": "UI5 / FLP", "desc": "Invalidate Fiori Launchpad, app descriptor, and UI5 annotation caches after deployment."}, {"code": "ST22", "area": "ABAP Dumps", "desc": "Inspect ABAP runtime errors / short dumps behind HTTP 500 responses."}, {"code": "SU53", "area": "Security", "desc": "Display the user's immediately preceding failed authorization check (HTTP 403 / S_SERVICE)."}, {"code": "STAUTHTRACE", "area": "Security", "desc": "Trace every AUTHORITY-CHECK across users/sessions for tricky 403 & DCL issues."}, {"code": "PFCG", "area": "Security", "desc": "Assign IWSG/IWSV (V2) or G4BA (V4) service authorizations and org values to roles."}, {"code": "SICF", "area": "ICF / HTTP", "desc": "Activate/test HTTP service nodes under /sap/opu/odata/ and inspect error pages."}, {"code": "SMICM", "area": "Basis / ICM", "desc": "Monitor ICM HTTP/HTTPS status, ports, timeouts, and icm/HTTP/max_request_size_KB."}, {"code": "SM59", "area": "RFC", "desc": "Verify trusted RFC connections & authorization tests between Gateway Hub and Backend."}, {"code": "SM12", "area": "Locks", "desc": "Inspect/release stuck enqueue locks causing HTTP 409 / Draft lock errors."}, {"code": "ST05 / SAT", "area": "Performance", "desc": "SQL trace (ST05) & ABAP runtime trace (SAT) to solve HTTP 408 / 504 timeouts."}, {"code": "STRUST", "area": "SSL / TLS", "desc": "Manage SSL server/client certificates, CA chains, and BTP trust."}], "snippets": [{"title": "Fetch CSRF token + test POST (DevTools Console)", "code": "fetch('/sap/opu/odata/sap/ZSRV/', { headers: { 'X-CSRF-Token': 'Fetch' }, credentials: 'include' })\n  .then(r => console.log('Status:', r.status, 'Token:', r.headers.get('x-csrf-token')));"}, {"title": "Inspect OData $metadata XML quickly", "code": "window.open('/sap/opu/odata/sap/ZSRV/$metadata?sap-ds-debug=true', '_blank');"}, {"title": "Find active UI5 OData messages (MessageManager)", "code": "sap.ui.require(['sap/ui/core/Messaging'], M => console.table(M.getMessageModel().getData()));"}, {"title": "Check UI5 runtime version & loaded libraries", "code": "console.log('UI5:', sap.ui.version, Object.keys(sap.ui.getCore().getLoadedLibraries()));"}, {"title": "Decode sap-message header in Console", "code": "fetch('/sap/opu/odata/sap/ZSRV/Orders?$top=1')\n  .then(r => console.log(JSON.parse(r.headers.get('sap-message') || '{}')));"}]};
+
+    const CAT_CLASS = {
+      "Client & Payload": "cat-client",
+      "Auth & Security": "cat-auth",
+      "Routing & Service": "cat-route",
+      "Server & Backend": "cat-srv",
+      "Network & CORS": "cat-net",
+      "Batch & Metadata": "cat-batch",
+      "UI5 / RAP / CAP": "cat-ui5",
+    };
+    const CAT_COLOR = {
+      "Client & Payload": "#d97706",
+      "Auth & Security": "#c93535",
+      "Routing & Service": "#0070f2",
+      "Server & Backend": "#c0266e",
+      "Network & CORS": "#7c3aed",
+      "Batch & Metadata": "#046c7a",
+      "UI5 / RAP / CAP": "#256f3a",
+    };
+    const SEV_CLASS = { Critical: "sev-crit", High: "sev-high", Medium: "sev-med", Low: "sev-low" };
+    const SEV_COLOR = { Critical: "#c93535", High: "#d97706", Medium: "#0070f2", Low: "#64748b" };
+    const SEV_ORDER = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+
+    const state = {
+      activeTab: "overview",
+      viewMode: "table",
+      sort: { key: "code", dir: 1 },
+      search: "",
+      cat: "",
+      sev: "",
+      ver: "",
+      simId: DATA.devtoolsSim[0].id,
+      dtTab: "console",
+    };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+    function catPill(c) { return `<span class="pill ${CAT_CLASS[c] || "cat-route"}">${esc(c)}</span>`; }
+    function sevPill(s) { return `<span class="pill ${SEV_CLASS[s] || "sev-low"}">${esc(s)}</span>`; }
+
+    function safeGetStorage(k) { try { return localStorage.getItem(k); } catch { return null; } }
+    function safeSetStorage(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
+    }
+
+    function copyText(text, label = "Copied to clipboard") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(label); } catch { showToast("Copy failed"); }
+      ta.remove();
+    }
+
+    // Theme
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-btn");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeKey = "sap-odata-errors-theme";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const SUN = `<circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>`;
+    const MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+    function effTheme() {
+      const ex = root.getAttribute("data-theme");
+      if (ex === "light" || ex === "dark") return ex;
+      return prefersDark.matches ? "dark" : "light";
+    }
+    function syncTheme() {
+      const d = effTheme() === "dark";
+      themeIcon.innerHTML = d ? SUN : MOON;
+      themeBtn.title = d ? "Switch to Morning Horizon (light)" : "Switch to Evening Horizon (dark)";
+    }
+    const savedT = safeGetStorage(themeKey);
+    if (savedT === "light" || savedT === "dark") root.setAttribute("data-theme", savedT);
+    syncTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = effTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next); safeSetStorage(themeKey, next); syncTheme();
+    });
+
+    // Tabs + Arrow keys
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    function switchTab(name) {
+      state.activeTab = name;
+      tabBtns.forEach((b) => {
+        const a = b.dataset.tab === name;
+        b.setAttribute("aria-selected", String(a));
+        b.tabIndex = a ? 0 : -1;
+      });
+      document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${name}`; });
+      window.scrollTo(0, 0);
+    }
+    tabBtns.forEach((btn, idx) => {
+      btn.tabIndex = idx === 0 ? 0 : -1;
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("keydown", (e) => {
+        let ni = -1;
+        if (e.key === "ArrowRight") ni = (idx + 1) % tabBtns.length;
+        else if (e.key === "ArrowLeft") ni = (idx - 1 + tabBtns.length) % tabBtns.length;
+        else if (e.key === "Home") ni = 0;
+        else if (e.key === "End") ni = tabBtns.length - 1;
+        if (ni >= 0) { e.preventDefault(); tabBtns[ni].focus(); switchTab(tabBtns[ni].dataset.tab); }
+      });
+    });
+
+    document.getElementById("shell-search-btn").addEventListener("click", () => {
+      if (state.activeTab !== "catalog") switchTab("catalog");
+      document.getElementById("search-input").focus();
+    });
+
+    function jumpToCatalog({ cat = "", sev = "", ver = "", search = "" } = {}) {
+      state.cat = cat; state.sev = sev; state.ver = ver; state.search = search;
+      document.getElementById("filter-cat").value = cat;
+      document.getElementById("filter-sev").value = sev;
+      document.getElementById("filter-ver").value = ver;
+      document.getElementById("search-input").value = search;
+      document.getElementById("clear-search-btn").hidden = !search;
+      renderCatalog();
+      switchTab("catalog");
+    }
+
+    // Aggregates
+    const catCounts = new Map();
+    const sevCounts = new Map();
+    DATA.errors.forEach((e) => {
+      catCounts.set(e.category, (catCounts.get(e.category) || 0) + 1);
+      sevCounts.set(e.severity, (sevCounts.get(e.severity) || 0) + 1);
+    });
+
+    function renderOverview() {
+      const critCount = sevCounts.get("Critical") || 0;
+      const kpis = [
+        { act: "all", label: "Total OData Errors", sub: "V2, V4, Gateway, RAP & CAP", val: DATA.errors.length, cta: "Open catalog", cls: "", icon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>` },
+        { act: "crit", label: "Critical Blockers", sub: "401/403/500/CORS/$batch", val: critCount, cta: "Filter critical", cls: "red", icon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>` },
+        { act: "devtools", label: "DevTools Scenarios", sub: "F12 Console & Network sim", val: DATA.devtoolsSim.length, cta: "Open simulator", cls: "purple", icon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>` },
+        { act: "cats", label: "Error Categories", sub: "Auth, Client, Server, Net", val: catCounts.size, cta: "Browse cards", cls: "amber", icon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>` },
+        { act: "tcodes", label: "Backend T-Codes", sub: "Gateway, Cache, Security", val: DATA.tcodes.length, cta: "View cheat sheet", cls: "green", icon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"></rect><rect x="2" y="14" width="20" height="7" rx="2"></rect></svg>` },
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map((k) => `
+        <button type="button" class="kpi-tile" data-kpi="${k.act}">
+          <div class="kpi-top">
+            <div><div class="kpi-label">${k.label}</div><div class="kpi-sub-head">${k.sub}</div></div>
+            <span class="kpi-icon ${k.cls}" aria-hidden="true">${k.icon}</span>
+          </div>
+          <div class="kpi-bottom">
+            <span class="kpi-value">${k.val}</span>
+            <span class="kpi-action">${k.cta} &rsaquo;</span>
+          </div>
+        </button>
+      `).join("");
+      document.querySelectorAll("[data-kpi]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const a = b.dataset.kpi;
+          if (a === "all") jumpToCatalog({});
+          else if (a === "crit") jumpToCatalog({ sev: "Critical" });
+          else if (a === "devtools") switchTab("devtools");
+          else if (a === "cats") { setView("cards"); jumpToCatalog({}); }
+          else if (a === "tcodes") switchTab("backend");
+        });
+      });
+
+      document.getElementById("tab-err-count").textContent = DATA.errors.length;
+      document.getElementById("tab-tc-count").textContent = DATA.tcodes.length;
+
+      // Category chart
+      const cats = Array.from(catCounts.entries()).sort((a, b) => b[1] - a[1]);
+      const maxC = Math.max(...cats.map((x) => x[1]), 1);
+      document.getElementById("cat-chart").innerHTML = cats.map(([c, n]) => `
+        <button type="button" class="bar-row" data-jump-cat="${esc(c)}">
+          <span class="bar-label">${esc(c)}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${(n / maxC * 100).toFixed(1)}%;background:${CAT_COLOR[c] || "#0070f2"};"></span></span>
+          <span class="bar-vals">${n} (${Math.round(n / DATA.errors.length * 100)}%)</span>
+        </button>
+      `).join("");
+      document.querySelectorAll("[data-jump-cat]").forEach((el) => el.addEventListener("click", () => jumpToCatalog({ cat: el.dataset.jumpCat })));
+
+      // Severity chart
+      const sevs = ["Critical", "High", "Medium", "Low"].filter((s) => sevCounts.has(s));
+      const maxS = Math.max(...sevs.map((s) => sevCounts.get(s)), 1);
+      document.getElementById("sev-chart").innerHTML = sevs.map((s) => {
+        const n = sevCounts.get(s);
+        return `
+          <button type="button" class="bar-row" data-jump-sev="${s}">
+            <span class="bar-label">${s}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${(n / maxS * 100).toFixed(1)}%;background:${SEV_COLOR[s]};"></span></span>
+            <span class="bar-vals">${n} (${Math.round(n / DATA.errors.length * 100)}%)</span>
+          </button>
+        `;
+      }).join("");
+      document.querySelectorAll("[data-jump-sev]").forEach((el) => el.addEventListener("click", () => jumpToCatalog({ sev: el.dataset.jumpSev })));
+
+      document.querySelectorAll("[data-triage-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => jumpToCatalog({ cat: btn.dataset.triageCat }));
+      });
+    }
+
+    // Filters
+    function initFilters() {
+      const catSel = document.getElementById("filter-cat");
+      Object.keys(CAT_CLASS).forEach((c) => {
+        if (!catCounts.has(c)) return;
+        const o = document.createElement("option"); o.value = c; o.textContent = `${c} (${catCounts.get(c)})`; catSel.appendChild(o);
+      });
+      const sevSel = document.getElementById("filter-sev");
+      ["Critical", "High", "Medium", "Low"].forEach((s) => {
+        if (!sevCounts.has(s)) return;
+        const o = document.createElement("option"); o.value = s; o.textContent = `${s} (${sevCounts.get(s)})`; sevSel.appendChild(o);
+      });
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return DATA.errors.filter((e) => {
+        if (state.cat && e.category !== state.cat) return false;
+        if (state.sev && e.severity !== state.sev) return false;
+        if (state.ver && e.version !== "Both" && e.version !== state.ver) return false;
+        if (q) {
+          const hay = [
+            e.code, e.title, e.category, e.severity, e.version, e.symptom,
+            e.consoleLog, e.networkSteps.join(" "), e.rootCauses.join(" "),
+            e.resolution.join(" "), e.tcodes.join(" "), e.sampleRequest,
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getSortedFiltered() {
+      const list = getFiltered();
+      const { key, dir } = state.sort;
+      return [...list].sort((a, b) => {
+        if (key === "severity") return ((SEV_ORDER[a.severity] ?? 9) - (SEV_ORDER[b.severity] ?? 9)) * dir;
+        return String(a[key]).localeCompare(String(b[key])) * dir;
+      });
+    }
+
+    function renderTokens() {
+      const strip = document.getElementById("token-strip");
+      const tokens = [];
+      if (state.search.trim()) tokens.push({ k: "search", l: `Search: "${state.search.trim()}"` });
+      if (state.cat) tokens.push({ k: "cat", l: `Category: ${state.cat}` });
+      if (state.sev) tokens.push({ k: "sev", l: `Severity: ${state.sev}` });
+      if (state.ver) tokens.push({ k: "ver", l: `Version: ${state.ver}` });
+      if (!tokens.length) { strip.hidden = true; strip.innerHTML = ""; return; }
+      strip.hidden = false;
+      strip.innerHTML = `<span class="token-label">Active Filters:</span>` +
+        tokens.map((t) => `<span class="filter-token">${esc(t.l)}<button type="button" data-rm="${t.k}" aria-label="Remove ${esc(t.l)}">&times;</button></span>`).join("") +
+        `<button type="button" class="btn btn-transparent" style="height:24px;padding:0 0.5rem;font-size:0.72rem;" id="rm-all-tok">Clear All</button>`;
+      strip.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
+        const k = b.dataset.rm;
+        if (k === "search") { state.search = ""; searchInput.value = ""; clearBtn.hidden = true; }
+        else if (k === "cat") { state.cat = ""; document.getElementById("filter-cat").value = ""; }
+        else if (k === "sev") { state.sev = ""; document.getElementById("filter-sev").value = ""; }
+        else if (k === "ver") { state.ver = ""; document.getElementById("filter-ver").value = ""; }
+        renderCatalog();
+      }));
+      document.getElementById("rm-all-tok").addEventListener("click", resetFilters);
+    }
+
+    function updateExportBtn(n) {
+      const btn = document.getElementById("export-csv-btn");
+      document.getElementById("export-csv-label").textContent = n === DATA.errors.length ? `Export CSV (${n})` : `Export CSV (${n} filtered)`;
+      btn.disabled = n === 0;
+    }
+
+    function setView(mode) {
+      state.viewMode = mode;
+      document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === mode));
+    }
+
+    function renderCatalog() {
+      renderTokens();
+      const rows = getSortedFiltered();
+      updateExportBtn(rows.length);
+      const statTxt = `Showing <strong>${rows.length}</strong> of ${DATA.errors.length} OData errors`;
+      document.getElementById("result-stats").innerHTML = statTxt;
+      document.getElementById("result-stats-cards").innerHTML = statTxt;
+
+      const empty = document.getElementById("empty-state");
+      const tw = document.getElementById("table-view-container");
+      const cw = document.getElementById("cards-view-container");
+      const ct = document.getElementById("cards-toolbar");
+
+      if (!rows.length) { empty.hidden = false; tw.hidden = true; cw.hidden = true; ct.hidden = true; return; }
+      empty.hidden = true;
+
+      if (state.viewMode === "table") {
+        tw.hidden = false; cw.hidden = true; ct.hidden = true;
+        document.getElementById("error-tbody").innerHTML = rows.map((e) => `
+          <tr class="clickable" data-eid="${e.id}" tabindex="0">
+            <td><span class="code-badge">${esc(e.code)}</span></td>
+            <td><strong>${esc(e.title)}</strong><span class="table-cell-sub">${esc(e.symptom)}</span></td>
+            <td>${catPill(e.category)}</td>
+            <td>${sevPill(e.severity)}</td>
+            <td><span class="ver-badge">${esc(e.version)}</span></td>
+            <td>${e.tcodes.slice(0, 3).map((t) => `<span class="tcode-chip">${esc(t)}</span>`).join("")}</td>
+            <td class="row-chevron" aria-hidden="true">&rsaquo;</td>
+          </tr>
+        `).join("");
+        document.querySelectorAll("#error-table thead th.sortable").forEach((th) => {
+          if (th.dataset.sort === state.sort.key) th.setAttribute("aria-sort", state.sort.dir === 1 ? "ascending" : "descending");
+          else th.removeAttribute("aria-sort");
+        });
+        document.querySelectorAll("[data-eid]").forEach((tr) => {
+          tr.addEventListener("click", () => openErrorModal(Number(tr.dataset.eid)));
+          tr.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openErrorModal(Number(tr.dataset.eid)); } });
+        });
+      } else {
+        tw.hidden = true; cw.hidden = false; ct.hidden = false;
+        cw.innerHTML = rows.map((e) => `
+          <button type="button" class="error-card" data-ecid="${e.id}">
+            <div class="error-card-top">
+              <span class="code-badge">${esc(e.code)}</span>
+              ${sevPill(e.severity)}
+            </div>
+            <h4>${esc(e.title)}</h4>
+            <p>${esc(e.symptom)}</p>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;">
+              ${catPill(e.category)}
+              <span class="ver-badge">${esc(e.version)}</span>
+            </div>
+            <div class="error-card-foot">
+              <span style="color:var(--sapContent_SubtleText);font-weight:600;">${esc(e.tcodes.slice(0, 2).join(" • "))}</span>
+              <span>Inspect &amp; Fix &rsaquo;</span>
+            </div>
+          </button>
+        `).join("");
+        document.querySelectorAll("[data-ecid]").forEach((b) => b.addEventListener("click", () => openErrorModal(Number(b.dataset.ecid))));
+      }
+    }
+
+    const searchInput = document.getElementById("search-input");
+    const clearBtn = document.getElementById("clear-search-btn");
+    searchInput.addEventListener("input", () => { state.search = searchInput.value; clearBtn.hidden = !state.search; renderCatalog(); });
+    clearBtn.addEventListener("click", () => { searchInput.value = ""; state.search = ""; clearBtn.hidden = true; searchInput.focus(); renderCatalog(); });
+    document.getElementById("filter-cat").addEventListener("change", (e) => { state.cat = e.target.value; renderCatalog(); });
+    document.getElementById("filter-sev").addEventListener("change", (e) => { state.sev = e.target.value; renderCatalog(); });
+    document.getElementById("filter-ver").addEventListener("change", (e) => { state.ver = e.target.value; renderCatalog(); });
+    function resetFilters() {
+      state.search = ""; state.cat = ""; state.sev = ""; state.ver = "";
+      searchInput.value = ""; clearBtn.hidden = true;
+      document.getElementById("filter-cat").value = "";
+      document.getElementById("filter-sev").value = "";
+      document.getElementById("filter-ver").value = "";
+      renderCatalog();
+    }
+    document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+    document.getElementById("reset-filters-btn-2").addEventListener("click", resetFilters);
+    document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { setView(b.dataset.view); renderCatalog(); }));
+    document.querySelectorAll("#error-table thead th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (state.sort.key === k) state.sort.dir *= -1;
+        else state.sort = { key: k, dir: 1 };
+        renderCatalog();
+      });
+    });
+
+    // DevTools Simulator
+    function renderDevToolsSim() {
+      document.getElementById("sim-chips").innerHTML = DATA.devtoolsSim.map((s) =>
+        `<button type="button" class="sim-chip ${s.id === state.simId ? "active" : ""}" data-sim="${s.id}">${esc(s.label)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-sim]").forEach((b) => b.addEventListener("click", () => { state.simId = b.dataset.sim; renderDevToolsSim(); }));
+
+      const s = DATA.devtoolsSim.find((x) => x.id === state.simId) || DATA.devtoolsSim[0];
+      const sp = document.getElementById("dt-status-pill");
+      sp.textContent = `${s.method} • ${s.status}`;
+      sp.className = `dt-status-pill ${s.statusCls}`;
+
+      document.querySelectorAll(".dt-tab").forEach((t) => t.classList.toggle("active", t.dataset.dt === state.dtTab));
+      const body = document.getElementById("devtools-body");
+      if (state.dtTab === "console") {
+        body.innerHTML = `<pre class="dt-pre" style="color:#feb2b2;">✖ ${esc(s.console)}</pre>`;
+      } else if (state.dtTab === "headers") {
+        body.innerHTML =
+          `<div style="color:#90cdf4;font-weight:700;margin-bottom:0.35rem;">▼ Request Headers</div>` +
+          s.reqHeaders.map(([k, v]) => `<div class="dt-kv"><span class="dt-k">${esc(k)}:</span><span class="dt-v">${esc(v)}</span></div>`).join("") +
+          `<div style="color:#68d391;font-weight:700;margin:0.85rem 0 0.35rem;">▼ Response Headers</div>` +
+          s.resHeaders.map(([k, v]) => `<div class="dt-kv"><span class="dt-k">${esc(k)}:</span><span class="dt-v">${esc(v)}</span></div>`).join("");
+      } else if (state.dtTab === "payload") {
+        body.innerHTML = `<pre class="dt-pre" style="color:#fbd38d;">${esc(s.payload)}</pre>`;
+      } else if (state.dtTab === "response") {
+        body.innerHTML = `<pre class="dt-pre" style="color:#e2e8f0;">${esc(s.response)}</pre>`;
+      } else {
+        body.innerHTML = `<div class="dt-kv"><span class="dt-k">Timing Breakdown:</span><span class="dt-v">${esc(s.timing)}</span></div><div class="dt-kv"><span class="dt-k">Initiator Stack:</span><span class="dt-v">${esc(s.initiator)}</span></div>`;
+      }
+
+      document.getElementById("dt-verdict-text").innerHTML = `<strong>What to do:</strong> ${esc(s.verdict)}`;
+      document.getElementById("dt-open-full-btn").onclick = () => openErrorModal(s.linkedErrorId);
+    }
+    document.querySelectorAll(".dt-tab").forEach((t) => t.addEventListener("click", () => { state.dtTab = t.dataset.dt; renderDevToolsSim(); }));
+
+    function renderSnippetsAndBackend() {
+      document.getElementById("snippet-grid").innerHTML = DATA.snippets.map((sn, i) => `
+        <div class="snippet-card">
+          <h4>${esc(sn.title)}</h4>
+          <div class="code-box"><button type="button" class="copy-btn" data-sn="${i}">Copy</button>${esc(sn.code)}</div>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-sn]").forEach((b) => b.addEventListener("click", () => copyText(DATA.snippets[Number(b.dataset.sn)].code, "Console snippet copied")));
+
+      document.querySelectorAll("[data-copy-target]").forEach((b) => {
+        b.addEventListener("click", () => copyText(document.getElementById(b.dataset.copyTarget).textContent, "JSON example copied"));
+      });
+
+      document.getElementById("tcode-grid").innerHTML = DATA.tcodes.map((t) => `
+        <div class="tcode-card">
+          <div class="tcode-head">
+            <span class="code-badge">${esc(t.code)}</span>
+            <span class="ver-badge">${esc(t.area)}</span>
+          </div>
+          <p>${esc(t.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    // Detail Modal
+    const modal = document.getElementById("detail-modal");
+    const modalClose = document.getElementById("modal-close-btn");
+    let lastFocus = null;
+    function openErrorModal(id) {
+      const e = DATA.errors.find((x) => x.id === id);
+      if (!e) return;
+      lastFocus = document.activeElement;
+      document.getElementById("modal-badges").innerHTML = `<span class="code-badge">${esc(e.code)}</span>${catPill(e.category)}${sevPill(e.severity)}<span class="ver-badge">OData ${esc(e.version)}</span>`;
+      document.getElementById("modal-title").textContent = e.title;
+      document.getElementById("modal-body").innerHTML = `
+        <p style="margin:0;color:var(--sapContent_LabelColor);">${esc(e.symptom)}</p>
+        <div class="modal-section">
+          <h3>1. Frontend &rarr; Inspect (F12) &rarr; Console Output</h3>
+          <div class="code-box"><button type="button" class="copy-btn" id="copy-console-btn">Copy</button>${esc(e.consoleLog)}</div>
+        </div>
+        <div class="modal-section">
+          <h3>2. Frontend &rarr; Inspect (F12) &rarr; Network Tab Checks</h3>
+          <ul class="check-list">
+            ${e.networkSteps.map((s, i) => `<label class="check-item"><input type="checkbox" data-chk="n-${i}" /><span>${esc(s)}</span></label>`).join("")}
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h3>3. Common Root Causes</h3>
+          <ul class="modal-list">${e.rootCauses.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h3>4. Step-by-Step Resolution Process (Frontend + Backend)</h3>
+          <ul class="check-list">
+            ${e.resolution.map((r, i) => `<label class="check-item"><input type="checkbox" data-chk="r-${i}" /><span>${esc(r)}</span></label>`).join("")}
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h3>5. SAP T-Codes &amp; Diagnostic Tools</h3>
+          <div>${e.tcodes.map((t) => `<span class="tcode-chip">${esc(t)}</span>`).join("")}</div>
+        </div>
+        <div class="modal-section">
+          <h3>6. Sample Request / Verification</h3>
+          <div class="code-box"><button type="button" class="copy-btn" id="copy-req-btn">Copy</button>${esc(e.sampleRequest)}</div>
+        </div>
+      `;
+      document.getElementById("copy-console-btn").addEventListener("click", () => copyText(e.consoleLog, "Console log copied"));
+      document.getElementById("copy-req-btn").addEventListener("click", () => copyText(e.sampleRequest, "Sample snippet copied"));
+      modal.querySelectorAll(".check-item input").forEach((inp) => {
+        inp.addEventListener("change", () => inp.closest(".check-item").classList.toggle("done", inp.checked));
+      });
+
+      document.getElementById("modal-foot").innerHTML = `
+        <button type="button" class="btn btn-ghost" id="modal-copy-all">Copy Full Checklist</button>
+        <button type="button" class="btn btn-emphasized" id="modal-close-foot">Close</button>
+      `;
+      document.getElementById("modal-copy-all").addEventListener("click", () => {
+        const md = `[${e.code}] ${e.title}\n\nConsole:\n${e.consoleLog}\n\nNetwork Checks:\n- ${e.networkSteps.join("\n- ")}\n\nResolution:\n- ${e.resolution.join("\n- ")}\n\nT-Codes: ${e.tcodes.join(", ")}`;
+        copyText(md, "Full checklist copied");
+      });
+      document.getElementById("modal-close-foot").addEventListener("click", closeErrorModal);
+
+      document.body.style.overflow = "hidden";
+      modal.hidden = false;
+      modalClose.focus();
+    }
+    function closeErrorModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+    modalClose.addEventListener("click", closeErrorModal);
+    modal.addEventListener("click", (ev) => { if (ev.target === modal) closeErrorModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.hidden) {
+        if (e.key === "Escape") { closeErrorModal(); return; }
+        if (e.key === "Tab") {
+          const fs = modal.querySelectorAll('button:not([disabled]), input, [tabindex]:not([tabindex="-1"])');
+          if (fs.length) {
+            const first = fs[0], last = fs[fs.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        }
+        return;
+      }
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        if (state.activeTab !== "catalog") switchTab("catalog");
+        searchInput.focus();
+      }
+    });
+
+    // CSV Export
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const rows = getSortedFiltered();
+      if (!rows.length) { showToast("No rows to export."); return; }
+      const headers = ["ID", "Code", "Title", "Category", "Severity", "Version", "Symptom", "Console Log", "Network Checks", "Root Causes", "Resolution", "T-Codes"];
+      const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [headers.map(cell).join(",")];
+      rows.forEach((e) => lines.push([e.id, e.code, e.title, e.category, e.severity, e.version, e.symptom, e.consoleLog, e.networkSteps.join(" | "), e.rootCauses.join(" | "), e.resolution.join(" | "), e.tcodes.join(", ")].map(cell).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url;
+      a.download = rows.length === DATA.errors.length ? "sap-odata-errors-all.csv" : `sap-odata-errors-filtered-${rows.length}.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast(`Exported ${rows.length} error${rows.length === 1 ? "" : "s"} to CSV`);
+    });
+
+    // Init
+    initFilters();
+    renderOverview();
+    renderCatalog();
+    renderDevToolsSim();
+    renderSnippetsAndBackend();
+  </script>
+</body>
+</html>
