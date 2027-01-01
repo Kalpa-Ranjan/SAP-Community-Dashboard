@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAP OData Errors – Data and API
  * Description: Stores the OData Errors guide (errors, DevTools scenarios, T-codes, console snippets) in the WordPress database, serves it at /wp-json/sap/v1/odata-errors and adds an editor under wp-admin > OData Errors.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Kalpa Ranjan Behera
  * License: GPL-2.0-or-later
  */
@@ -230,7 +230,8 @@ final class SAP_OData_Errors
 
     private static function in($key)
     {
-        return isset($_POST[$key]) ? trim((string) wp_unslash($_POST[$key])) : '';
+        // Browsers send line breaks from text boxes as \r\n: store plain \n.
+        return isset($_POST[$key]) ? trim(str_replace(array("\r\n", "\r"), "\n", (string) wp_unslash($_POST[$key]))) : '';
     }
 
     private static function lines($key)
